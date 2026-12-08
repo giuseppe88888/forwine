@@ -72,6 +72,16 @@
       title: 'F for Restaurant: abbinamenti vino al tavolo con un QR code | FORWINE',
       desc: 'F for Restaurant porta al tavolo gli abbinamenti tra i piatti della tua carta e le bevande, con un QR code. Piani, prezzi e domande frequenti.'
     },
+    '/ricerca': {
+      apri: 'fwApriRicerca',
+      title: 'Cerca un vino per nome, piatto o aroma | FORWINE',
+      desc: 'Cerca tra i vini del database FORWINE per nome, piatto, regione o aroma, e ordina i risultati per prezzo, valutazione o tipologia.'
+    },
+    '/instagram': {
+      apri: 'fwApriInstagram',
+      title: 'Arrivi da Instagram? Trova il vino giusto in 3 click | FORWINE',
+      desc: 'Lo stesso sommelier dei reel di @forwine.app: dici cosa mangi, l\u2019occasione e il budget e FORWINE ti dice cosa stappare. Gratis, senza registrazione.'
+    },
     '/chi-siamo': {
       apri: 'fwApriChiSono',
       title: 'Chi siamo: due studenti e un sommelier tascabile | FORWINE',
@@ -93,13 +103,33 @@
   }
 
   var silenzioso = false; // true mentre si apre una pagina a partire dall'URL (niente nuova voce nella cronologia)
-  function vaiA(path) {
+  function vaiA(path, query) {
     if (silenzioso) { impostaMeta(path); return; }
+    var dest = path + (query || '');
     try {
-      if (location.pathname !== path) history.pushState({ fw: path }, '', path);
+      if (location.pathname + location.search !== dest) history.pushState({ fw: path }, '', dest);
     } catch (e) {}
     impostaMeta(path);
   }
+
+  // Pagine che riusano la home: ricerca (con ?q=) e landing Instagram
+  var paramQ = function () { try { return new URLSearchParams(location.search).get('q') || ''; } catch (e) { return ''; } };
+  var altraSezioneAperta = function () {
+    return ['sezione-confronta', 'sezione-tavola', 'sezione-f-restaurant', 'sezione-poggio', 'sezione-chi-sono', 'risultati', 'fw-gusto', 'sezione-profilo']
+      .some(function (id) { var e = $(id); return e && e.style.display === 'block'; });
+  };
+  window.fwApriRicerca = function (q) {
+    q = typeof q === 'string' ? q : paramQ();
+    if (altraSezioneAperta() && typeof window.tornaAllaHome === 'function') window.tornaAllaHome();
+    var i = $('ricerca-libera'); if (!i) return;
+    if (q) { i.value = q; if (window.nascondiExtra) window.nascondiExtra(); window.cercaTestoLibero(); }
+    else { i.scrollIntoView({ block: 'center' }); try { i.focus({ preventScroll: true }); } catch (e) {} }
+  };
+  window.fwApriInstagram = function () {
+    if (altraSezioneAperta() && typeof window.tornaAllaHome === 'function') window.tornaAllaHome();
+    if (window.fwBenvenutoIg) window.fwBenvenutoIg();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   // Ogni pagina aggiorna l'indirizzo quando viene aperta (dal menu, dal footer o da un link)
   var originali = {};
@@ -111,7 +141,8 @@
     window[nome] = function () {
       var r = (originali[path] || window['_' + nome]).apply(this, arguments);
       if (r === false) return r;
-      vaiA(path);
+      if (path === '/ricerca') { var q = ($('ricerca-libera') || {}).value || ''; vaiA(path, q ? '?q=' + encodeURIComponent(q.trim()) : ''); }
+      else vaiA(path);
       return r;
     };
   });
@@ -119,7 +150,7 @@
   // Tornare alla home o aprire viste senza pagina propria riporta l'indirizzo su «/»
   function allaRadice() {
     if (silenzioso) return;
-    if (PAGINE[location.pathname] || location.pathname === '/index.html' || location.pathname === '/instagram') {
+    if (PAGINE[location.pathname] || location.pathname === '/index.html') {
       try { history.pushState({ fw: '/' }, '', '/' + location.search); } catch (e) {}
     }
     impostaMeta('/');
@@ -142,7 +173,7 @@
     try {
       if (p && typeof window[p.apri] === 'function') {
         if (window[p.apri]() === false) { try { history.replaceState(null, '', '/'); } catch (e) {} impostaMeta('/'); }
-      } else if (path === '/' || path === '/index.html' || path === '/instagram') {
+      } else if (path === '/' || path === '/index.html') {
         if (path === '/index.html') { try { history.replaceState(null, '', '/' + location.search + location.hash); } catch (e) {} }
         var visibile = ['sezione-confronta', 'sezione-tavola', 'sezione-f-restaurant', 'sezione-poggio', 'sezione-chi-sono']
           .some(function (id) { var e = $(id); return e && e.style.display === 'block'; });
@@ -154,6 +185,16 @@
   window.addEventListener('popstate', apriDaIndirizzo);
   if (document.readyState === 'complete') setTimeout(apriDaIndirizzo, 0);
   else window.addEventListener('load', function () { setTimeout(apriDaIndirizzo, 0); });
+
+  var ctlOrig = window.cercaTestoLibero;
+  if (typeof ctlOrig === 'function') {
+    window.cercaTestoLibero = function () {
+      var r = ctlOrig.apply(this, arguments);
+      var q = (($('ricerca-libera') || {}).value || '').trim();
+      if (q) vaiA('/ricerca', '?q=' + encodeURIComponent(q));
+      return r;
+    };
+  }
 
   /* =====================================================================
      9. CHI SONO (prima della navigazione: serve a /chi-siamo)
@@ -191,7 +232,7 @@
     var q = location.search.toLowerCase();
     return location.pathname === '/instagram' || /utm_source=(ig|instagram)/.test(q) || /instagram\.com/i.test(document.referrer || '');
   }
-  if (daInstagram()) {
+  window.fwBenvenutoIg = function () {
     var hero = $('hero-trust');
     if (hero && !$('fw-ig-benvenuto')) {
       hero.insertAdjacentHTML('afterbegin',
@@ -202,10 +243,14 @@
         '<a href="#wizard-container" class="fw-ig-a fw-ig-a--main" data-fw-ig-go="wizard">Trova il vino per stasera</a>' +
         '<a href="/wine-dna" class="fw-ig-a" data-fw-ig-go="dna">Scopri il tuo Wine DNA</a>' +
         '<a href="/confronta" class="fw-ig-a" data-fw-ig-go="confronta">Confronta le bottiglie che hai</a>' +
-        '</div></div>');
+        '</div>' +
+        '<ol class="fw-ig-passi"><li><b>Il piatto</b> che hai in tavola</li><li><b>L\u2019occasione</b>: cena a due, amici, relax…</li><li><b>Il budget</b>: e ricevi il vino giusto, più un\u2019alternativa economica e una per alzare il livello</li></ol>' +
+        '<p class="fw-ig-l" style="margin:10px 0 0">Gratis e senza registrazione. Nuovi abbinamenti ogni settimana su <a data-fw-ig href="' + IG_URL + '" target="_blank" rel="noopener">@forwine.app</a>.</p>' +
+        '</div>');
       track('instagram_landing', { path: location.pathname });
     }
-  }
+  };
+  if (daInstagram()) window.fwBenvenutoIg();
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-fw-ig-go]'); if (!a) return;
     e.preventDefault();
@@ -368,7 +413,7 @@
         if (wizard && head && !head.querySelector('.fw-wiz-chips')) {
           head.insertAdjacentHTML('beforeend', '<div class="fw-wiz-chips fw-wiz-chips--ris" aria-label="Le tue scelte: tocca per cambiarle">' + chipsHTML(0) + '</div>');
         }
-        if (!wizard && head && ricerca.ris && ricerca.ris.length > 3) {
+        if (!wizard && head && ricerca.ris && ricerca.ris.length > 1) {
           head.insertAdjacentHTML('afterend', barraRicercaHTML(ricerca.ris));
           riordinaDom();
         }
@@ -518,11 +563,58 @@
         '<p class="fw-dna-salva-n">Account gratuito, bastano email e password. Nessuna newsletter senza il tuo consenso.</p></div>';
     azioni.insertAdjacentHTML('beforebegin', html);
   }
+  // Anteprima + email: prima della mail si vedono profilo e tratti; vini, motivazioni e prossimo passo si sbloccano
+  // creando l'account gratuito (email e password, il sistema di accesso già presente nel sito).
+  var LS_SBLOCCATO = 'forwine_dna_sbloccato';
+  var sbloccato = function () { try { return !!window.utenteLoggato || localStorage.getItem(LS_SBLOCCATO) === '1'; } catch (e) { return !!window.utenteLoggato; } };
+  function sblocca(motivo) {
+    try { localStorage.setItem(LS_SBLOCCATO, '1'); } catch (e) {}
+    var r = $('dna-result-container'); if (r) r.classList.remove('fw-dna-lock');
+    var g = $('fw-dna-gate'); if (g) g.remove();
+    if (motivo) track('dna_unlock', { via: motivo });
+    boxDna();
+  }
+  function gateDna() {
+    var res = $('dna-result-container'); if (!res || res.hidden) return;
+    if (sbloccato()) { res.classList.remove('fw-dna-lock'); boxDna(); return; }
+    var tratti = res.querySelector('.fwd-blocco'); if (!tratti || $('fw-dna-gate')) return;
+    res.classList.add('fw-dna-lock');
+    var vecchio = $('fw-dna-salva'); if (vecchio) vecchio.remove();
+    tratti.insertAdjacentHTML('afterend',
+      '<div class="fw-dna-gate" id="fw-dna-gate">' +
+      '<p class="fw-dna-salva-t">Il tuo profilo completo è pronto</p>' +
+      '<p>Inserisci la tua email per vedere <b>i vini più compatibili con te</b>, perché li abbiamo scelti e il tuo prossimo passo. Il Wine DNA resta salvato nel tuo account gratuito e i consigli si adattano ai tuoi gusti.</p>' +
+      '<form data-fw-dna-gate novalidate><label class="fw-sr" for="fw-dna-email">La tua email</label>' +
+      '<input type="email" id="fw-dna-email" required autocomplete="email" placeholder="La tua email">' +
+      '<button type="submit" class="fwd-btn">Vedi il mio profilo completo</button></form>' +
+      '<p class="fw-dna-salva-n">Ti chiediamo solo di scegliere una password. Niente newsletter senza il tuo consenso. <a href="/privacy.html" target="_blank" rel="noopener">Privacy</a></p>' +
+      '<button type="button" class="fw-dna-salta" data-fw-dna-salta>Continua senza email</button>' +
+      '</div>');
+    track('dna_gate_view');
+  }
   var dnaRes = $('dna-result-container');
   if (dnaRes && window.MutationObserver) {
-    new MutationObserver(function () { if (!dnaRes.hidden && !$('fw-dna-salva')) { boxDna(); track('dna_save_prompt_view'); } })
+    new MutationObserver(function () { if (!dnaRes.hidden) gateDna(); })
       .observe(dnaRes, { attributes: true, attributeFilter: ['hidden'] });
   }
+  document.addEventListener('submit', function (e) {
+    var f = e.target.closest && e.target.closest('[data-fw-dna-gate]'); if (!f) return;
+    e.preventDefault();
+    var em = ($('fw-dna-email') || {}).value || '';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.trim())) { if (window.fwToast) window.fwToast('Controlla l\u2019indirizzo email.'); return; }
+    try { localStorage.setItem(LS_DA_SALVARE, '1'); } catch (x) {}
+    var m = $('modal-auth');
+    if (m) { m.style.display = 'flex'; m.style.zIndex = '10050'; }
+    if (typeof window.toggleAuthForm === 'function') window.toggleAuthForm('registrazione');
+    var reg = $('reg-email'); if (reg) reg.value = em.trim();
+    var pw = $('reg-password'); if (pw) pw.focus();
+    track('dna_gate_email');
+    salvaDnaQuandoLoggato();
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-fw-dna-salta]'); if (!b) return;
+    sblocca('salta');
+  });
   var attesa = null;
   function salvaDnaQuandoLoggato() {
     if (attesa) return;
@@ -532,6 +624,10 @@
       if (window.utenteLoggato && typeof window.fwCloudSave === 'function') {
         clearInterval(attesa); attesa = null;
         var dna = leggiDna();
+        if ($('fw-dna-gate')) {
+          sblocca('account');
+          var m = $('modal-auth'); if (m) { m.style.display = 'none'; m.style.zIndex = ''; }
+        }
         if (dna && localStorage.getItem(LS_DA_SALVARE)) {
           window.fwCloudSave({ wineDna: dna });
           try { localStorage.removeItem(LS_DA_SALVARE); } catch (e) {}
