@@ -88,3 +88,14 @@ button.pap-buy.is-off, button.pap-buy[disabled], button.pap-buy[disabled]:hover 
 .fw-chi-testo { margin-left: auto; margin-right: auto; }
 .fw-chi-testo p { margin: 0 0 14px; }
 .fw-chi-testo a { color: #722F37; }
+
+/* ---------- Wine DNA: anteprima + email ---------- */
+#dna-result-container.fw-dna-lock .fwd-blocco ~ .fwd-blocco { filter: blur(6px); opacity: .45; pointer-events: none; user-select: none; max-height: 220px; overflow: hidden; }
+#dna-result-container.fw-dna-lock .fwd-azioni #fwd-tutti { display: none; }
+.fw-dna-gate { border: 1px solid #C5A059; background: #fff; border-radius: 14px; padding: 20px; margin: 18px 0; text-align: left; box-shadow: 0 10px 30px rgba(114,47,55,.08); }
+.fw-dna-gate form { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.fw-dna-gate input { flex: 1; min-width: 200px; font: inherit; padding: 12px 14px; border: 1px solid #D9CFC4; border-radius: 10px; min-height: 46px; box-sizing: border-box; }
+.fw-dna-salta { background: none; border: 0; color: #7A6E70; text-decoration: underline; font-size: .82rem; cursor: pointer; padding: 6px 0; margin-top: 4px; }
+.fw-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.fw-ig-passi { margin: 12px 0 0; padding-left: 20px; color: #4A4244; }
+.fw-ig-passi li { margin: 3px 0; }

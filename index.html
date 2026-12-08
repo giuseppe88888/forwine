@@ -5464,7 +5464,10 @@
       function statoTesto(v) {
         var s = v.stato || '';
         if (v.esaurito === true) return 'Esaurito: al momento non acquistabile';
-        if (/esaurit|sold out/i.test(s) && v.annataListino && s.indexOf(v.annataListino) < 0) return s + ' · in listino l\u2019annata ' + v.annataListino;
+        if (/esaurit|sold out/i.test(s) && v.annataListino && s.indexOf(v.annataListino) < 0) {
+          var vecchia = (s.match(/\d{4}/) || [''])[0];
+          return 'Disponibile l\u2019annata ' + v.annataListino + (vecchia ? ' · la ' + vecchia + ' è esaurita' : '');
+        }
         if (/in produzione/i.test(s)) return 'Annata ' + (v.annataListino || '') + ' in produzione: chiedi alla cantina quando sarà disponibile';
         return s;
       }
