@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Pagina d'ingresso di forwine.app/instagram: titolo e descrizione propri per Google e per la condivisione,
+     poi carica l'app completa (index.html), che apre la sezione giusta.
+     Generata automaticamente: non serve modificarla quando cambi index.html. -->
+<title>FORWINE | Arrivi da Instagram? Trova il vino giusto in 3 click</title>
+<meta name="description" content="Lo stesso sommelier dei reel: dici cosa mangi, l’occasione e il budget e FORWINE ti dice cosa stappare.">
+<link rel="canonical" href="https://forwine.app/">
+<meta property="og:title" content="FORWINE | Arrivi da Instagram? Trova il vino giusto in 3 click">
+<meta property="og:description" content="Lo stesso sommelier dei reel: dici cosa mangi, l’occasione e il budget e FORWINE ti dice cosa stappare.">
+<meta property="og:url" content="https://forwine.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FORWINE">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=1200&amp;q=80">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/jpeg" href="logo%20quadrato.jpg">
+<style>body{margin:0;background:#FCFAF8;font-family:system-ui,sans-serif;color:#722F37}.c{display:flex;min-height:100vh;align-items:center;justify-content:center;letter-spacing:.3em;font-weight:700}</style>
+</head>
+<body>
+<div class="c">FORWINE</div>
+<noscript><p style="text-align:center"><a href="/">Apri FORWINE</a></p></noscript>
+<script>
+fetch('/index.html', { cache: 'no-cache' })
+  .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+  .then(function (h) { document.open(); document.write(h); document.close(); })
+  .catch(function () { location.replace('/'); });
+</script>
+</body>
+</html>

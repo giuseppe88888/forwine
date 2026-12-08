@@ -135,7 +135,8 @@
   });
 
   function apriDaIndirizzo() {
-    var path = location.pathname.replace(/\/+$/, '') || '/';
+    var path = location.pathname.replace(/\/+$/, '').replace(/\.html$/, '') || '/';
+    if (path === '/index') path = '/index.html';
     var p = PAGINE[path];
     silenzioso = true;
     try {
