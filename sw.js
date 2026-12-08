@@ -1,5 +1,5 @@
-const CACHE_NAME = 'forwine-cache-v2';
-const urlsToCache = ['./', './index.html', './style.css', './motore.js', './confronta.js', './database.js'];
+const CACHE_NAME = 'forwine-cache-v3';
+const urlsToCache = ['./', './style.css', './motore.js', './confronta.js', './database.js'];
 
 self.addEventListener('install', event => {
   self.skipWaiting();
