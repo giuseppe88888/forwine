@@ -72,10 +72,10 @@
       title: 'F for Restaurant: abbinamenti vino al tavolo con un QR code | FORWINE',
       desc: 'F for Restaurant porta al tavolo gli abbinamenti tra i piatti della tua carta e le bevande, con un QR code. Piani, prezzi e domande frequenti.'
     },
-    '/chi-sono': {
+    '/chi-siamo': {
       apri: 'fwApriChiSono',
-      title: 'Chi c’è dietro FORWINE | FORWINE',
-      desc: 'La storia di FORWINE, il sommelier tascabile: chi lo ha creato e perché.'
+      title: 'Chi siamo: due studenti e un sommelier tascabile | FORWINE',
+      desc: 'Chi c\u2019è dietro FORWINE: due studenti di Economia e di Viticoltura ed Enologia a Piacenza, uno calabrese e uno pugliese.'
     }
   };
 
@@ -155,14 +155,13 @@
   else window.addEventListener('load', function () { setTimeout(apriDaIndirizzo, 0); });
 
   /* =====================================================================
-     9. CHI SONO (prima della navigazione: serve a /chi-sono)
+     9. CHI SONO (prima della navigazione: serve a /chi-siamo)
      ===================================================================== */
   window._fwApriChiSono = function () {
     var s = $('sezione-chi-sono');
     if (!s || s.getAttribute('data-pronta') !== 'true') return false;
     if (typeof window.nascondiExtra === 'function') window.nascondiExtra();
     ['hero-trust', 'risultati', 'loading-screen', 'sezione-profilo', 'sezione-confronta', 'sezione-tavola', 'fw-gusto', 'sezione-poggio', 'sezione-f-restaurant'].forEach(nascondi);
-    var f = $('fw-chi-foto'); if (f && f.getAttribute('src')) f.hidden = false;
     s.style.display = 'block';
     window.scrollTo({ top: 0, behavior: 'smooth' });
     track('chi_sono_open');
@@ -171,7 +170,7 @@
   if (!window.fwApriChiSono) {
     window.fwApriChiSono = function () {
       var r = window._fwApriChiSono();
-      if (r !== false) vaiA('/chi-sono');
+      if (r !== false) vaiA('/chi-siamo');
       return r;
     };
   }

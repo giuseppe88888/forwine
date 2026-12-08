@@ -83,3 +83,4 @@ button.pap-buy.is-off, button.pap-buy[disabled], button.pap-buy[disabled]:hover 
   body:has(.pap-fab.on) { padding-bottom: 76px; }
   .fw-wiz-bar { padding: 0 2px; }
 }
+.fw-chi-testo { max-width: 720px; margin-top: 14px; line-height: 1.7; } .fw-chi-cred { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 8px; } .fw-chi-cred li { background: #F5EEE6; border-radius: 10px; padding: 10px 14px; }

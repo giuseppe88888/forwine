@@ -2051,22 +2051,22 @@
                 <p class="pap-note" id="pap-condizioni" style="max-width:760px;margin:16px auto 0;text-align:center;"></p>
             </section>
 
-            <!-- CHI SONO: struttura pronta. Resta nascosta (anche da menu e sitemap) finché data-pronta="false".
-                 Per pubblicarla: completa i testi tra [ ], metti la foto in fw-chi-foto, imposta data-pronta="true",
-                 aggiungi https://forwine.app/chi-sono a sitemap.xml. Nessun contenuto è stato inventato. -->
-            <section id="sezione-chi-sono" class="fw-compare fw-chi" style="display:none" data-pronta="false" aria-labelledby="fw-chi-t">
-                <button type="button" class="dna-close-btn" onclick="tornaAllaHome()" aria-label="Chiudi la sezione Chi sono">&times;</button>
-                <p class="fw-eyebrow">Chi c'è dietro FORWINE</p>
-                <h2 id="fw-chi-t" class="serif-font">[Titolo: es. «Ciao, sono …»]</h2>
-                <div class="fw-chi-grid">
-                    <img id="fw-chi-foto" src="" alt="[Nome e cognome]" width="480" height="600" loading="lazy" hidden>
-                    <div>
-                        <p>[La tua storia: perché hai creato FORWINE]</p>
-                        <p>[Studi e competenze sul vino]</p>
-                        <ul class="fw-chi-cred"><li>[Credenziale 1]</li><li>[Credenziale 2]</li></ul>
-                    </div>
+            <!-- CHI SIAMO -->
+            <section id="sezione-chi-sono" class="fw-compare fw-chi" style="display:none" data-pronta="true" aria-labelledby="fw-chi-t">
+                <button type="button" class="dna-close-btn" onclick="tornaAllaHome()" aria-label="Chiudi la sezione Chi siamo">&times;</button>
+                <p class="fw-eyebrow">Chi siamo</p>
+                <h2 id="fw-chi-t" class="serif-font">Due studenti del Sud, una domanda: che vino apriamo stasera?</h2>
+                <div class="fw-chi-testo">
+                    <p>Siamo due ragazzi del Sud: uno viene dalla Calabria, l'altro dalla Puglia. Ci siamo trovati a Piacenza, dove studiamo, uno Economia e l'altro Viticoltura ed Enologia.</p>
+                    <p>Veniamo da due terre in cui il vino è di casa, eppure ci siamo accorti che davanti allo scaffale, al ristorante o prima di una cena con gli amici la domanda è sempre la stessa: quale bottiglia prendo? Le risposte che si trovano in giro sono spesso troppo tecniche o troppo vaghe.</p>
+                    <p>Così abbiamo messo insieme quello che studiamo. Da una parte le conoscenze di viticoltura ed enologia, per capire i vini e gli abbinamenti; dall'altra quelle di economia, per costruire un servizio semplice, gratuito e che possa crescere. È nato FORWINE: dici cosa mangi, l'occasione e quanto vuoi spendere, e in tre scelte trovi il vino giusto.</p>
+                    <p>FORWINE è un progetto indipendente e in continua crescita. Se un consiglio non ti convince o vuoi proporci un'idea, scrivici a <a href="mailto:forwine.app@gmail.com">forwine.app@gmail.com</a> o su <a data-fw-ig href="https://www.instagram.com/forwine.app/" target="_blank" rel="noopener">Instagram</a>.</p>
+                    <ul class="fw-chi-cred">
+                        <li><strong>Viticoltura ed Enologia</strong> · studi universitari a Piacenza</li>
+                        <li><strong>Economia</strong> · studi universitari a Piacenza</li>
+                        <li><strong>Origini</strong> · Calabria e Puglia</li>
+                    </ul>
                 </div>
-                <!-- RECENSIONI E TESTIMONIANZE: aggiungi qui solo testimonianze reali, con il consenso di chi le ha scritte. -->
             </section>
 
             <!-- I TUOI VINI: sezione unica che integra La mia cantina (vini salvati) e I tuoi consigli (ex "Il tuo gusto").
@@ -4160,6 +4160,7 @@
         <nav class="fwf-col fwf-col--info" aria-labelledby="fwf-info-t">
           <h2 class="fwf-h" id="fwf-info-t">Informazioni</h2>
           <ul class="fwf-links fwf-links--plain">
+            <li><a href="/chi-siamo" onclick="if (window.fwApriChiSono) { window.fwApriChiSono(); return false; } return true;">Chi siamo</a></li>
             <li><a href="#faq" onclick="return fwFooterApri(event, 'faq');">Domande frequenti</a></li>
             <li><a href="mailto:forwine.app@gmail.com">Contatti</a></li>
             <li><a href="./privacy.html">Privacy Policy</a></li>
