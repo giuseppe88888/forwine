@@ -1,0 +1,90 @@
+/* FORWINE · stili delle funzioni aggiunte l'8 dicembre 2026 (vedi forwine-plus.js). Solo classi nuove con prefisso fw-/pap-. */
+
+/* ---------- Wizard: riepilogo e indietro ---------- */
+.fw-wiz-bar { max-width: 860px; margin: 0 auto 14px; }
+.fw-wiz-top { display: flex; justify-content: space-between; align-items: center; min-height: 40px; }
+.fw-wiz-step { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: #7A6E70; font-weight: 700; }
+.fw-wiz-back { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #D9CFC4; color: #722F37;
+  border-radius: 999px; padding: 10px 18px; font-weight: 700; font-size: .9rem; cursor: pointer; min-height: 44px; }
+.fw-wiz-back:hover, .fw-wiz-back:focus-visible { border-color: #722F37; outline: none; }
+.fw-wiz-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.fw-wiz-chip { display: inline-flex; align-items: center; gap: 6px; background: #F5EEE6; border: 1px solid #E5D9CC; color: #2A2A2A;
+  border-radius: 999px; padding: 8px 14px; font-size: .88rem; cursor: pointer; min-height: 40px; }
+.fw-wiz-chip span { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: #8A7A52; font-weight: 700; }
+.fw-wiz-chip i { font-size: .7rem; color: #722F37; }
+.fw-wiz-chip.is-on { border-color: #722F37; background: #fff; }
+.fw-wiz-chips--ris { justify-content: center; margin: 12px 0 4px; }
+
+/* ---------- Ricerca: ordina e filtra ---------- */
+.fw-sbar { list-style: none; display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; justify-content: space-between;
+  background: #fff; border: 1px solid #EBE5DF; border-radius: 12px; padding: 12px 16px; margin: 0 0 22px; }
+.fw-sbar label { font-size: .85rem; color: #4A4244; display: flex; align-items: center; gap: 8px; }
+.fw-sbar select { font: inherit; padding: 8px 10px; border: 1px solid #D9CFC4; border-radius: 8px; background: #FCFAF8; min-height: 40px; }
+.fw-sbar-tipi { display: flex; flex-wrap: wrap; gap: 6px; }
+.fw-sbar-tipi button { border: 1px solid #E5D9CC; background: #FCFAF8; border-radius: 999px; padding: 7px 12px; font-size: .82rem; cursor: pointer; min-height: 36px; }
+.fw-sbar-tipi button[aria-pressed="true"] { background: #722F37; border-color: #722F37; color: #fff; }
+
+/* ---------- Confronto: verdetto ---------- */
+.fw-verdetto { max-width: 860px; margin: 22px auto; background: #1C1417; color: #F8F3EB; border-radius: 14px; padding: 22px 24px; border-left: 4px solid #C5A059; }
+.fw-verdetto p { margin: 0 0 8px; line-height: 1.55; }
+.fw-verdetto-k { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: #C5A059; font-weight: 700; }
+.fw-verdetto-h { font-family: var(--fw-font-titolo, 'Playfair Display', serif); font-size: 1.45rem; }
+.fw-verdetto ul { margin: 8px 0 10px; padding-left: 20px; }
+.fw-verdetto li { margin: 4px 0; }
+.fw-verdetto-n { font-size: .8rem; color: #CFC4B6; }
+
+/* ---------- Instagram ---------- */
+.fw-ig { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; background: #fff; border: 1px solid #EBE5DF; border-radius: 16px; padding: 22px 24px; }
+.fw-ig > i { font-size: 2.2rem; color: #722F37; }
+.fw-ig > div { flex: 1; min-width: 220px; }
+.fw-ig h2 { margin: 0 0 4px; font-size: 1.3rem; }
+.fw-ig p { margin: 0; color: #757575; }
+.fwf-ig { margin-top: 8px; }
+.fw-ig-benvenuto { background: #F5EEE6; border: 1px solid #E5D9CC; border-radius: 14px; padding: 16px 18px; margin: 0 0 20px; }
+.fw-ig-k { margin: 0 0 4px; font-weight: 700; color: #722F37; }
+.fw-ig-l { margin: 0 0 12px; color: #4A4244; }
+.fw-ig-azioni { display: flex; flex-wrap: wrap; gap: 8px; }
+.fw-ig-a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #722F37;
+  color: #722F37; text-decoration: none; font-weight: 700; font-size: .9rem; background: #fff; }
+.fw-ig-a--main { background: #722F37; color: #fff; }
+
+/* ---------- Wine DNA: salva il profilo ---------- */
+.fw-dna-salva { border: 1px solid #E5D9CC; background: #FCFAF8; border-radius: 14px; padding: 18px 20px; margin: 18px 0; text-align: left; }
+.fw-dna-salva-t { font-weight: 700; font-size: 1.05rem; margin: 0 0 8px; color: #722F37; }
+.fw-dna-salva ul { margin: 0 0 14px; padding-left: 20px; }
+.fw-dna-salva li { margin: 3px 0; }
+.fw-dna-salva-n { font-size: .8rem; color: #7A6E70; margin: 10px 0 0; }
+
+/* ---------- Cantina partner: privati / HO.RE.CA., disponibilità, condizioni ---------- */
+.pap-pubblico { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 22px auto 6px; }
+.pap-pubblico button { border: 1px solid #D9CFC4; background: #fff; border-radius: 999px; padding: 10px 16px; font-weight: 700; font-size: .85rem; cursor: pointer; min-height: 44px; }
+.pap-pubblico button[aria-pressed="true"] { background: #6B1F2E; border-color: #6B1F2E; color: #fff; }
+.pap-p-horeca { display: none; }
+#sezione-poggio.is-horeca .pap-p-privati { display: none; }
+#sezione-poggio.is-horeca .pap-p-horeca { display: block; }
+button.pap-buy.is-off, button.pap-buy[disabled], button.pap-buy[disabled]:hover { background: #EDE7E1; border-color: #D9CFC4; color: #7A6E70; cursor: not-allowed; }
+.pap-card .pap-stato.is-off { color: #9B2C2C; }
+.pap-info { text-align: left; background: #FCFAF8; border: 1px solid #EBE5DF; border-radius: 12px; padding: 14px 16px; margin: 12px 0; font-size: .86rem; line-height: 1.5; }
+.pap-info-t { font-weight: 700; margin: 0 0 6px; color: #6B1F2E; }
+.pap-info ul { margin: 0; padding-left: 18px; }
+.pap-info li { margin: 3px 0; }
+#pap-condizioni .pap-info { max-width: 640px; margin: 0 auto; }
+
+/* ---------- Chi sono ---------- */
+.fw-chi-grid { display: grid; grid-template-columns: minmax(0, 320px) 1fr; gap: 28px; align-items: start; margin-top: 18px; }
+.fw-chi-grid img { width: 100%; height: auto; border-radius: 14px; }
+@media (max-width: 700px) { .fw-chi-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Mobile: il pulsante flottante non copre le CTA ---------- */
+@media (max-width: 640px) {
+  body .pap-fab, body .pap-fab.on { font-size: 0; gap: 6px; padding: 12px 14px; right: 12px; bottom: 12px; }
+  body .pap-fab i { font-size: 1.2rem; }
+  body .pap-fab .n { font-size: .76rem; }
+  body:has(.pap-fab.on) { padding-bottom: 76px; }
+  .fw-wiz-bar { padding: 0 2px; }
+}
+.fw-chi-testo { max-width: 720px; margin-top: 14px; line-height: 1.7; } .fw-chi-cred { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 8px; } .fw-chi-cred li { background: #F5EEE6; border-radius: 10px; padding: 10px 14px; }
+.fw-chi-testo, .fw-verdetto { text-align: left; }
+.fw-chi-testo { margin-left: auto; margin-right: auto; }
+.fw-chi-testo p { margin: 0 0 14px; }
+.fw-chi-testo a { color: #722F37; }

@@ -35,12 +35,15 @@
     <meta property="og:title" content="FORWINE | Stasera cosa mangi? Ti diciamo cosa stappare">
     <meta property="og:description" content="Non sai quale vino scegliere? Dì a FORWINE cosa stai mangiando e trova la bottiglia perfetta in 3 click.">
     <meta property="og:image" content="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80">
-    <meta property="og:url" content="https://forwine.app">
+    <meta property="og:url" content="https://forwine.app/">
+    <meta property="og:site_name" content="FORWINE">
+    <meta property="og:locale" content="it_IT">
     <meta property="og:type" content="website">
     <meta property="og:image:alt" content="Calici di vino rosso su un tavolo">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="canonical" href="https://forwine.app/">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"FORWINE","url":"https://forwine.app/","description":"Sommelier digitale: trova il vino adatto a piatto, occasione e budget, confrontalo e scopri il tuo Wine DNA.","applicationCategory":"LifestyleApplication","inLanguage":"it"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"FORWINE","url":"https://forwine.app/","description":"Sommelier digitale: trova il vino adatto a piatto, occasione e budget, confrontalo e scopri il tuo Wine DNA.","applicationCategory":"LifestyleApplication","inLanguage":"it","publisher":{"@id":"https://forwine.app/#org"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://forwine.app/#org","name":"FORWINE","url":"https://forwine.app/","logo":"https://forwine.app/logo%20quadrato.jpg","email":"forwine.app@gmail.com","sameAs":["https://www.instagram.com/forwine.app/"]}</script>
     
     <meta name="theme-color" content="#FCFAF8">
     
@@ -50,6 +53,7 @@
     <!-- Klaro: CSS locale per il gestore del consenso -->
     <link rel="stylesheet" href="klaro.min.css">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="forwine-plus.css">
     <!-- Klaro: prima la configurazione, poi la libreria -->
     <script defer type="application/javascript" src="klaro-config.js"></script>
     <script defer data-config="klaroConfig" type="application/javascript" src="klaro-no-css.js"></script>
@@ -1582,23 +1586,6 @@
                 <p class="fw-lead">Tre scelte, nessuna registrazione: piatto, occasione e budget. Ricevi il vino giusto e, quando ci sono, un'alternativa più economica e una per alzare il livello.</p>
                 <a class="fw-hero-cta" href="#wizard-container" onclick="var w=document.getElementById('wizard-container'); if(w){ w.scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'}); return false; }">Inizia dal piatto <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
                 <!-- WIZARD ENGINE --></div><figure class="fw-arch"><img src="vigneto.jpg" alt="Vigneto italiano" width="900" height="1100" fetchpriority="high"></figure></div>
-                <aside class="fwadv fwadv-feed" aria-label="Pubblicità partner: Sommelier Wine Box">
-                  <div class="fwadv-feed__top"><span class="fwadv-chip">ADV</span><span class="fwadv-kick">Partner FORWINE &middot; Pubblicità</span></div>
-                  <div class="fwadv-feed__body">
-                    <div class="fwadv-feed__art" role="img" aria-label="Sommelier Wine Box con vini italiani e francesi"></div>
-                    <div class="fwadv-feed__txt">
-                      <p class="fwadv-partner">In collaborazione con <b>Sommelier Wine Box</b></p>
-                      <h3 class="fwadv-feed__h">Scopri nuovi vini, direttamente a casa.</h3>
-                      <div class="fwadv-price"><strong>2 vini a 9 &euro;</strong><span class="fwadv-was">39 &euro;</span></div>
-                      <p class="fwadv-sub">Spedizione esclusa &middot; prima box di prova</p>
-                      <a class="fwadv-cta" href="https://www.sommelierwinebox.com/pages/selezione-stagionale" target="_blank" rel="sponsored noopener">Scopri la box <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                    </div>
-                  </div>
-                  <div class="fwadv-feed__fine">
-                    <span><b>Condizioni:</b> il periodo di prova è seguito da un possibile passaggio al club trimestrale. Leggi prezzo, tempi e disdetta sul sito del partner prima dell'ordine.</span>
-                    <span>FORWINE può ricevere una commissione sugli acquisti idonei. Link promozionale. Vendita vietata ai minori di 18 anni.</span>
-                  </div>
-                </aside>
 
                 <section id="wizard-container" class="wizard-engine">
                 <div id="progress-container" class="wizard-progress-wrap" aria-hidden="true">
@@ -1662,7 +1649,23 @@
                     <button type="button" class="search-tag" onclick="document.getElementById('ricerca-libera').value='Speziato'; nascondiExtra(); cercaTestoLibero();">Speziato</button>
                     <button type="button" class="search-tag" onclick="document.getElementById('ricerca-libera').value='Carne'; nascondiExtra(); cercaTestoLibero();">Per la carne</button>
                 </div>
-            
+                <aside class="fwadv fwadv-feed" aria-label="Pubblicità partner: Sommelier Wine Box">
+                  <div class="fwadv-feed__top"><span class="fwadv-chip">ADV</span><span class="fwadv-kick">Partner FORWINE &middot; Pubblicità</span></div>
+                  <div class="fwadv-feed__body">
+                    <div class="fwadv-feed__art" role="img" aria-label="Sommelier Wine Box con vini italiani e francesi"></div>
+                    <div class="fwadv-feed__txt">
+                      <p class="fwadv-partner">In collaborazione con <b>Sommelier Wine Box</b></p>
+                      <h3 class="fwadv-feed__h">Scopri nuovi vini, direttamente a casa.</h3>
+                      <div class="fwadv-price"><strong>2 vini a 9 &euro;</strong><span class="fwadv-was">39 &euro;</span></div>
+                      <p class="fwadv-sub">Spedizione esclusa &middot; prima box di prova</p>
+                      <a class="fwadv-cta" href="https://www.sommelierwinebox.com/pages/selezione-stagionale" target="_blank" rel="sponsored noopener">Scopri la box <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                    </div>
+                  </div>
+                  <div class="fwadv-feed__fine">
+                    <span><b>Condizioni:</b> il periodo di prova è seguito da un possibile passaggio al club trimestrale. Leggi prezzo, tempi e disdetta sul sito del partner prima dell'ordine.</span>
+                    <span>FORWINE può ricevere una commissione sugli acquisti idonei. Link promozionale. Vendita vietata ai minori di 18 anni.</span>
+                  </div>
+                </aside>
             </section>
 
             <div class="fw-below dna-section-wrapper">
@@ -1694,6 +1697,14 @@
                     <button type="button" onclick="apriConfronto()"><i class="fa-solid fa-scale-balanced"></i><strong>Confronta</strong><span>Affianca due o tre vini del database e guarda prezzo, aromi e abbinamenti.</span></button>
                     <button type="button" onclick="apriWineDNA()"><i class="fa-solid fa-dna"></i><strong>Wine DNA</strong><span>7 domande per scoprire il tuo profilo e cercare i vini giusti per te.</span></button>
                     <button type="button" onclick="apriMieiVini()"><i class="fa-solid fa-heart"></i><strong>I tuoi vini</strong><span>La cantina dei vini salvati col cuore e i consigli costruiti sui tuoi gusti.</span></button>
+                </section>
+                <section class="fw-block fw-ig" aria-labelledby="fw-ig-t">
+                    <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                    <div>
+                        <h2 id="fw-ig-t" class="serif-font">Ogni settimana un abbinamento nuovo, su Instagram</h2>
+                        <p>Reel brevi con il vino giusto per il piatto del momento. Li vedi lì, li ritrovi qui in 3 click.</p>
+                    </div>
+                    <a class="fw-btn" data-fw-ig href="https://www.instagram.com/forwine.app/" target="_blank" rel="noopener">Segui @forwine.app</a>
                 </section>
 
 
@@ -2031,9 +2042,31 @@
                     <p>Poggio al Pino 1872 SRLS coltiva a Cerreto Guidi, alle porte di Firenze, vecchi vigneti inerbiti con essenze spontanee, allevati ad archetto, capovolto e alberello, secondo i canoni dell'agricoltura biologica e biodinamica. La vinificazione avviene in giare di terracotta dell'Impruneta, senza chiarifica, filtrazione né stabilizzazione.</p>
                     <p class="pap-note">Le schede tecniche, le fotografie delle bottiglie e i prezzi qui riportati provengono dai materiali ufficiali della cantina. Gli abbinamenti con piatti e occasioni sono la classificazione editoriale di FORWINE. <strong>FORWINE ha una collaborazione commerciale con questa cantina.</strong></p>
                 </div>
+                <div class="pap-pubblico" role="group" aria-label="Mostra i prezzi per">
+                    <button type="button" data-pap-pubblico="privati" aria-pressed="true">Privati · IVA inclusa</button>
+                    <button type="button" data-pap-pubblico="horeca" aria-pressed="false">Ristoranti e HO.RE.CA. · IVA esclusa</button>
+                </div>
                 <div class="pap-grid" id="pap-grid"></div>
                 <p class="pap-note" style="margin-top:38px;text-align:center;">L'acquisto non si conclude su FORWINE: il pulsante «Acquista» prepara una richiesta di informazioni da inviare su WhatsApp a Cantina Poggio al Pino (<a href="https://wa.me/393455804703" target="_blank" rel="noopener noreferrer">+39 345 580 4703</a>), che risponderà su disponibilità, prezzi e modalità. Puoi richiedere anche una sola bottiglia.</p>
                 <p class="pap-note" id="pap-condizioni" style="max-width:760px;margin:16px auto 0;text-align:center;"></p>
+            </section>
+
+            <!-- CHI SIAMO -->
+            <section id="sezione-chi-sono" class="fw-compare fw-chi" style="display:none" data-pronta="true" aria-labelledby="fw-chi-t">
+                <button type="button" class="dna-close-btn" onclick="tornaAllaHome()" aria-label="Chiudi la sezione Chi siamo">&times;</button>
+                <p class="fw-eyebrow">Chi siamo</p>
+                <h2 id="fw-chi-t" class="serif-font">Due studenti del Sud, una domanda: che vino apriamo stasera?</h2>
+                <div class="fw-chi-testo">
+                    <p>Siamo due ragazzi del Sud: uno viene dalla Calabria, l'altro dalla Puglia. Ci siamo trovati a Piacenza, dove studiamo, uno Economia e l'altro Viticoltura ed Enologia.</p>
+                    <p>Veniamo da due terre in cui il vino è di casa, eppure ci siamo accorti che davanti allo scaffale, al ristorante o prima di una cena con gli amici la domanda è sempre la stessa: quale bottiglia prendo? Le risposte che si trovano in giro sono spesso troppo tecniche o troppo vaghe.</p>
+                    <p>Così abbiamo messo insieme quello che studiamo. Da una parte le conoscenze di viticoltura ed enologia, per capire i vini e gli abbinamenti; dall'altra quelle di economia, per costruire un servizio semplice, gratuito e che possa crescere. È nato FORWINE: dici cosa mangi, l'occasione e quanto vuoi spendere, e in tre scelte trovi il vino giusto.</p>
+                    <p>FORWINE è un progetto indipendente e in continua crescita. Se un consiglio non ti convince o vuoi proporci un'idea, scrivici a <a href="mailto:forwine.app@gmail.com">forwine.app@gmail.com</a> o su <a data-fw-ig href="https://www.instagram.com/forwine.app/" target="_blank" rel="noopener">Instagram</a>.</p>
+                    <ul class="fw-chi-cred">
+                        <li><strong>Viticoltura ed Enologia</strong> · studi universitari a Piacenza</li>
+                        <li><strong>Economia</strong> · studi universitari a Piacenza</li>
+                        <li><strong>Origini</strong> · Calabria e Puglia</li>
+                    </ul>
+                </div>
             </section>
 
             <!-- I TUOI VINI: sezione unica che integra La mia cantina (vini salvati) e I tuoi consigli (ex "Il tuo gusto").
@@ -2319,6 +2352,15 @@
         logo: FOTO.logo,
         listino: 'Listino HO.RE.CA. 2026',
         condizioni: 'Si può acquistare anche una sola bottiglia. Disponibilità, prezzi finali e spedizione sono da confermare con Poggio al Pino.',
+        // Condizioni mostrate PRIMA del contatto WhatsApp. Tratte dal listino della cantina.
+        // reso: DA COMPLETARE con la politica di reso concordata con la cantina (finché è vuoto il sito invita a chiederla).
+        vendita: {
+          quantita: 'Anche una sola bottiglia. Sconto del 3% da 36 bottiglie e del 5% da 72.',
+          spedizione: 'Costo calcolato dalla cantina in base a quantità e indirizzo, non compreso nei prezzi.',
+          consegna: 'Entro 48/72 ore dall\'accettazione dell\'ordine.',
+          pagamento: 'Anticipato o alla consegna.',
+          reso: ''
+        },
         condizioniEstese: 'Prezzi del listino HO.RE.CA. 2026, al netto di IVA 22% e validi fino a esaurimento scorte. Si può acquistare anche una sola bottiglia. Sconto del 3% da 36 bottiglie e del 5% da 72. Spese di spedizione da quantificare caso per caso, non comprese. Consegna entro 48/72 ore dall\'accettazione dell\'ordine. Pagamento anticipato o alla consegna.'
       };
 
@@ -4076,11 +4118,12 @@
     <footer class="fw-footer fwf" id="footer-forwine" aria-label="Informazioni e contatti FORWINE">
       <div class="fwf-inner">
         <div class="fwf-brand">
-          <a class="fwf-logo" href="./index.html" onclick="return fwFooterApri(event, 'home');" aria-label="FORWINE, pagina iniziale">FORWINE</a>
+          <a class="fwf-logo" href="/" onclick="return fwFooterApri(event, 'home');" aria-label="FORWINE, pagina iniziale">FORWINE</a>
           <p class="fwf-tagline">Il tuo sommelier digitale personale.</p>
           <p class="fwf-desc">Il vino giusto, per ogni occasione. Scopri nuove etichette, esplora gli abbinamenti e trova la bottiglia più adatta ai tuoi gusti.</p>
           <p class="fwf-signature">Scopri il vino. Trova il tuo gusto.</p>
           <a class="fwf-mail" href="mailto:forwine.app@gmail.com"><i class="fa-regular fa-envelope" aria-hidden="true"></i>forwine.app@gmail.com</a>
+          <a class="fwf-mail fwf-ig" data-fw-ig href="https://www.instagram.com/forwine.app/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i>@forwine.app su Instagram</a>
         </div>
 
         <nav class="fwf-col fwf-col--scopri" aria-labelledby="fwf-scopri-t">
@@ -4117,6 +4160,7 @@
         <nav class="fwf-col fwf-col--info" aria-labelledby="fwf-info-t">
           <h2 class="fwf-h" id="fwf-info-t">Informazioni</h2>
           <ul class="fwf-links fwf-links--plain">
+            <li><a href="/chi-siamo" onclick="if (window.fwApriChiSono) { window.fwApriChiSono(); return false; } return true;">Chi siamo</a></li>
             <li><a href="#faq" onclick="return fwFooterApri(event, 'faq');">Domande frequenti</a></li>
             <li><a href="mailto:forwine.app@gmail.com">Contatti</a></li>
             <li><a href="./privacy.html">Privacy Policy</a></li>
@@ -5395,7 +5439,50 @@
       }
       function prezzoTesto(v) {
         if (v.prezzoSuRichiesta || typeof v.prezzo !== 'number') return 'Prezzo su richiesta alla cantina';
-        return 'Listino cantina ' + eur(v.prezzo);
+        return 'Circa ' + eur(prezzoPrivati(v)) + ' IVA inclusa';
+      }
+      // Privati: prezzo IVA inclusa. Se la cantina comunica un prezzo al pubblico, inseriscilo in «prezzoPubblico»
+      // nella scheda del vino; altrimenti si mostra il listino HO.RE.CA. + IVA 22%.
+      function prezzoPrivati(v) {
+        return typeof v.prezzoPubblico === 'number' ? v.prezzoPubblico : Math.round(v.prezzo * 122) / 100;
+      }
+      function prezzoHTML(v, breve) {
+        if (v.prezzoSuRichiesta || typeof v.prezzo !== 'number')
+          return '<strong>Prezzo su richiesta</strong><span class="pap-prezzo-n">Etichetta non presente nel listino HO.RE.CA. 2026</span>';
+        return '<span class="pap-p-privati"><strong>' + eur(prezzoPrivati(v)) + '</strong><span class="pap-prezzo-n">' + (breve ? '' : '750 mL, ') +
+          'IVA inclusa' + (typeof v.prezzoPubblico === 'number' ? '' : ' (listino + IVA 22%)') + ', spedizione esclusa</span></span>' +
+          '<span class="pap-p-horeca"><strong>' + eur(v.prezzo) + '</strong><span class="pap-prezzo-n">HO.RE.CA., IVA esclusa · listino 2026</span></span>';
+      }
+      // 'si' = acquistabile · 'richiesta' = annata in produzione, si chiede la disponibilità · 'no' = esaurito
+      // Per segnare un vino esaurito aggiungi «esaurito: true» nella sua scheda.
+      function disponibilita(v) {
+        if (v.esaurito === true) return 'no';
+        if (/in produzione/i.test(v.stato || '')) return 'richiesta';
+        return 'si';
+      }
+      function statoTesto(v) {
+        var s = v.stato || '';
+        if (v.esaurito === true) return 'Esaurito: al momento non acquistabile';
+        if (/esaurit|sold out/i.test(s) && v.annataListino && s.indexOf(v.annataListino) < 0) return s + ' · in listino l\u2019annata ' + v.annataListino;
+        if (/in produzione/i.test(s)) return 'Annata ' + (v.annataListino || '') + ' in produzione: chiedi alla cantina quando sarà disponibile';
+        return s;
+      }
+      function etichettaAcquisto(v) { return disponibilita(v) === 'richiesta' ? 'Chiedi disponibilità' : 'Acquista'; }
+      function pulsanteAcquisto(v) {
+        if (disponibilita(v) === 'no')
+          return '<button type="button" class="pap-buy is-off" disabled aria-disabled="true">Esaurito</button>';
+        var q = qta(v.nome);
+        return '<button type="button" class="pap-buy' + (q ? ' is-in' : '') + '" data-pap-add="' + esc(v.nome) + '" data-pap-label="' + etichettaAcquisto(v) + '">' +
+          '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i>' + (q ? 'Nella richiesta' : etichettaAcquisto(v)) + '</button>';
+      }
+      function infoAcquistoHTML() {
+        var V = C.vendita || {};
+        var r = function (t, d) { return d ? '<li><b>' + t + '</b> ' + esc(d) + '</li>' : ''; };
+        return '<div class="pap-info"><p class="pap-info-t">Prima di inviare la richiesta</p><ul>' +
+          r('Chi vende:', C.ragioneSociale + ', ' + C.sede + '. FORWINE non incassa e non spedisce.') +
+          r('Quantità:', V.quantita) + r('Spedizione:', V.spedizione) + r('Tempi:', V.consegna) + r('Pagamento:', V.pagamento) +
+          r('Resi e bottiglie danneggiate:', V.reso || 'chiedi le condizioni alla cantina prima di confermare l\u2019ordine.') +
+          '</ul></div>';
       }
       function schedaHTML(v) {
         var corpo = '';
@@ -5435,6 +5522,9 @@
           var v = PAP.indice[r.nome];
           return s + (v && typeof v.prezzo === 'number' ? v.prezzo * r.q : 0);
         }, 0);
+      }
+      function totalePrivati() {
+        return carrello.reduce(function (t, r) { var v = PAP.indice[r.nome]; return t + (v && typeof v.prezzo === 'number' ? prezzoPrivati(v) * r.q : 0); }, 0);
       }
       function tuttiPrezzati() {
         return carrello.every(function (r) { var v = PAP.indice[r.nome]; return v && typeof v.prezzo === 'number'; });
@@ -5615,7 +5705,7 @@
       function indirizzoSito() {
         try {
           if (location.protocol === 'http:' || location.protocol === 'https:') {
-            return location.origin + location.pathname.replace(/index\.html?$/i, '') + '#poggio-al-pino';
+            return location.origin + '/cantina-poggio-al-pino';
           }
         } catch (e) {}
         return '';
@@ -5717,14 +5807,11 @@
           '<p class="pap-uva">' + esc(v.vitigno || '') + '</p>' +
           '<p class="pap-den">' + esc(v.denominazione || '') + '</p>' +
           premiHTML(v) +
-          '<p class="pap-prezzo">' + (typeof v.prezzo === 'number'
-            ? '<strong>' + eur(v.prezzo) + '</strong><span class="pap-prezzo-n">750 mL, listino HO.RE.CA. 2026, IVA esclusa</span>'
-            : '<strong>Prezzo su richiesta</strong><span class="pap-prezzo-n">Etichetta non presente nel listino HO.RE.CA. 2026</span>') + '</p>' +
-          (v.stato ? '<p class="pap-stato">' + esc(v.stato) + '</p>' : '') +
+          '<p class="pap-prezzo">' + prezzoHTML(v) + '</p>' +
+          (statoTesto(v) ? '<p class="pap-stato' + (disponibilita(v) === 'no' ? ' is-off' : '') + '">' + esc(statoTesto(v)) + '</p>' : '') +
           schedaHTML(v) +
-          '<div class="pap-foot">' + qtaHTML(v.nome) +
-          '<button type="button" class="pap-buy' + (q ? ' is-in' : '') + '" data-pap-add="' + esc(v.nome) + '">' +
-          '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i>' + (q ? 'Nella richiesta' : 'Acquista') + '</button>' +
+          '<div class="pap-foot">' + (disponibilita(v) === 'no' ? '' : qtaHTML(v.nome)) +
+          pulsanteAcquisto(v) +
           '</div></article>';
       }
 
@@ -5732,7 +5819,7 @@
         var g = $('pap-grid'); if (!g) return;
         g.innerHTML = PAP.vini.map(cardCatalogo).join('');
         var cond = $('pap-condizioni');
-        if (cond && !cond.textContent) cond.textContent = 'Condizioni di vendita indicate dalla cantina: ' + C.condizioniEstese;
+        if (cond && !cond.innerHTML) cond.innerHTML = infoAcquistoHTML();
       }
 
       function disegnaCarrello() {
@@ -5745,7 +5832,7 @@
         body.innerHTML = carrello.map(function (r) {
           var v = PAP.indice[r.nome];
           var riga = (typeof v.prezzo === 'number' && r.q > 1)
-            ? eur(v.prezzo) + ' × ' + r.q + ' = <strong>' + eur(v.prezzo * r.q) + '</strong>'
+            ? eur(prezzoPrivati(v)) + ' × ' + r.q + ' = <strong>' + eur(prezzoPrivati(v) * r.q) + '</strong> IVA inclusa'
             : esc(prezzoTesto(v));
           return '<div class="pap-riga">' +
             '<div class="pap-mini">' + fotoHTML(v) + '</div>' +
@@ -5760,11 +5847,12 @@
         foot.innerHTML =
           '<p class="pap-tot"><span>' + n + (n === 1 ? ' bottiglia' : ' bottiglie') + ' · ' + carrello.length +
           (carrello.length === 1 ? ' etichetta' : ' etichette') + '</span>' +
-          (tuttiPrezzati() ? '<strong>' + eur(imponibile()) + '</strong>' : '<strong>—</strong>') + '</p>' +
+          (tuttiPrezzati() ? '<strong>' + eur(totalePrivati()) + '</strong>' : '<strong>—</strong>') + '</p>' +
           '<p class="pap-cond">' + (tuttiPrezzati()
-            ? 'Totale indicativo calcolato sui prezzi del listino HO.RE.CA. 2026, IVA 22% esclusa e spedizione esclusa.'
+            ? 'Totale indicativo IVA inclusa, spedizione esclusa (listino HO.RE.CA. 2026: ' + eur(imponibile()) + ' IVA esclusa).'
             : 'Alcune etichette non hanno un prezzo a listino: sarà la cantina a indicartelo.') +
-          ' ' + esc(C.condizioni) + '</p>' +
+          ' Prezzo finale e disponibilità li conferma la cantina.</p>' +
+          infoAcquistoHTML() +
           '<details class="pap-anteprima"><summary>Vedi il messaggio che verrà inviato</summary>' +
           '<pre>' + esc(messaggio()) + '</pre></details>' +
           '<a class="pap-wa" href="' + esc(linkWhatsApp()) + '" target="_blank" rel="noopener noreferrer" data-pap-wa>' +
@@ -5787,7 +5875,7 @@
         Array.prototype.forEach.call(document.querySelectorAll('[data-pap-add]'), function (b) {
           var n = b.getAttribute('data-pap-add'), dentro = qta(n) > 0;
           b.classList.toggle('is-in', dentro);
-          b.innerHTML = '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i>' + (dentro ? 'Nella richiesta' : 'Acquista');
+          b.innerHTML = '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i>' + (dentro ? 'Nella richiesta' : (b.getAttribute('data-pap-label') || 'Acquista'));
         });
       }
 
@@ -5830,11 +5918,13 @@
         var p = el.querySelector('.fw-price');
         if (p) {
           p.innerHTML = (typeof v.prezzo === 'number')
-            ? 'Listino cantina: <strong>' + eur(v.prezzo) + '</strong> <span style="font-size:.84rem;color:#7A6E70;">(750 mL, HO.RE.CA. 2026, IVA esclusa)</span>'
+            ? 'Prezzo: <strong>' + eur(prezzoPrivati(v)) + '</strong> <span style="font-size:.84rem;color:#7A6E70;">(750 mL, IVA inclusa, spedizione esclusa · HO.RE.CA. ' + eur(v.prezzo) + ' IVA esclusa)</span>'
             : 'Prezzo <strong>su richiesta</strong> <span style="font-size:.84rem;color:#7A6E70;">(etichetta non presente nel listino 2026)</span>';
         }
         var dd = el.querySelector('dl dd');
-        if (el.classList.contains('fw-cf-col') && dd && typeof v.prezzo !== 'number') dd.textContent = 'su richiesta';
+        if (el.classList.contains('fw-cf-col') && dd) dd.textContent = (typeof v.prezzo === 'number')
+          ? eur(prezzoPrivati(v)) + ' IVA inclusa (HO.RE.CA. ' + eur(v.prezzo) + ' IVA esclusa)'
+          : 'su richiesta';
 
         // 4 · note di degustazione: mai un ripiego generico sulle etichette senza scheda
         if (v.senzaScheda) {
@@ -5857,9 +5947,7 @@
           el.appendChild(acts);
         }
         if (acts && !acts.querySelector('.pap-buy')) {
-          acts.insertAdjacentHTML('afterbegin',
-            '<button type="button" class="pap-buy' + (qta(v.nome) ? ' is-in' : '') + '" data-pap-add="' + esc(v.nome) + '">' +
-            '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i>' + (qta(v.nome) ? 'Nella richiesta' : 'Acquista') + '</button>');
+          acts.insertAdjacentHTML('afterbegin', pulsanteAcquisto(v));
         }
       }
 
@@ -6047,5 +6135,7 @@
     </script>
 
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"F for Restaurant","serviceType":"Abbinamento tra piatti e bevande per ristoranti","description":"Servizio digitale per ristoranti, pizzerie, bistrot ed enoteche: tramite QR code il cliente sceglie il piatto e riceve suggerimenti tra vino in bottiglia, vino al calice, birra e bevande analcoliche della carta del locale, senza scaricare un'app.","provider":{"@type":"Organization","name":"FORWINE","url":"https://forwine.app/"},"inLanguage":"it"}</script>
+    <script src="amazon-link.js"></script>
+    <script src="forwine-plus.js"></script>
 </body>
 </html>

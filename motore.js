@@ -131,10 +131,16 @@ function cercaTestoLibero() {
 
     if (typeof viniDatabase === 'undefined') return;
 
-    const risultati = viniDatabase.filter(v =>
-        v.nome.toLowerCase().includes(query) ||
-        (v.aroma && v.aroma.toLowerCase().includes(query)) ||
-        (v.motivo && v.motivo.toLowerCase().includes(query))
+    // Se la ricerca corrisponde al nome di uno o più vini (es. «Barolo»), mostriamo solo quelli:
+    // i vini che citano la parola solo nella descrizione («un'alternativa al Barolo») non sono risultati.
+    const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const nq = norm(query);
+    const perNome = viniDatabase.filter(v => norm(v.nome).includes(nq));
+    const risultati = perNome.length ? perNome : viniDatabase.filter(v =>
+        norm(v.aroma).includes(nq) ||
+        norm(v.motivo).includes(nq) ||
+        norm(v.regione).includes(nq) ||
+        norm(v.tipo).includes(nq)
     );
 
     generaCards(risultati, false, 0); // 0 = Nessun limite per la ricerca libera
