@@ -37,6 +37,12 @@
   .fw-v2 .fw-below .fw-tools, .fw-v2 .fw-below #pap-home, .fw-v2 .fw-below .fw-ig,
   .fw-v2 .fw-below .fw-cantine[aria-labelledby="fw-tav-t"] { display: none !important; }
 
+  /* Ancora più essenziale: via i suggerimenti sotto la ricerca, il contatore del database, il box «Sei una cantina»
+     (resta il link nel footer) e, nel footer, l'elenco degli strumenti e il riquadro F for Restaurant, che sono già nella fila Esplora */
+  .fw-v2 .fw-hero .search-tags-wrapper, .fw-v2 .fw-below .fw-block[aria-label="Il database FORWINE"],
+  .fw-v2 .fw-below .fw-cantine[aria-labelledby="fw-cant-t"],
+  .fw-v2 .fwf-col--scopri, .fw-v2 .fwf-pro, .fw-v2 .fwf-desc, .fw-v2 .fwf-signature { display: none !important; }
+
   /* /instagram: titolo, un esempio, un pulsante */
   .fw2-ig .fw-hero-copy > :not(.fw2-igbox) { display: none !important; }
   .fw2-ig .fw2-igbox { display: block; }
