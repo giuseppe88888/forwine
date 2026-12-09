@@ -403,6 +403,18 @@
     schede.forEach(function (li) { if (dopo) { dopo.insertAdjacentElement('afterend', li); dopo = li; } else lista.appendChild(li); });
   }
 
+  // Ricerca per nome: prima i vini il cui nome inizia con la parola cercata («Chianti…» prima di «Vin Santo del Chianti»)
+  function primaChiIniziaCosi(lista) {
+    var inp = $('ricerca-libera'), q = inp ? inp.value : '';
+    var n = function (t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim(); };
+    q = n(q); if (!q || ricerca.ordine !== 'pertinenza') return;
+    var schede = Array.prototype.slice.call(lista.querySelectorAll('.fw-res')).filter(function (li) { return li.querySelector('.fw-heart'); });
+    var inizia = schede.filter(function (li) { return n(li.querySelector('.fw-heart').getAttribute('data-nome')).indexOf(q) === 0; });
+    if (!inizia.length || inizia.length === schede.length) return;
+    var primo = schede[0];
+    inizia.forEach(function (li) { primo.parentNode.insertBefore(li, primo); });
+  }
+
   var gcOrig = window.generaCards;
   if (typeof gcOrig === 'function') {
     window.generaCards = function (ris, wizard, limite) {
@@ -416,6 +428,7 @@
         if (!wizard && head && ricerca.ris && ricerca.ris.length > 1) {
           head.insertAdjacentHTML('afterend', barraRicercaHTML(ricerca.ris));
           riordinaDom();
+          primaChiIniziaCosi(lista);
         }
       } catch (e) {}
       return r;

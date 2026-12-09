@@ -135,7 +135,10 @@ function cercaTestoLibero() {
     // i vini che citano la parola solo nella descrizione («un'alternativa al Barolo») non sono risultati.
     const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
     const nq = norm(query);
-    const perNome = viniDatabase.filter(v => norm(v.nome).includes(nq));
+    // Prima i vini il cui nome inizia con la ricerca («Chianti Classico» prima di «Vin Santo del Chianti»)
+    const perNome = viniDatabase.filter(v => norm(v.nome).includes(nq))
+        .map((v, i) => ({ v, i, s: norm(v.nome).startsWith(nq) ? 0 : 1 }))
+        .sort((a, b) => a.s - b.s || a.i - b.i).map(x => x.v);
     const risultati = perNome.length ? perNome : viniDatabase.filter(v =>
         norm(v.aroma).includes(nq) ||
         norm(v.motivo).includes(nq) ||

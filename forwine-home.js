@@ -20,23 +20,67 @@
     track('wizard_open', { src: src || '' });
   }
 
-  /* ---------- Menu laterale: anche Instagram, Chi siamo e Collabora (tolti dalla home su telefono) ---------- */
-  var menu = document.querySelector('#mobile-nav .mobile-nav-items');
-  if (menu && !menu.querySelector('[data-fw2-menu]')) {
+  /* ---------- Menu laterale (telefono e tablet): ordinato per gruppi, nello stile FORWINE ---------- */
+  var nav = $('mobile-nav');
+  var menu = nav && nav.querySelector('.mobile-nav-items');
+  if (menu && !menu.querySelector('.fw2m')) {
     var adv = menu.querySelector('.fwadv-mnav');
-    var voci =
-      '<a href="https://www.instagram.com/forwine.app/" target="_blank" rel="noopener" class="mobile-nav-item" data-fw2-menu data-fw-ig><i class="fa-brands fa-instagram"></i> Instagram</a>' +
-      '<a href="/chi-siamo" class="mobile-nav-item" data-fw2-menu="fwApriChiSono"><i class="fa-solid fa-user-group"></i> Chi siamo</a>' +
-      '<a href="mailto:forwine.app@gmail.com?subject=Proposta%20di%20collaborazione%20con%20FORWINE" class="mobile-nav-item" data-fw2-menu="collabora"><i class="fa-solid fa-handshake"></i> Sei una cantina? Collabora</a>';
-    if (adv) adv.insertAdjacentHTML('beforebegin', voci); else menu.insertAdjacentHTML('beforeend', voci);
+    var V = function (az, ic, t, d) {
+      return '<button type="button" class="fw2m-v" data-fw2m="' + az + '"><i class="' + ic + '" aria-hidden="true"></i>' +
+        '<span><b>' + t + '</b>' + (d ? '<small>' + d + '</small>' : '') + '</span></button>';
+    };
+    var html =
+      '<div class="fw2m">' +
+      '<button type="button" class="fw2m-cta" data-fw2m="trova">Trova il tuo vino <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>' +
+      '<p class="fw2m-h">Scegli il vino</p>' +
+      V('cerca', 'fa-solid fa-magnifying-glass', 'Cerca un vino', 'Per nome, piatto o aroma') +
+      V('apriConfronto', 'fa-solid fa-scale-balanced', 'Confronta', 'Quale bottiglia aprire tra due o tre') +
+      V('apriTavola', 'fa-solid fa-utensils', 'Tavola', 'Un vino per ogni portata') +
+      V('apriWineDNA', 'fa-solid fa-dna', 'Wine DNA', 'Il tuo profilo di gusto in 7 domande') +
+      V('settimana', 'fa-solid fa-star', 'Il vino della settimana', '') +
+      '<p class="fw2m-h">Il tuo spazio</p>' +
+      V('gestisciClickProfilo', 'fa-solid fa-user', 'Profilo', 'Accedi o gestisci il tuo account') +
+      V('mostraCantinaPulita', 'fa-solid fa-wine-bottle', 'La mia cantina', 'I vini salvati col cuore') +
+      V('apriConsigli', 'fa-solid fa-wand-magic-sparkles', 'I tuoi consigli', 'Suggerimenti sui tuoi gusti') +
+      '<p class="fw2m-h">FORWINE</p>' +
+      V('apriPoggioAlPino', 'fa-solid fa-award', 'Cantina partner', 'Le etichette di Poggio al Pino') +
+      V('apriFForRestaurant', 'fa-solid fa-bell-concierge', 'F for Restaurant', 'Per ristoranti: abbinamenti con un QR') +
+      V('fwApriChiSono', 'fa-solid fa-user-group', 'Chi siamo', '') +
+      V('instagram', 'fa-brands fa-instagram', 'Instagram', '@forwine.app') +
+      '</div>';
+    var piede =
+      '<div class="fw2m-piede">' +
+      '<a href="mailto:forwine.app@gmail.com">Contatti</a>' +
+      '<a href="mailto:?subject=Proposta%20di%20collaborazione%20con%20FORWINE" data-fw2m="collabora">Sei una cantina? Collabora</a>' +
+      '<a href="./privacy.html">Privacy</a><a href="./cookie.html">Cookie</a>' +
+      '</div>';
+    menu.querySelectorAll('.mobile-nav-item').forEach(function (el) { el.remove(); });
+    menu.insertAdjacentHTML('afterbegin', html);
+    if (adv) adv.insertAdjacentHTML('afterend', piede); else menu.insertAdjacentHTML('beforeend', piede);
+    nav.classList.add('fw2m-nav');
+
+    var chiudiMenu = function () { nav.classList.remove('active'); body.classList.remove('fw2m-open'); };
+    var allaHome = function () {
+      if (location.pathname !== '/' && typeof window.tornaAllaHome === 'function') window.tornaAllaHome();
+      else if ($('hero-trust') && getComputedStyle($('hero-trust')).display === 'none' && typeof window.tornaAllaHome === 'function') window.tornaAllaHome();
+    };
+    var scorriA = function (id) { setTimeout(function () { var el = $(id); if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' }); }, 60); };
     menu.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('[data-fw2-menu]'); if (!a) return;
-      var f = a.getAttribute('data-fw2-menu');
-      if (typeof window.toggleMobileMenu === 'function') window.toggleMobileMenu();
-      if (f === 'fwApriChiSono' && typeof window.fwApriChiSono === 'function') { e.preventDefault(); window.fwApriChiSono(); }
-      else if (f === 'collabora' && typeof window.forwineApriEmailCollaborazione === 'function') { window.forwineApriEmailCollaborazione(e); }
-      track('menu_v2', { v: f || 'instagram' });
+      var el = e.target.closest && e.target.closest('[data-fw2m]'); if (!el) return;
+      var az = el.getAttribute('data-fw2m');
+      track('menu_v2', { v: az });
+      if (az === 'collabora') { chiudiMenu(); if (window.forwineApriEmailCollaborazione) window.forwineApriEmailCollaborazione(e); return; }
+      e.preventDefault(); chiudiMenu();
+      if (az === 'trova') { allaHome(); scorriA('wizard-container'); return; }
+      if (az === 'settimana') { allaHome(); scorriA('fw-settimana'); return; }
+      if (az === 'cerca') { if (window.fwApriRicerca) window.fwApriRicerca(''); else { allaHome(); scorriA('ricerca-libera'); } setTimeout(function () { var i = $('ricerca-libera'); if (i) i.focus(); }, 120); return; }
+      if (az === 'instagram') { window.open('https://www.instagram.com/forwine.app/', '_blank', 'noopener'); return; }
+      var f = window[az]; if (typeof f === 'function') f();
     });
+    // Il menu si apre sopra la pagina: la pagina sotto non scorre, Esc lo chiude
+    new MutationObserver(function () { body.classList.toggle('fw2m-open', nav.classList.contains('active')); })
+      .observe(nav, { attributes: true, attributeFilter: ['class'] });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('active')) chiudiMenu(); });
   }
 
   /* ---------- Esplora: fila scorrevole al posto dei blocchi lunghi ---------- */
