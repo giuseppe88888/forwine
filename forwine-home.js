@@ -1,4 +1,4 @@
-/* FORWINE · nuova home (prova). Lavora solo quando <html> ha la classe fw-v2
+/* FORWINE · home più leggera su telefono (prova). Stesso stile di sempre; su PC non cambia nulla. Lavora solo quando <html> ha la classe fw-v2
    (forwine.app/?anteprima=1). Usa le funzioni esistenti: salva, avviaRicercaSimulata,
    apriConfronto, apriWineDNA, apriTavola, apriPoggioAlPino, apriMieiVini, apriFForRestaurant. */
 (function () {
@@ -12,22 +12,14 @@
   var body = document.body;
   track('home_v2_view');
 
-  /* ---------- Hero: testo più corto, 3 passi, un solo pulsante ---------- */
+  /* ---------- Su telefono il pulsante della hero apre il percorso a schermo intero (su PC non c'è) ---------- */
+  var mobile = window.matchMedia('(max-width: 700px)');
   var copy = document.querySelector('.fw-hero-copy');
-  var lead = copy && copy.querySelector('.fw-lead');
-  if (lead) lead.textContent = 'Tre tocchi e hai il vino giusto per stasera. Gratis, senza registrazione.';
   var cta = copy && copy.querySelector('.fw-hero-cta');
-  if (cta) {
-    cta.removeAttribute('onclick');
-    cta.innerHTML = 'Trova il mio vino <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>';
-    cta.insertAdjacentHTML('beforebegin',
-      '<ol class="fw2-passi" aria-label="Come funziona">' +
-      '<li><i class="fa-solid fa-utensils" aria-hidden="true"></i><b>Piatto</b><span>cosa mangi</span></li>' +
-      '<li><i class="fa-solid fa-champagne-glasses" aria-hidden="true"></i><b>Occasione</b><span>con chi sei</span></li>' +
-      '<li><i class="fa-solid fa-coins" aria-hidden="true"></i><b>Budget</b><span>quanto spendi</span></li></ol>');
-    cta.insertAdjacentHTML('afterend', '<p class="fw2-sotto">Ci vogliono 10 secondi.</p>');
-    cta.addEventListener('click', function (e) { e.preventDefault(); apriWizard('hero'); });
-  }
+  if (cta) cta.addEventListener('click', function (e) {
+    if (!mobile.matches) return;
+    e.preventDefault(); e.stopImmediatePropagation(); apriWizard('hero');
+  }, true);
 
   /* ---------- Wizard a schermo intero ---------- */
   var wiz = $('wizard-container');
@@ -114,14 +106,15 @@
     var v = esempio();
     copy.insertAdjacentHTML('beforeend',
       '<div class="fw2-igbox" id="fw2-igbox">' +
-      '<p class="fw2-ig-k"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Dai reel di @forwine.app</p>' +
-      '<h1 class="serif-font">Hai visto il reel?<br><em>Ora prova tu.</em></h1>' +
-      '<button type="button" class="fw2-cta" data-fw2-prova>Provalo ora <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>' +
-      (v ? '<div class="fw2-esempio"><p class="k">Esempio</p><p class="q">Pizza con gli amici, fino a 30 €</p><p class="a">' + esc(v.nome) + '</p></div>' : '') +
+      '<p class="fw-eyebrow">Dai reel di @forwine.app</p>' +
+      '<p class="fw-h1 serif-font">Hai visto il reel?<br><em>Ora prova tu.</em></p>' +
+      (v ? '<div class="fw2-esempio"><p class="k">Esempio</p><p>Pizza con gli amici, fino a 30 €</p><p class="a">' + esc(v.nome) + '</p></div>' : '') +
+      '<a class="fw-hero-cta" href="#wizard-container" data-fw2-prova>Provalo ora <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>' +
       '</div>');
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-fw2-prova]'); if (!b) return;
+    e.preventDefault();
     track('instagram_landing_cta', { cta: 'provalo' });
     apriWizard('instagram');
   });
