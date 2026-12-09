@@ -59,7 +59,7 @@
     <!-- NUOVA HOME (prova): attiva solo su chi apre forwine.app/?anteprima=1 (?anteprima=0 per tornare alla vecchia).
          Per mostrarla a tutti basta mettere true qui sotto. -->
     <script>
-      window.FW_V2_PER_TUTTI = false;
+      window.FW_V2_PER_TUTTI = true;
       try {
         var fwq = location.search;
         if (/[?&]anteprima=1/.test(fwq)) localStorage.setItem('fw_v2', '1');
