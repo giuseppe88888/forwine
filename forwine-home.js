@@ -25,9 +25,17 @@
   var menu = nav && nav.querySelector('.mobile-nav-items');
   if (menu && !menu.querySelector('.fw2m')) {
     var adv = menu.querySelector('.fwadv-mnav');
+    // Le voci che hanno una pagina propria sono link veri (<a href>), così Google le trova e le segue;
+    // il clic resta gestito qui sotto e apre la sezione senza ricaricare.
+    var PERCORSI = { cerca: '/ricerca', apriConfronto: '/confronta', apriTavola: '/tavola', apriWineDNA: '/wine-dna',
+      apriPoggioAlPino: '/cantina-poggio-al-pino', apriFForRestaurant: '/f-for-restaurant', fwApriChiSono: '/chi-siamo',
+      guide: '/guide/', instagram: 'https://www.instagram.com/forwine.app/' };
     var V = function (az, ic, t, d) {
-      return '<button type="button" class="fw2m-v" data-fw2m="' + az + '"><i class="' + ic + '" aria-hidden="true"></i>' +
-        '<span><b>' + t + '</b>' + (d ? '<small>' + d + '</small>' : '') + '</span></button>';
+      var dentro = '<i class="' + ic + '" aria-hidden="true"></i>' +
+        '<span><b>' + t + '</b>' + (d ? '<small>' + d + '</small>' : '') + '</span>';
+      var p = PERCORSI[az];
+      return p ? '<a class="fw2m-v" href="' + p + '" data-fw2m="' + az + '">' + dentro + '</a>'
+               : '<button type="button" class="fw2m-v" data-fw2m="' + az + '">' + dentro + '</button>';
     };
     var html =
       '<div class="fw2m">' +
@@ -38,6 +46,7 @@
       V('apriTavola', 'fa-solid fa-utensils', 'Tavola', 'Un vino per ogni portata') +
       V('apriWineDNA', 'fa-solid fa-dna', 'Wine DNA', 'Il tuo profilo di gusto in 7 domande') +
       V('settimana', 'fa-solid fa-star', 'Il vino della settimana', '') +
+      V('guide', 'fa-solid fa-book-open', 'Guide agli abbinamenti', 'Che vino con pizza, sushi, carbonara…') +
       '<p class="fw2m-h">Il tuo spazio</p>' +
       V('gestisciClickProfilo', 'fa-solid fa-user', 'Profilo', 'Accedi o gestisci il tuo account') +
       V('mostraCantinaPulita', 'fa-solid fa-wine-bottle', 'La mia cantina', 'I vini salvati col cuore') +
@@ -69,6 +78,7 @@
       var el = e.target.closest && e.target.closest('[data-fw2m]'); if (!el) return;
       var az = el.getAttribute('data-fw2m');
       track('menu_v2', { v: az });
+      if (az === 'guide') { chiudiMenu(); return; }
       if (az === 'collabora') { chiudiMenu(); if (window.forwineApriEmailCollaborazione) window.forwineApriEmailCollaborazione(e); return; }
       e.preventDefault(); chiudiMenu();
       if (az === 'trova') { allaHome(); scorriA('wizard-container'); return; }

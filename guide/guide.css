@@ -1,0 +1,61 @@
+/* Guide agli abbinamenti: stesso stile di FORWINE (bordeaux, oro, avorio; Playfair e Inter) */
+:root { --bordeaux: #722F37; --bordeaux-scuro: #5A252B; --oro: #C5A059; --avorio: #FCFAF8; --testo: #2A2A2A; --tenue: #6B5E60; --linea: #EBE5DF; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--avorio); color: var(--testo); font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+a { color: var(--bordeaux); }
+h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; line-height: 1.25; }
+
+.g-top { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 40px; background: rgba(252,250,248,.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--linea); }
+.g-logo { font-family: 'Playfair Display', Georgia, serif; font-size: 1.4rem; font-weight: 700; letter-spacing: 2px; color: var(--bordeaux); text-decoration: none; }
+.g-nav { display: flex; gap: 26px; flex-wrap: wrap; }
+.g-nav a { font-size: .72rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--testo); text-decoration: none; }
+.g-nav a:hover { color: var(--bordeaux); }
+
+.g-main { max-width: 760px; margin: 0 auto; padding: 32px 24px 64px; }
+.g-briciole { font-size: .8rem; color: var(--tenue); margin-bottom: 28px; }
+.g-briciole a { color: var(--tenue); }
+.g-eyebrow { margin: 0 0 10px; font-size: .72rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--oro); }
+h1 { font-size: clamp(2rem, 5vw, 2.8rem); color: var(--bordeaux); margin: 0 0 18px; }
+h2 { font-size: clamp(1.4rem, 3.4vw, 1.8rem); margin: 48px 0 14px; }
+h2::after { content: ''; display: block; width: 40px; height: 1px; margin-top: 12px; background: var(--oro); }
+h3 { font-size: 1.15rem; margin: 22px 0 6px; }
+.g-risposta { font-size: 1.12rem; line-height: 1.75; }
+.g-data { font-size: .8rem; color: var(--tenue); }
+
+.g-cta { margin: 32px 0; padding: 22px 24px; border: 1px solid var(--oro); border-radius: 12px; background: #fff; }
+.g-cta p { margin: 0 0 14px; }
+.g-btn { display: inline-block; margin: 4px 6px 4px 0; padding: 11px 22px; border-radius: 999px; background: var(--bordeaux); color: #fff; font-weight: 600; font-size: .92rem; text-decoration: none; }
+.g-btn:hover { background: var(--bordeaux-scuro); }
+.g-btn--ghost { background: transparent; color: var(--bordeaux); border: 1px solid var(--bordeaux); }
+.g-btn--ghost:hover { background: var(--bordeaux); color: #fff; }
+
+.g-vini { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.g-vino { padding: 18px 20px; background: #fff; border: 1px solid var(--linea); border-left: 3px solid var(--bordeaux); border-radius: 10px; }
+.g-vino h3 { margin: 0 0 4px; color: var(--bordeaux); }
+.g-vino p { margin: 6px 0 0; }
+.g-vino-meta { font-size: .78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--tenue); }
+.g-vino-aroma { font-size: .9rem; color: var(--tenue); }
+.g-vino-aroma span { font-weight: 600; }
+.g-lista { padding-left: 20px; }
+.g-lista li { margin-bottom: 8px; }
+
+.g-altre { margin-top: 56px; padding-top: 8px; border-top: 1px solid var(--linea); }
+.g-altre ul { padding-left: 20px; }
+.g-indice { list-style: none; padding: 0; margin: 28px 0; display: grid; gap: 12px; }
+.g-indice a { display: block; padding: 18px 20px; background: #fff; border: 1px solid var(--linea); border-radius: 10px; text-decoration: none; color: var(--testo); }
+.g-indice a:hover { border-color: var(--oro); }
+.g-indice strong { display: block; font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 1.2rem; color: var(--bordeaux); margin-bottom: 4px; }
+.g-indice span { font-size: .92rem; color: var(--tenue); }
+
+.g-foot { background: linear-gradient(180deg, #2B0914 0%, #1F0710 100%); border-top: 1px solid var(--oro); color: #D9C8C8; padding: 44px 24px; text-align: center; font-size: .9rem; }
+.g-foot-logo { font-family: 'Playfair Display', Georgia, serif; font-size: 1.3rem; letter-spacing: .38em; color: #FFFDF8; margin: 0 0 6px; }
+.g-foot nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; margin: 18px 0; }
+.g-foot a { color: #E3C98D; text-decoration: none; }
+.g-foot-n { font-size: .78rem; color: #BFAFAE; }
+
+@media (max-width: 700px) {
+  .g-top { padding: 14px 18px; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .g-nav { gap: 16px; }
+  .g-nav a { font-size: .68rem; letter-spacing: .14em; }
+  .g-main { padding: 22px 18px 48px; }
+}
