@@ -97,3 +97,6 @@
   .fw-v2 .pap-card > .pap-scheda, .fw-v2 .pap-card > .pap-foot { grid-column: 1 / -1; }
   .fw-v2 .pap-card h3 { font-size: 1.2rem; }
 }
+
+/* Voci del menu che sono link veri (per Google): stesso aspetto dei pulsanti */
+a.fw2m-v { text-decoration: none; box-sizing: border-box; }

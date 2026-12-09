@@ -74,6 +74,7 @@
     },
     '/ricerca': {
       apri: 'fwApriRicerca',
+      canon: '/', // la ricerca mostra la home con il campo di ricerca: per Google la pagina di riferimento è la home
       title: 'Cerca un vino per nome, piatto o aroma | FORWINE',
       desc: 'Cerca tra i vini del database FORWINE per nome, piatto, regione o aroma, e ordina i risultati per prezzo, valutazione o tipologia.'
     },
@@ -93,11 +94,15 @@
     var p = PAGINE[path];
     var t = p ? p.title : HOME.title, d = p ? p.desc : HOME.desc;
     var url = ORIGINE + (p ? path : '/');
+    var canon = ORIGINE + (p ? (p.canon || path) : '/');
+    // Immagine di condivisione propria per ogni pagina (file in /img/og/, generati da strumenti/genera-immagini.js)
+    var og = ORIGINE + '/img/og/' + (p ? path.slice(1) : 'home') + '.jpg';
     document.title = t;
     var set = function (sel, attr, val) { var e = metaEl(sel); if (e) e.setAttribute(attr, val); };
     set('meta[name="description"]', 'content', d);
-    set('link[rel="canonical"]', 'href', url);
+    set('link[rel="canonical"]', 'href', canon);
     set('meta[property="og:url"]', 'content', url);
+    set('meta[property="og:image"]', 'content', og);
     set('meta[property="og:title"]', 'content', p ? t : HOME.ogTitle);
     set('meta[property="og:description"]', 'content', p ? d : HOME.ogDesc);
   }
