@@ -55,6 +55,18 @@
     <link rel="stylesheet" href="klaro.min.css">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="forwine-plus.css">
+    <link rel="stylesheet" href="forwine-home.css">
+    <!-- NUOVA HOME (prova): attiva solo su chi apre forwine.app/?anteprima=1 (?anteprima=0 per tornare alla vecchia).
+         Per mostrarla a tutti basta mettere true qui sotto. -->
+    <script>
+      window.FW_V2_PER_TUTTI = false;
+      try {
+        var fwq = location.search;
+        if (/[?&]anteprima=1/.test(fwq)) localStorage.setItem('fw_v2', '1');
+        if (/[?&]anteprima=0/.test(fwq)) localStorage.removeItem('fw_v2');
+        if (window.FW_V2_PER_TUTTI || localStorage.getItem('fw_v2') === '1') document.documentElement.classList.add('fw-v2');
+      } catch (e) {}
+    </script>
     <!-- Klaro: prima la configurazione, poi la libreria -->
     <script defer type="application/javascript" src="klaro-config.js"></script>
     <script defer data-config="klaroConfig" type="application/javascript" src="klaro-no-css.js"></script>
@@ -6141,5 +6153,6 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"F for Restaurant","serviceType":"Abbinamento tra piatti e bevande per ristoranti","description":"Servizio digitale per ristoranti, pizzerie, bistrot ed enoteche: tramite QR code il cliente sceglie il piatto e riceve suggerimenti tra vino in bottiglia, vino al calice, birra e bevande analcoliche della carta del locale, senza scaricare un'app.","provider":{"@type":"Organization","name":"FORWINE","url":"https://forwine.app/"},"inLanguage":"it"}</script>
     <script src="amazon-link.js"></script>
     <script src="forwine-plus.js"></script>
+    <script src="forwine-home.js"></script>
 </body>
 </html>
