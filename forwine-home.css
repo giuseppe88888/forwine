@@ -21,7 +21,7 @@
   .fw2-wiz-open .fw-hero .step-section { animation: fw2Entra .25s ease both; }
 
   /* Gli altri strumenti in una fila da scorrere, con le schede di sempre */
-  .fw-v2 .fw2-esplora { display: block; margin: 26px 0 0; }
+  .fw-v2 .fw2-esplora { display: block; margin: 0; }
   .fw2-esplora h2 { margin: 0 0 12px; font-size: 1.4rem; }
   .fw2-fila { display: grid; grid-auto-flow: column; grid-auto-columns: 70%; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory;
     padding: 2px 2px 10px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
