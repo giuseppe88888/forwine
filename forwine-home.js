@@ -12,56 +12,32 @@
   var body = document.body;
   track('home_v2_view');
 
-  /* ---------- Su telefono il pulsante della hero apre il percorso a schermo intero (su PC non c'è) ---------- */
-  var mobile = window.matchMedia('(max-width: 700px)');
   var copy = document.querySelector('.fw-hero-copy');
-  var cta = copy && copy.querySelector('.fw-hero-cta');
-  if (cta) cta.addEventListener('click', function (e) {
-    if (!mobile.matches) return;
-    e.preventDefault(); e.stopImmediatePropagation(); apriWizard('hero');
-  }, true);
-
-  /* ---------- Wizard a schermo intero ---------- */
   var wiz = $('wizard-container');
-  if (wiz && !wiz.querySelector('.fw2-chiudi')) {
-    wiz.insertAdjacentHTML('afterbegin', '<button type="button" class="fw2-chiudi" aria-label="Chiudi">&times;</button>');
-    wiz.querySelector('.fw2-chiudi').addEventListener('click', function () { chiudiWizard(); track('wizard_close'); });
-  }
-  function apriWizard(src) {
+  function vaiAlPercorso(src) {
     if (!wiz) return;
-    body.classList.add('fw2-wiz-open');
-    wiz.setAttribute('role', 'dialog'); wiz.setAttribute('aria-modal', 'true'); wiz.setAttribute('aria-label', 'Trova il tuo vino');
-    wiz.scrollTop = 0;
-    setTimeout(function () { var b = wiz.querySelector('.step-section:not([style*="none"]) .choice-card'); if (b) b.focus({ preventScroll: true }); }, 50);
+    wiz.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     track('wizard_open', { src: src || '' });
   }
-  function chiudiWizard() {
-    body.classList.remove('fw2-wiz-open');
-    if (wiz) { wiz.removeAttribute('role'); wiz.removeAttribute('aria-modal'); }
-  }
-  window.fw2ApriWizard = apriWizard;
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && body.classList.contains('fw2-wiz-open')) chiudiWizard(); });
 
-  // Quando parte la ricerca: si chiude il wizard e il vino viene «svelato»
-  var avv = window.avviaRicercaSimulata;
-  if (typeof avv === 'function') {
-    window.avviaRicercaSimulata = function () {
-      chiudiWizard();
-      var r = $('risultati');
-      if (r) { r.classList.remove('fw2-reveal'); void r.offsetWidth; r.classList.add('fw2-reveal'); }
-      return avv.apply(this, arguments);
-    };
+  /* ---------- Menu laterale: anche Instagram, Chi siamo e Collabora (tolti dalla home su telefono) ---------- */
+  var menu = document.querySelector('#mobile-nav .mobile-nav-items');
+  if (menu && !menu.querySelector('[data-fw2-menu]')) {
+    var adv = menu.querySelector('.fwadv-mnav');
+    var voci =
+      '<a href="https://www.instagram.com/forwine.app/" target="_blank" rel="noopener" class="mobile-nav-item" data-fw2-menu data-fw-ig><i class="fa-brands fa-instagram"></i> Instagram</a>' +
+      '<a href="/chi-siamo" class="mobile-nav-item" data-fw2-menu="fwApriChiSono"><i class="fa-solid fa-user-group"></i> Chi siamo</a>' +
+      '<a href="mailto:forwine.app@gmail.com?subject=Proposta%20di%20collaborazione%20con%20FORWINE" class="mobile-nav-item" data-fw2-menu="collabora"><i class="fa-solid fa-handshake"></i> Sei una cantina? Collabora</a>';
+    if (adv) adv.insertAdjacentHTML('beforebegin', voci); else menu.insertAdjacentHTML('beforeend', voci);
+    menu.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('[data-fw2-menu]'); if (!a) return;
+      var f = a.getAttribute('data-fw2-menu');
+      if (typeof window.toggleMobileMenu === 'function') window.toggleMobileMenu();
+      if (f === 'fwApriChiSono' && typeof window.fwApriChiSono === 'function') { e.preventDefault(); window.fwApriChiSono(); }
+      else if (f === 'collabora' && typeof window.forwineApriEmailCollaborazione === 'function') { window.forwineApriEmailCollaborazione(e); }
+      track('menu_v2', { v: f || 'instagram' });
+    });
   }
-  // «Modifica» una scelta dai risultati: il wizard si riapre a schermo intero
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('#risultati [data-fw-passo]');
-    if (b) setTimeout(function () { apriWizard('modifica'); }, 0);
-  });
-  // Tornando alla home il wizard resta chiuso
-  ['tornaAllaHome'].forEach(function (n) {
-    var f = window[n]; if (typeof f !== 'function') return;
-    window[n] = function () { chiudiWizard(); return f.apply(this, arguments); };
-  });
 
   /* ---------- Esplora: fila scorrevole al posto dei blocchi lunghi ---------- */
   var CARDS = [
@@ -116,7 +92,7 @@
     var b = e.target.closest && e.target.closest('[data-fw2-prova]'); if (!b) return;
     e.preventDefault();
     track('instagram_landing_cta', { cta: 'provalo' });
-    apriWizard('instagram');
+    vaiAlPercorso('instagram');
   });
   landingIg();
   window.addEventListener('popstate', landingIg);

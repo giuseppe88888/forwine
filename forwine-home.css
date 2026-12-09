@@ -4,24 +4,15 @@
    forwine.app/?anteprima=1 la accende su questo dispositivo, ?anteprima=0 la spegne.
    Per tutti: FW_V2_PER_TUTTI = true in index.html. */
 
-.fw2-chiudi, .fw2-esplora, .fw2-igbox { display: none; }
+.fw2-esplora, .fw2-igbox { display: none; }
 
 @media (max-width: 700px) {
-  /* Il percorso guidato non sta più in pagina: «Inizia dal piatto» lo apre a schermo intero */
-  .fw-v2 body:not(.fw2-wiz-open) .fw-hero #wizard-container { display: none !important; }
-
-  .fw2-wiz-open { overflow: hidden; }
-  .fw2-wiz-open .fw-hero #wizard-container {
-    display: block !important; position: fixed; inset: 0; z-index: 3000; margin: 0; border-radius: 0;
-    padding: 64px 14px 28px; overflow-y: auto; background: var(--fw-ivory, #F8F3EB); animation: fw2Apri .2s ease both;
-  }
-  .fw2-wiz-open .fw2-chiudi { display: grid; place-items: center; position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; padding: 0;
-    border-radius: 50%; border: 1px solid var(--fw-line, #E4D9C8); background: #fff; color: var(--fw-ink, #1C1417); font-size: 1.4rem; line-height: 1; cursor: pointer; }
-  .fw2-wiz-open #progress-container { margin-right: 58px; }
-  .fw2-wiz-open .fw-hero .step-section { animation: fw2Entra .25s ease both; }
+  /* «Cosa c'è nel piatto stasera?» resta in pagina, come oggi: è il cuore del sito.
+     Via le domande frequenti in home su telefono. */
+  .fw-v2 #faq { display: none !important; }
 
   /* Gli altri strumenti in una fila da scorrere, con le schede di sempre */
-  .fw-v2 .fw2-esplora { display: block; margin: 0; }
+  .fw-v2 .fw2-esplora { display: block; margin: 24px 0 0; }
   .fw2-esplora h2 { margin: 0 0 12px; font-size: 1.4rem; }
   .fw2-fila { display: grid; grid-auto-flow: column; grid-auto-columns: 70%; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory;
     padding: 2px 2px 10px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
@@ -55,6 +46,3 @@
   .fw2-esempio .a { margin-top: 2px; font-family: var(--fw-font-titolo, 'Playfair Display', serif); font-size: 1.15rem; }
 }
 
-@keyframes fw2Entra { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
-@keyframes fw2Apri { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .fw2-wiz-open * { animation: none !important; } }
