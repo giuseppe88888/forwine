@@ -1327,6 +1327,26 @@
         }
         @media (prefers-reduced-motion: reduce) { .pap-ver { transition: none; } }
     </style>
+    <!-- CANTINA PARTNER · CANTINA SESÌ — Stili aggiuntivi. Le schede usano le classi pap-* di Poggio al Pino;
+         qui solo la scelta dell'annata/formato e il pulsante verso il sito ufficiale della cantina. -->
+    <style id="ses-stili">
+        .ses-var{ display:flex; align-items:center; gap:10px; margin:6px 0 8px; font-size:.78rem; color:#7A6E70; }
+        .ses-var span{ font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:.68rem; color:#8A7A52; }
+        .ses-var select{ flex:1 1 auto; min-width:0; min-height:40px; padding:8px 10px; border:1px solid var(--pap-line, #E4D9C8);
+            border-radius:8px; background:#fff; color:var(--pap-ink, #2A2A2A); font:inherit; font-size:.86rem; cursor:pointer; }
+        .ses-var select:focus-visible{ outline:2px solid var(--pap-gold, #B8924A); outline-offset:2px; }
+        .ses-var--mini{ margin:2px 0 6px; }
+        /* invito al sito della cantina: stesso pulsante bordeaux delle schede di Poggio */
+        a.pap-buy.ses-cta{ display:inline-flex; align-items:center; justify-content:center; text-decoration:none; }
+        .pap-buy.ses-cta-off{ display:inline-flex; align-items:center; justify-content:center; cursor:default;
+            background:#F4EFE9; color:#7A6E70; border-color:#E4D9C8; }
+        .pap-buy.ses-cta-off:hover{ background:#F4EFE9; border-color:#E4D9C8; }
+        .ses-head-cta{ text-align:center; margin:-22px 0 36px; }
+        .ses-head-cta:empty{ display:none; }
+        .ses-head-cta a.pap-buy{ flex:none; display:inline-flex; background:#fff; color:var(--pap-wine, #6B1F2E); }
+        .ses-head-cta a.pap-buy:hover{ background:var(--pap-wine, #6B1F2E); color:#fff; }
+        .ses-info{ text-align:left; }
+    </style>
     <style id="fw-dna-stili">
         /* ===== WINE DNA · interfaccia (tutto confinato in #modal-dna) ===== */
         #modal-dna { --fwd-bg: #FCFAF8; --fwd-vino: #722F37; --fwd-oro: #C5A059; --fwd-ink: #2A2A2A; --fwd-muto: #6A5D60; --fwd-linea: #E9E1D7; --fwd-carta: #FFFFFF; }
@@ -1587,6 +1607,7 @@
             <a href="#" class="mobile-nav-item" onclick="toggleMobileMenu(); mostraCantinaPulita(); return false;"><i class="fa-solid fa-wine-bottle"></i> Cantina</a>
             <a href="/f-for-restaurant" class="mobile-nav-item" onclick="toggleMobileMenu(); apriFForRestaurant(); return false;"><i class="fa-solid fa-bell-concierge"></i> F for Restaurant</a>
             <a href="/cantina-poggio-al-pino" class="mobile-nav-item" onclick="toggleMobileMenu(); apriPoggioAlPino(); return false;"><i class="fa-solid fa-award"></i> Cantina partner</a>
+            <a href="/cantina-sesi" class="mobile-nav-item" onclick="toggleMobileMenu(); apriCantinaSesi(); return false;"><i class="fa-solid fa-award"></i> Cantina SeSì</a>
             <a class="fwadv-mnav" href="https://www.sommelierwinebox.com/pages/selezione-stagionale" target="_blank" rel="sponsored noopener" aria-label="Pubblicità: Sommelier Wine Box">
                 <span class="fwadv-mnav__ph" aria-hidden="true"></span>
                 <span class="fwadv-mnav__t"><span class="adv">ADV &middot; Partner</span><b>Sommelier Wine Box</b><span class="pr">2 vini a 9 &euro;<s>39 &euro;</s></span></span>
@@ -1703,6 +1724,18 @@
                             <h2 id="pap-home-t" class="serif-font">Scopri i vini di Cantina Poggio al Pino</h2>
                             <p>Undici etichette toscane da vigne vecchie e alberello, vinificate in giare di terracotta dell'Impruneta. Sono nel database FORWINE come tutte le altre e puoi richiederle direttamente alla cantina su WhatsApp, anche una sola bottiglia.</p>
                             <button type="button" class="fw-btn" style="border:0;cursor:pointer;" onclick="apriPoggioAlPino()">Vedi le etichette</button>
+                        </div>
+                    </div>
+                </section>
+                <!-- CANTINA PARTNER: richiamo discreto in home, dichiarato come tale (Cantina SeSì) -->
+                <section class="fw-block fw-cantine" id="ses-home" aria-labelledby="ses-home-t">
+                    <div class="pap-home">
+                        <img data-ses-img="nec-vi-nec-ventis" alt="Bottiglia di NEC VI NEC VENTIS, Cantina SeSì" width="148" height="600" loading="lazy" decoding="async">
+                        <div>
+                            <p class="pap-eyebrow">Una selezione di FORWINE · Cantina partner</p>
+                            <h2 id="ses-home-t" class="serif-font">Scopri i vini di Cantina SeSì</h2>
+                            <p>Nove etichette marchigiane da Appignano del Tronto, con certificazione biologica: Offida Rosso e Offida Pecorino DOCG, Rosso Piceno, Passerina, rosato, bollicine e vino cotto. Sono nel database FORWINE come tutte le altre e da ogni scheda puoi passare al sito ufficiale della cantina.</p>
+                            <button type="button" class="fw-btn" style="border:0;cursor:pointer;" onclick="apriCantinaSesi()">Vedi le etichette</button>
                         </div>
                     </div>
                 </section>
@@ -2067,6 +2100,25 @@
                 <div class="pap-grid" id="pap-grid"></div>
                 <p class="pap-note" style="margin-top:38px;text-align:center;">L'acquisto non si conclude su FORWINE: il pulsante «Acquista» prepara una richiesta di informazioni da inviare su WhatsApp a Cantina Poggio al Pino (<a href="https://wa.me/393455804703" target="_blank" rel="noopener noreferrer">+39 345 580 4703</a>), che risponderà su disponibilità, prezzi e modalità. Puoi richiedere anche una sola bottiglia.</p>
                 <p class="pap-note" id="pap-condizioni" style="max-width:760px;margin:16px auto 0;text-align:center;"></p>
+            </section>
+
+            <!-- ====================================================================
+                 CANTINA PARTNER · CANTINA SESÌ — Catalogo completo
+                 Stesso schema di Poggio al Pino: sezione nascosta, aperta da
+                 apriCantinaSesi(), chiusa da tornaAllaHome().
+                 Le schede vengono costruite da ses-ui a partire da window.SES.vini.
+                 ==================================================================== -->
+            <section id="sezione-sesi" class="pap-page" style="display:none" aria-labelledby="ses-title">
+                <button type="button" class="dna-close-btn" onclick="tornaAllaHome()" aria-label="Chiudi la sezione Cantina SeSì">&times;</button>
+                <div class="pap-head">
+                    <p class="pap-eyebrow">Una selezione di FORWINE · Cantina partner</p>
+                    <h1 id="ses-title" class="serif-font">Cantina SeSì</h1>
+                    <p>Cantina SeSì coltiva ad Appignano del Tronto, in provincia di Ascoli Piceno, vigneti con certificazione biologica CCPB su terreni di medio impasto tendente argilloso, allevati a Guyot. Dalle sue uve nascono Offida Rosso e Offida Pecorino DOCG, Rosso Piceno e Rosso Piceno Superiore, Passerina e rosato delle Marche, due spumanti e il vino cotto.</p>
+                    <p class="pap-note">Le schede tecniche, le fotografie delle bottiglie e i prezzi qui riportati provengono dai materiali ufficiali della cantina. Gli abbinamenti con piatti e occasioni sono la classificazione editoriale di FORWINE. <strong>FORWINE ha una collaborazione commerciale con questa cantina.</strong></p>
+                </div>
+                <p class="ses-head-cta" id="ses-head-cta"></p>
+                <div class="pap-grid" id="ses-grid"></div>
+                <div id="ses-condizioni" style="max-width:760px;margin:38px auto 0;"></div>
             </section>
 
             <!-- CHI SIAMO -->
@@ -2678,6 +2730,319 @@
         is: function (v) { return !!(v && v.partner === CANTINA.id); } };
     })();
     </script>
+    <!-- ============================================================================
+         CANTINA PARTNER · CANTINA SESÌ — Fotografie originali
+         Le bottiglie fotografate dalla cantina su fondo trasparente (cartella Drive
+         «FOTO BOTTIGLIE › bottiglie › BASSA-fondo-trasparente» e, per CALANCHI,
+         «IMG_0003 copia.png»), ritagliate al contenuto e convertite in WebP.
+         Ogni file è stato controllato sull'etichetta visibile nella fotografia.
+         ============================================================================ -->
+    <script id="ses-foto">
+    window.SES_FOTO = {
+        "nec-vi-nec-ventis": "/img/sesi/nec-vi-nec-ventis.webp",
+        "castellaro": "/img/sesi/castellaro.webp",
+        "calanchi": "/img/sesi/calanchi.webp",
+        "colle-guardia": "/img/sesi/colle-guardia.webp",
+        "luigina-maria": "/img/sesi/luigina-maria.webp",
+        "gioia": "/img/sesi/gioia.webp",
+        "luigina-maria-brut": "/img/sesi/luigina-maria-brut.webp"
+    };
+    </script>
+
+    <!-- ============================================================================
+         CANTINA PARTNER · CANTINA SESÌ — Catalogo
+         Stesso schema di Poggio al Pino: i vini entrano in `viniDatabase` e
+         diventano vini FORWINE a tutti gli effetti (ricerca, confronto, tavola,
+         Wine DNA, cantina personale, raccomandazioni).
+         Fonti: schede tecniche della cantina (Drive «SCHEDE TECNICHE» e «Schede
+         tecniche.pdf») e listino «Bottiglie» inviato a FORWINE. Nulla è inventato:
+         dove la cantina non ha fornito un dato, il campo resta vuoto.
+         `piatti`, `occasioni` e `motivo` sono la classificazione editoriale FORWINE,
+         ricavata dagli abbinamenti indicati nelle schede della cantina.
+         `varianti`: annate o formati con prezzo proprio nel listino; il primo è
+         quello proposto di default e il suo prezzo è `prezzo`.
+         ============================================================================ -->
+    <script id="ses-data">
+    (function () {
+      'use strict';
+
+      var FOTO = window.SES_FOTO || {};
+
+      var CANTINA = {
+        id: 'sesi',
+        nome: 'Cantina SeSì',
+        nomeBreve: 'SeSì',
+        ragioneSociale: 'Cantina SeSì',          // DA COMPLETARE: ragione sociale esatta (non presente nei materiali)
+        sede: 'Appignano del Tronto (Ascoli Piceno)',
+        telefono: '',                            // DA COMPLETARE con il numero indicato dalla cantina
+        email: '',
+        listino: 'listino della cantina',
+        condizioni: 'Disponibilità, prezzi finali e spedizione sono da confermare con Cantina SeSì.',
+        // Il sito ufficiale della cantina e il conteggio dei click si impostano in partner-link.js.
+        // Condizioni di vendita: le stabilisce la cantina sul proprio sito (non mostrate su FORWINE).
+        vendita: {
+          quantita: '',
+          spedizione: '',
+          consegna: '',
+          pagamento: '',
+          reso: ''
+        }
+      };
+
+      // Testi comuni delle schede tecniche
+      var BIO = 'Certificazione biologica CCPB.';
+      var GUYOT = 'Sistema di allevamento a Guyot.';
+
+      var VINI = [
+
+        /* ---------------------------------------------------------------- 1 */
+        {
+          nome: 'NEC VI NEC VENTIS',
+          tipo: 'rosso',
+          regione: 'Marche',
+          paese: 'Italia',
+          prezzo: 17,
+          aroma: 'rosa rossa, geranio, sottobosco, fine tostatura, pepe nero, ginepro',
+          motivo: 'Montepulciano in purezza (resa di 6 t/ha), affinato in botte grande: potente ed elegante, pensato dalla cantina per le carni rosse e la selvaggina, come il cinghiale arrosto con castagne.',
+          piatti: ['carne_rossa', 'grigliata', 'formaggi'],
+          occasioni: ['regalo', 'appuntamento', 'pranzo_domenica', 'cena_amici'],
+          foto: FOTO['nec-vi-nec-ventis'],
+          denominazione: 'Offida Rosso DOCG · Biologico',
+          vitigno: '100% Montepulciano',
+          viticoltura: 'Terreno di medio impasto tendente argilloso, con esposizione a ovest. ' + GUYOT + ' Vendemmia manuale a metà ottobre, resa di 6 t/ha. ' + BIO,
+          vinificazione: "Selezione dei grappoli migliori. Metodo tradizionale della vinificazione in rosso, macerazione sulle bucce per un periodo che va da 8 a 10 giorni. La fermentazione avviene in botti di cemento tra i 23°C e i 28°C per una migliore estrazione delle sostanze coloranti. Ne segue una pressatura soffice a termine della macerazione. L'affinamento avviene in botte grande di legno stagionato, il vino finisce la sua evoluzione in bottiglia.",
+          descrizione: "Il colore è un rosso rubino impenetrabile. Al naso si percepiscono le note floreali della rosa rossa e geranio, affiancate dall'aroma di sottobosco, fine tostatura, pepe nero e ginepro. All'assaggio è improntato sull'eleganza e sulla potenza. Struttura marmorea e caloroso abbraccio alcolico. Retrogusto di equilibrio che regala una bevanda di grande soddisfazione, preludio di una lunga persistenza e di forte intensità.",
+          abbinamentoCantina: 'Ottimo con carni rosse, soprattutto cinghiale arrosto con castagne.',
+          servizio: '20°C',
+          gradazione: '16% vol. nella scheda tecnica; nel listino 16,00% vol. per l\'annata 2020 e 16,50% vol. per la 2019',
+          premi: ['AIS Marche · Le Marche nel Bicchiere 2023 · Eccellenza (annata 2019)'],
+          varianti: [
+            { id: '2020', etichetta: 'Annata 2020', prezzo: 17, nota: 'prezzo pieno 34 €, sconto del 50% indicato dalla cantina' },
+            { id: '2019', etichetta: 'Annata 2019', prezzo: 38 }
+          ],
+          stato: ''
+        },
+
+        /* ---------------------------------------------------------------- 2 */
+        {
+          nome: 'CASTELLARO',
+          tipo: 'rosso',
+          regione: 'Marche',
+          paese: 'Italia',
+          prezzo: 22,
+          aroma: 'arancia sanguinella, more, mirtilli, rosa, viola',
+          motivo: 'Montepulciano con Sangiovese e un saldo di Merlot: frutto scuro, spalla acida dinamica e tannini levigati. La cantina lo indica per formaggi stagionati, carni rosse e selvaggina.',
+          piatti: ['carne_rossa', 'formaggi', 'grigliata', 'primi'],
+          occasioni: ['cena_amici', 'pranzo_domenica', 'grigliata', 'appuntamento', 'regalo'],
+          foto: FOTO['castellaro'],
+          denominazione: 'Rosso Piceno Superiore DOP · Biologico',
+          vitigno: 'Montepulciano 80%, Sangiovese 15%, Merlot 5%',
+          viticoltura: 'Terreno di medio impasto tendente argilloso, esposto a est. ' + GUYOT + ' Vendemmia manuale a inizio ottobre, resa di 10 t/ha. ' + BIO,
+          vinificazione: 'Selezione dei grappoli migliori. Metodo tradizionale della vinificazione in rosso, macerazione sulle bucce per un periodo che va da 8 a 10 giorni. La fermentazione avviene in botti di cemento tra i 23°C e i 28°C per una migliore estrazione delle sostanze coloranti. Ne segue una pressatura soffice a termine della macerazione. Affinamento in bottiglia che va da sei mesi a un anno.',
+          descrizione: 'Il colore è rosso rubino intenso con riflessi violacei. Al naso elegante di buccia di arancia sanguinella, more, mirtilli, marasca, rose e viola. Il sorso stuzzicante è sorretto da una dinamica spalla acida e dai tannini levigati. Retrogusto di struttura piena, chiusura lenta con rimandi fruttati. Armonico.',
+          abbinamentoCantina: 'Si abbina perfettamente con formaggi stagionati, piatti a base di carni rosse e selvaggina. Tagliata di manzo al rosmarino.',
+          servizio: '20°C',
+          gradazione: '15,50% vol. (scheda tecnica)',
+          premi: ['AIS Marche · Le Marche nel Bicchiere 2024 · Eccellenza (annata 2020)'],
+          varianti: [
+            { id: '2020', etichetta: 'Annata 2020', prezzo: 22 },
+            { id: '2021', etichetta: 'Annata 2021', prezzo: 14 },
+            { id: '2022', etichetta: 'Annata 2022', prezzo: 9 }
+          ],
+          stato: ''
+        },
+
+        /* ---------------------------------------------------------------- 3 */
+        {
+          nome: 'CALANCHI',
+          tipo: 'rosso',
+          regione: 'Marche',
+          paese: 'Italia',
+          prezzo: 8,
+          aroma: '',
+          motivo: 'Il Rosso Piceno biologico della cantina, disponibile in due annate.',
+          piatti: ['carne_rossa', 'primi', 'pizza', 'grigliata'],
+          occasioni: ['cena_amici', 'pranzo_domenica', 'grigliata', 'divano'],
+          foto: FOTO['calanchi'],
+          denominazione: 'Rosso Piceno DOP · Biologico',
+          varianti: [
+            { id: '2024', etichetta: 'Annata 2024', prezzo: 8 },
+            { id: '2022', etichetta: 'Annata 2022', prezzo: 11 }
+          ],
+          premi: [],
+          senzaScheda: true,
+          stato: ''
+        },
+
+        /* ---------------------------------------------------------------- 4 */
+        {
+          nome: 'COLLE GUARDIA',
+          tipo: 'bianco',
+          regione: 'Marche',
+          paese: 'Italia',
+          prezzo: 10,
+          aroma: 'acacia, biancospino, agrumi, pera, mela, pesca',
+          motivo: 'Pecorino in purezza, strutturato e sapido, con mineralità e freschezza in equilibrio: la cantina lo propone con linguine allo scoglio, crostacei e molluschi.',
+          piatti: ['pesce', 'pesce_grasso', 'primi', 'carne_bianca', 'formaggi'],
+          occasioni: ['appuntamento', 'cena_amici', 'aperitivo', 'pranzo_domenica'],
+          foto: FOTO['colle-guardia'],
+          denominazione: 'Offida Pecorino DOCG · Biologico',
+          vitigno: '100% Pecorino',
+          annataListino: '2025',
+          viticoltura: 'Terreno di medio impasto tendente argilloso, con esposizione a est. ' + GUYOT + ' Vendemmia manuale tra fine agosto e inizio settembre, resa di 8,5 t/ha. ' + BIO,
+          vinificazione: 'Selezione dei grappoli migliori, lavorazione con metodo tradizionale, pressatura soffice con flottazione pre-fermentativa. La fermentazione avviene in temperatura controllata attorno ai 16-18°C. Conservazione ed affinamento avvengono in serbatoi di acciaio inox per circa 6 mesi.',
+          descrizione: 'Il colore è un giallo paglierino con dei tenui riflessi verdi. Vino dalle note aromatiche riconducibili ad acacia e biancospino che si intersecano agli agrumi e alla frutta a polpa gialla: pera, mela, pesca. Strutturato al palato con un equilibrio perfetto tra mineralità e freschezza che ne esaltano gli aromi varietali. Sapientemente equilibrato, freschezza e morbidezza accompagnano il sorso verso un finale lungo giocato sui toni fruttati. Retrogusto di buona sapidità e persistenza.',
+          abbinamentoCantina: 'Ottimo con piatti a base di pesce come linguine allo scoglio, e antipasti come crostacei e molluschi; adatto anche a carni bianche e formaggi di media stagionatura.',
+          servizio: '10-12°C',
+          gradazione: '13,50% vol.',
+          premi: [],
+          stato: ''
+        },
+
+        /* ---------------------------------------------------------------- 5 */
+        {
+          nome: 'LUIGINA MARIA',
+          tipo: 'bianco',
+          regione: 'Marche',
+          paese: 'Italia',
+          prezzo: 7,
+          aroma: 'frutta fresca, fiori bianchi, erbe aromatiche',
+          motivo: 'Passerina fresca e minerale, di medio corpo: per la cantina è ottima come aperitivo e con i primi di pesce, le verdure grigliate e i formaggi freschi.',
+          piatti: ['pesce', 'primi', 'carne_bianca', 'vegan', 'formaggi'],
+          occasioni: ['aperitivo', 'cena_amici', 'divano', 'pranzo_domenica'],
+          foto: FOTO['luigina-maria'],
+          denominazione: 'Marche Passerina IGP · Biologico',
+          vitigno: 'Passerina 85%, Trebbiano 10%, Vermentino 5%',
+          annataListino: '2025',
+          viticoltura: 'Terreno di medio impasto tendente argilloso, esposto a ovest. ' + GUYOT + ' Vendemmia manuale ai primi di settembre, resa di 10 t/ha. ' + BIO,
+          vinificazione: 'Selezione dei grappoli migliori, lavorazione con metodo tradizionale, pressatura soffice con flottazione pre-fermentativa. La fermentazione avviene in temperatura controllata attorno ai 16-18°C. Conservazione ed affinamento avvengono in serbatoi di acciaio inox per circa 6 mesi.',
+          descrizione: "Il colore è un giallo paglierino. Vino di medio corpo, al naso si riscontrano note fruttate di frutta fresca e floreali (fiori bianchi) e profumi di erbe aromatiche. All'assaggio è fresco, minerale, con un buon equilibrio tra acidità e sapidità. L'analisi retrolfattiva risulta di media persistenza e di buona intensità.",
+          abbinamentoCantina: 'Ottimo come aperitivo, adatto ad antipasti. Accompagna perfettamente i primi piatti, soprattutto di pesce, grigliate di verdure, formaggi freschi e carni bianche.',
+          servizio: '10-12°C',
+          gradazione: '12% vol.',
+          premi: [],
+          stato: ''
+        },
+
+        /* ---------------------------------------------------------------- 6 */
+        {
+          nome: 'GIOIA',
+          tipo: 'rosato',
+          regione: 'Marche',
+          paese: 'Italia',
+          prezzo: 7,
+          aroma: 'fragoline di bosco, glicine, ciliegia candita, anguria',
+          motivo: 'Rosato secco di Montepulciano, Sangiovese e Merlot, fragrante e leggero: per aperitivi, antipasti, pesce alla griglia e risotti.',
+          piatti: ['pesce', 'primi', 'carne_bianca', 'pizza', 'etnico'],
+          occasioni: ['aperitivo', 'cena_amici', 'festa', 'divano'],
+          foto: FOTO['gioia'],
+          denominazione: 'Marche Rosato IGP · Biologico',
+          vitigno: 'Montepulciano 75%, Sangiovese 15%, Merlot 10%',
+          annataListino: '2025',
+          viticoltura: 'Terreno di medio impasto tendente argilloso, esposto a ovest. ' + GUYOT + ' Vendemmia manuale a metà settembre, resa di 15 t/ha. ' + BIO,
+          vinificazione: 'Selezione dei grappoli migliori, lavorazione con metodo tradizionale e vinificazione in bianco, pressatura soffice con flottazione pre-fermentativa. La fermentazione avviene in temperatura controllata attorno ai 16-18°C in acciaio. Conservazione ed affinamento avvengono in serbatoi di acciaio inox per circa 6 mesi.',
+          descrizione: 'Il colore si presenta rosa cerasuolo. È un vino secco di medio corpo. Fragrante e leggero con profumi delicati. Al naso troviamo profumi di fragoline di bosco, glicine, ciliegia candita e anguria. Al palato risalta per intensità, freschezza e morbidezza. Finale di buona persistenza e media intensità.',
+          abbinamentoCantina: 'Vino ottimo per antipasti e aperitivi, adatto a piatti leggeri, pesce grigliato e risotti.',
+          servizio: '10-12°C',
+          gradazione: '14,00% vol.',
+          premi: [],
+          stato: ''
+        },
+
+        /* ---------------------------------------------------------------- 7 */
+        {
+          nome: 'LUIGINA MARIA BRUT',
+          tipo: 'bollicine',
+          regione: 'Marche',
+          paese: 'Italia',
+          prezzo: 10,
+          aroma: 'mela verde, agrumi, fiori bianchi',
+          motivo: 'Passerina spumantizzata con metodo Charmat: vivace, fresca e fragrante. La cantina la indica per aperitivi, fritti di mare, sushi e insalate estive.',
+          piatti: ['pesce', 'pesce_grasso', 'etnico', 'vegan', 'pizza'],
+          occasioni: ['aperitivo', 'festa', 'cena_amici', 'divano'],
+          foto: FOTO['luigina-maria-brut'],
+          denominazione: 'Spumante Brut · Metodo Charmat',
+          vitigno: '100% Passerina',
+          viticoltura: 'Vigneti ad Appignano del Tronto (AP), a 300 m s.l.m., su terreno di medio impasto tendente argilloso esposto a ovest. ' + GUYOT + ' Vendemmia tra fine agosto e i primi di settembre, resa di 10 t/ha.',
+          vinificazione: 'Pressatura soffice e fermentazione a temperatura controllata in acciaio. Presa di spuma in autoclave (metodo Martinotti/Charmat corto) per circa 3 mesi sui lieviti. Zuccheri residui inferiori a 10 g/l (Brut).',
+          descrizione: 'Colore giallo paglierino brillante con riflessi verdognoli. Perlage fine e persistente. Profumo fresco e fruttato con note di mela verde, agrumi e fiori bianchi. Gusto vivace e armonico, con buona acidità e chiusura fragrante.',
+          abbinamentoCantina: 'Aperitivi, antipasti leggeri, fritti di mare, sushi e insalate estive.',
+          servizio: '10°C',
+          gradazione: '11,5% vol.',
+          premi: [],
+          stato: ''
+        },
+
+        /* ---------------------------------------------------------------- 8 */
+        {
+          nome: 'Pecorino Metodo Classico Brut Nature',
+          tipo: 'bollicine',
+          regione: 'Marche',
+          paese: 'Italia',
+          prezzo: 21,
+          aroma: '',
+          motivo: 'Il metodo classico della cantina, da uve Pecorino e senza dosaggio (Brut Nature).',
+          piatti: ['pesce', 'pesce_grasso', 'etnico', 'formaggi', 'primi'],
+          occasioni: ['aperitivo', 'festa', 'appuntamento', 'regalo'],
+          denominazione: 'Metodo Classico Brut Nature',
+          vitigno: 'Pecorino',
+          premi: [],
+          senzaScheda: true,
+          senzaFoto: true,
+          stato: ''
+        },
+
+        /* ---------------------------------------------------------------- 9 */
+        {
+          nome: 'VINO COTTO',
+          tipo: 'dolce',
+          regione: 'Marche',
+          paese: 'Italia',
+          prezzo: 11,
+          aroma: '',
+          motivo: 'Il vino cotto della cantina, in fiasco o in bottiglia.',
+          piatti: ['dolce', 'dessert', 'formaggi'],
+          occasioni: ['regalo', 'divano', 'cena_amici'],
+          denominazione: 'Vino cotto',
+          varianti: [
+            { id: 'fiasco-025', etichetta: 'Fiasco 0,25 L', prezzo: 11, formato: '0,25 L' },
+            { id: 'btg-05', etichetta: 'Bottiglia 0,5 L', prezzo: 8, formato: '0,5 L' },
+            { id: 'btg-075', etichetta: 'Bottiglia 0,75 L', prezzo: 13, formato: '0,75 L' }
+          ],
+          premi: [],
+          senzaScheda: true,
+          senzaFoto: true,
+          stato: ''
+        }
+      ];
+
+      // Marcatura comune e indice per nome
+      var INDICE = {};
+      VINI.forEach(function (v) {
+        v.partner = CANTINA.id;
+        v.cantina = CANTINA.nome;
+        INDICE[v.nome] = v;
+      });
+
+      // Ingresso nel database generale: stesso array, stessa struttura, nessun duplicato.
+      if (typeof viniDatabase !== 'undefined' && viniDatabase && viniDatabase.push) {
+        var gia = {};
+        viniDatabase.forEach(function (v) { gia[v.nome] = 1; });
+        VINI.forEach(function (v) { if (!gia[v.nome]) viniDatabase.push(v); });
+      }
+
+      // Valorizzazione nei risultati: stessi pesi di Poggio al Pino (vedi pap-ranking).
+      window.FORWINE_PARTNER = window.FORWINE_PARTNER || {};
+      window.FORWINE_PARTNER[CANTINA.id] = window.FORWINE_PARTNER[CANTINA.id] || {
+        attivo: true, bonusPiatto: 0.55, bonusOccasione: 0.35, bonusPremi: 0.20,
+        bonusBase: 0.35, tetto: 1.10, maxValorizzati: 2
+      };
+
+      window.SES = { cantina: CANTINA, vini: VINI, indice: INDICE,
+        is: function (v) { return !!(v && v.partner === CANTINA.id); } };
+    })();
+    </script>
+
     <script>
     // Classificazione editoriale: tra i vini già indicati per il pesce, quelli adatti al pesce grasso
     // (salmone, tonno, sgombro...): bollicine, bianchi freschi e strutturati, rosati, rossi leggeri.
@@ -4155,6 +4520,7 @@
             <li><a href="#fw-gusto" onclick="return fwFooterApri(event, 'cantina');"><span class="fwf-link-t">La mia cantina</span><span class="fwf-link-d">I vini salvati col cuore</span></a></li>
             <li><a href="#fw-gusto" onclick="return fwFooterApri(event, 'consigli');"><span class="fwf-link-t">I tuoi consigli</span><span class="fwf-link-d">Suggerimenti sui tuoi gusti</span></a></li>
             <li><a href="/cantina-poggio-al-pino" onclick="return window.papApriDaFooter ? window.papApriDaFooter(event) : true;"><span class="fwf-link-t">Cantina partner</span><span class="fwf-link-d">Le etichette di Poggio al Pino</span></a></li>
+            <li><a href="/cantina-sesi" onclick="return window.sesApriDaFooter ? window.sesApriDaFooter(event) : true;"><span class="fwf-link-t">Cantina partner</span><span class="fwf-link-d">Le etichette di Cantina SeSì</span></a></li>
           </ul>
         </nav>
 
@@ -6155,6 +6521,415 @@
       }
     })();
     </script>
+    <script src="partner-link.js"></script>
+    <!-- ============================================================================
+         CANTINA PARTNER · CANTINA SESÌ — Interfaccia
+         Stessa presentazione di Poggio al Pino (classi grafiche pap-*: schede,
+         fotografie, scheda tecnica, decorazione dei risultati), ma un modello
+         diverso: niente carrello e niente WhatsApp. Ogni etichetta invita a
+         scoprire il vino sul sito ufficiale della cantina; i click sono contati
+         da partner-link.js (conteggio anonimo + UTM + Google Analytics).
+         Differenze rispetto a Poggio dovute ai materiali della cantina:
+         1. prezzi: un solo prezzo indicativo, quello del listino della cantina;
+         2. varianti: alcune etichette hanno più annate o formati, ciascuno col suo
+            prezzo, scelti nella scheda;
+         3. sito: finché in partner-link.js `sito` è vuoto, i pulsanti non portano
+            fuori da FORWINE e lo dicono chiaramente.
+         Usa attributi data-ses-* propri: Poggio al Pino non è toccato.
+         ============================================================================ -->
+    <script id="ses-ui">
+    (function () {
+      'use strict';
+      if (!window.SES) return;
+
+      var SES = window.SES, C = SES.cantina, PID = 'sesi';
+      var LINK = window.FORWINE_LINK || null;
+      var SEC = 'sezione-sesi', HASH = '#cantina-sesi';
+      var $ = function (id) { return document.getElementById(id); };
+      var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+      var track = function (n, p) { try { if (window.fwTrack) window.fwTrack(n, p || {}); } catch (e) {} };
+      var eur = function (n) { return Number(n).toFixed(2).replace('.', ',') + ' €'; };
+      var haSito = function () { return !!(LINK && LINK.haSito(PID)); };
+
+      /* ===================== varianti (annate o formati) ===================== */
+      function varianti(v) { return (v && v.varianti && v.varianti.length) ? v.varianti : null; }
+      function variante(v, id) {
+        var l = varianti(v); if (!l) return null;
+        for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i];
+        return l[0];
+      }
+      function prezzoDi(v, vid) {
+        var x = variante(v, vid);
+        if (x && typeof x.prezzo === 'number') return x.prezzo;
+        return typeof v.prezzo === 'number' ? v.prezzo : null;
+      }
+      var scelta = {};   // variante scelta nella scheda del catalogo, per nome
+      function vidScelto(v) { var l = varianti(v); return l ? (scelta[v.nome] && variante(v, scelta[v.nome]).id) || l[0].id : ''; }
+
+      /* ===================== fotografia originale della bottiglia ============ */
+      function fallbackSvg(v) {
+        try { return window.fwBottiglia ? window.fwBottiglia(v) : ''; } catch (e) { return ''; }
+      }
+      function fotoHTML(v, cls) {
+        if (!v.foto) return fallbackSvg(v);
+        return '<img class="pap-foto' + (cls ? ' ' + cls : '') + '" src="' + esc(v.foto) + '" alt="Bottiglia di ' +
+          esc(v.nome) + ', ' + esc(C.nome) + '" loading="lazy" decoding="async" ' +
+          'onerror="window.SES_UI&amp;&amp;window.SES_UI.senzaFoto(this)">';
+      }
+
+      /* ===================== scheda tecnica =================================== */
+      function riga(dt, dd) {
+        return dd ? '<div class="r"><dt>' + esc(dt) + '</dt><dd>' + esc(dd) + '</dd></div>' : '';
+      }
+      function rigaLista(dt, arr) {
+        if (!arr || !arr.length) return '';
+        return '<div class="r"><dt>' + esc(dt) + '</dt><dd>' + arr.map(esc).join('<br>') + '</dd></div>';
+      }
+      function premiHTML(v) {
+        if (!v.premi || !v.premi.length) return '';
+        return '<ul class="pap-premi">' + v.premi.map(function (p) {
+          return '<li>' + esc(p) + '</li>';
+        }).join('') + '</ul>';
+      }
+      function formatoDi(v, vid) { var x = variante(v, vid); return (x && x.formato) || '750 mL'; }
+      function prezzoHTML(v) {
+        var l = varianti(v);
+        if (v.prezzoSuRichiesta || (typeof v.prezzo !== 'number' && !l))
+          return '<strong>Prezzo non indicato</strong><span class="pap-prezzo-n">Etichetta non presente nel listino della cantina</span>';
+        var vid = vidScelto(v), x = variante(v, vid);
+        return '<strong data-ses-prezzo="' + esc(v.nome) + '">' + eur(prezzoDi(v, vid)) + '</strong>' +
+          '<span class="pap-prezzo-n" data-ses-prezzo-n="' + esc(v.nome) + '">' + esc(notaPrezzo(v, x)) + '</span>';
+      }
+      function notaPrezzo(v, x) {
+        return formatoDi(v, x && x.id) + ', prezzo indicativo dal listino della cantina' + (x && x.nota ? ' · ' + x.nota : '');
+      }
+      function sceltaVarianteHTML(v) {
+        var l = varianti(v); if (!l || l.length < 2) return l ? '<p class="pap-stato">' + esc(l[0].etichetta) + '</p>' : '';
+        var vid = vidScelto(v);
+        return '<label class="ses-var"><span>' + (l[0].formato ? 'Formato' : 'Annata') + '</span>' +
+          '<select data-ses-scegli="' + esc(v.nome) + '">' + l.map(function (x) {
+            return '<option value="' + esc(x.id) + '"' + (x.id === vid ? ' selected' : '') + '>' + esc(x.etichetta) + ' — ' + eur(x.prezzo) + '</option>';
+          }).join('') + '</select></label>';
+      }
+      function schedaHTML(v) {
+        var corpo = '';
+        if (v.senzaScheda) {
+          corpo = '<p class="pap-src">Per questa etichetta la cantina non ha fornito una scheda tecnica' + (v.foto ? '' : ' né una fotografia della bottiglia') +
+            ': qui sono riportati solo i dati presenti nel ' + esc(C.listino) + '.</p>';
+        }
+        var l = varianti(v);
+        var dl = '<dl class="pap-dl">' +
+          riga('Denominazione', v.denominazione) +
+          riga('Vitigni', v.vitigno) +
+          riga('Annata a listino', v.annataListino) +
+          riga('Viticoltura', v.viticoltura) +
+          riga('Vinificazione', v.vinificazione) +
+          riga('Profilo organolettico', v.descrizione) +
+          riga('Gradazione', v.gradazione) +
+          riga('Temperatura di servizio', v.servizio) +
+          riga('Abbinamenti della cantina', v.abbinamentoCantina) +
+          rigaLista(l && l[0].formato ? 'Formati e prezzi' : 'Annate e prezzi', l ? l.map(function (x) { return x.etichetta + ' — ' + eur(x.prezzo) + (x.nota ? ' (' + x.nota + ')' : ''); }) : null) +
+          riga('Abbinamenti FORWINE', (v.piatti || []).map(function (p) {
+            return ({ carne_rossa: 'carne rossa', carne_bianca: 'carne bianca', pesce: 'pesce magro e frutti di mare', pesce_grasso: 'pesce grasso', primi: 'primi piatti', pizza: 'pizza', formaggi: 'formaggi', dolce: 'dolci', dessert: 'dolci', etnico: 'cucina etnica', vegan: 'piatti vegetariani', grigliata: 'grigliate' })[p] || p.replace(/_/g, ' ');
+          }).filter(function (x, i, a) { return a.indexOf(x) === i; }).join(', ')) +
+          '</dl>';
+        return '<details class="pap-scheda"><summary>Scheda tecnica della cantina</summary>' +
+          corpo + dl +
+          '<p class="pap-src">Fonte: schede tecniche e ' + esc(C.listino) + ' di ' + esc(C.nome) + ', ' + esc(C.sede) + '. Gli abbinamenti FORWINE sono la classificazione editoriale di FORWINE.</p>' +
+          '</details>';
+      }
+
+      /* ===================== invito al sito della cantina =====================
+         La dicitura dipende da ciò che il sito permette davvero:
+         «Scopri e acquista» solo se la cantina conferma la vendita online. */
+      function etichettaVino() {
+        return LINK && LINK.vendeOnline(PID) ? 'Scopri e acquista' : 'Scopri sul sito';
+      }
+      function pulsanteSito(v, posizione) {
+        if (!haSito()) {
+          return '<span class="pap-buy is-off ses-cta-off" aria-disabled="true">' +
+            '<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>Link al sito in arrivo</span>';
+        }
+        var nome = v ? v.nome : '';
+        return '<a class="pap-buy ses-cta" href="' + esc(LINK.url(PID, nome)) + '" target="_blank" rel="noopener"' +
+          ' data-ses-link="' + esc(nome) + '" data-ses-pos="' + esc(posizione) + '"' +
+          ' aria-label="' + esc((v ? etichettaVino() + ' di ' + C.nome + ': ' + v.nome : 'Visita il sito di ' + C.nome) + ' (si apre in una nuova scheda)') + '"' +
+          ' title="Si apre il sito ufficiale di ' + esc(C.nome) + '">' +
+          '<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>' +
+          esc(v ? etichettaVino() : 'Visita il sito di ' + C.nome) + '</a>';
+      }
+      function invitoHTML() {
+        return '<div class="pap-info ses-info"><p class="pap-info-t">Come funziona</p><ul>' +
+          '<li><b>Su FORWINE</b> trovi le schede, gli abbinamenti e i prezzi indicativi del listino di ' + esc(C.nome) + '.</li>' +
+          '<li><b>Sul sito ufficiale</b> della cantina trovi tutte le informazioni' + (LINK && LINK.vendeOnline(PID) ? ' e puoi acquistare' : '') + ': prezzi, disponibilità e spedizione sono quelli indicati lì.</li>' +
+          '<li><b>FORWINE non vende e non incassa.</b> Conta solo, in forma anonima, quante persone visitano il sito della cantina partendo da qui.</li>' +
+          '</ul></div>';
+      }
+
+      function cardCatalogo(v) {
+        return '<article class="pap-card" data-ses-card="' + esc(v.nome) + '">' +
+          '<div class="pap-shot">' + fotoHTML(v) + '</div>' +
+          '<h3 class="serif-font">' + esc(v.nome) + '</h3>' +
+          '<p class="pap-uva">' + esc(v.vitigno || '') + '</p>' +
+          '<p class="pap-den">' + esc(v.denominazione || '') + '</p>' +
+          premiHTML(v) +
+          sceltaVarianteHTML(v) +
+          '<p class="pap-prezzo">' + prezzoHTML(v) + '</p>' +
+          (v.stato ? '<p class="pap-stato">' + esc(v.stato) + '</p>' : '') +
+          schedaHTML(v) +
+          '<div class="pap-foot">' + pulsanteSito(v, 'catalogo') + '</div></article>';
+      }
+
+      function disegnaCatalogo() {
+        var g = $('ses-grid'); if (!g) return;
+        g.innerHTML = SES.vini.map(cardCatalogo).join('');
+        var cta = $('ses-head-cta');
+        if (cta) cta.innerHTML = haSito() ? pulsanteSito(null, 'intestazione') : '';
+        var cond = $('ses-condizioni');
+        if (cond) cond.innerHTML = invitoHTML();
+      }
+
+      /* ===================== schede nei risultati ============================= */
+      function vinoDi(el) {
+        var h = el.querySelector('.fw-heart'), nome = h && h.getAttribute('data-nome');
+        if (!nome) { var t = el.querySelector('h3'); nome = t ? t.textContent.trim() : ''; }
+        return SES.indice[nome] || null;
+      }
+      // Da quale funzione di FORWINE arriva il click: serve al report per la cantina
+      function posizioneDi(el) {
+        var c = el.closest('#cf-out, #tv-out, #fw-sett-out, #lista-vini');
+        return c ? ({ 'cf-out': 'confronta', 'tv-out': 'tavola', 'fw-sett-out': 'vino-della-settimana', 'lista-vini': 'risultati' })[c.id] : 'risultati';
+      }
+
+      function decoraUna(el) {
+        if (el.dataset.ses) return;
+        var v = vinoDi(el); if (!v) return;
+        el.dataset.ses = '1';
+
+        // 1 · fotografia originale al posto della bottiglia disegnata
+        var box = el.querySelector(':scope > .fw-bottle');
+        if (!box) {
+          box = document.createElement('div');
+          box.className = 'fw-bottle'; box.setAttribute('aria-hidden', 'true');
+          el.insertAdjacentElement('afterbegin', box);
+        }
+        if (v.foto && !box.querySelector('.pap-foto')) box.innerHTML = fotoHTML(v);
+        else if (!v.foto && !box.innerHTML) box.innerHTML = fallbackSvg(v);
+
+        // 2 · provenienza dichiarata
+        var titolo = el.querySelector('h3');
+        if (titolo && !el.querySelector('.pap-flag')) {
+          titolo.insertAdjacentHTML('beforebegin',
+            '<button type="button" class="pap-flag" data-ses-apri title="Vedi tutte le etichette di ' + esc(C.nome) + '">' +
+            '<i class="fa-solid fa-award" aria-hidden="true"></i>' + esc(C.nome) + ' · Cantina partner</button>');
+        }
+
+        // 3 · prezzo: quello del listino della cantina, dichiarato come indicativo
+        var l = varianti(v), x = l ? l[0] : null;
+        var p = el.querySelector('.fw-price');
+        if (p) {
+          p.innerHTML = (typeof v.prezzo === 'number')
+            ? 'Prezzo: <strong>' + eur(v.prezzo) + '</strong> <span style="font-size:.84rem;color:#7A6E70;">(' + esc(x ? x.etichetta + ', ' : '') + 'indicativo, dal listino della cantina' +
+              (l && l.length > 1 ? ' · altre ' + (l[0].formato ? 'misure' : 'annate') + ' nella scheda' : '') + ')</span>'
+            : 'Prezzo <strong>non indicato</strong> <span style="font-size:.84rem;color:#7A6E70;">(etichetta non presente nel listino)</span>';
+        }
+        var dd = el.querySelector('dl dd');
+        if (el.classList.contains('fw-cf-col') && dd) dd.textContent = (typeof v.prezzo === 'number')
+          ? eur(v.prezzo) + ' (listino della cantina' + (x ? ', ' + x.etichetta : '') + ')'
+          : 'non indicato';
+
+        // 4 · note di degustazione: mai un ripiego generico sulle etichette senza scheda
+        if (v.senzaScheda) {
+          var small = el.querySelector('.fw-why small');
+          if (small) small.textContent = 'Note di degustazione non pubblicate dalla cantina per questa etichetta.';
+        }
+
+        // 5 · premi documentati e scheda tecnica completa
+        var why = el.querySelector('.fw-why');
+        if (why) {
+          if (v.premi && v.premi.length) why.insertAdjacentHTML('beforebegin', premiHTML(v));
+          why.insertAdjacentHTML('afterend', schedaHTML(v));
+        }
+
+        // 6 · al posto del link Amazon: il sito ufficiale della cantina
+        Array.prototype.forEach.call(el.querySelectorAll('a.fw-buy, a.fw-cf-link'), function (a) { a.remove(); });
+        var acts = el.querySelector('.fw-acts');
+        if (!acts && el.classList.contains('fw-cf-col')) {
+          acts = document.createElement('div'); acts.className = 'fw-acts';
+          el.appendChild(acts);
+        }
+        if (acts && !acts.querySelector('.pap-buy')) {
+          acts.insertAdjacentHTML('afterbegin', pulsanteSito(v, posizioneDi(el)));
+        }
+      }
+
+      var SEL = '.fw-res, .fw-cf-col';
+      function decora(root) {
+        if (!root || root.nodeType !== 1) return;
+        if (root.matches && root.matches(SEL)) decoraUna(root);
+        if (root.querySelectorAll) Array.prototype.forEach.call(root.querySelectorAll(SEL), decoraUna);
+      }
+
+      /* ===================== eventi =========================================== */
+      // Il click resta un normale link (si apre anche con il tasto centrale o
+      // «apri in nuova scheda»): qui si registra soltanto, senza bloccarlo.
+      function suLink(e) {
+        var t = e.target && e.target.closest ? e.target.closest('[data-ses-link]') : null;
+        if (!t || !LINK) return;
+        if (e.type === 'auxclick' && e.button !== 1) return;
+        var nome = t.getAttribute('data-ses-link'), pos = t.getAttribute('data-ses-pos') || '';
+        LINK.registra(PID, nome, pos);
+      }
+      document.addEventListener('click', suLink);
+      document.addEventListener('auxclick', suLink);
+
+      document.addEventListener('click', function (e) {
+        var t = e.target.closest ? e.target : null; if (!t) return;
+        var b;
+        if ((b = t.closest('[data-ses-apri]'))) { window.apriCantinaSesi(); track('ses_apri_da_scheda'); return; }
+        if (t.closest('#lista-vini') || t.closest('#risultati')) {
+          decoraSubito(); setTimeout(decoraSubito, 0);
+        }
+      });
+      // scelta dell'annata o del formato nella scheda del catalogo
+      document.addEventListener('change', function (e) {
+        var s = e.target; if (!s || !s.getAttribute) return;
+        var nome = s.getAttribute('data-ses-scegli');
+        if (!nome) return;
+        var v = SES.indice[nome]; if (!v) return;
+        scelta[nome] = s.value;
+        var x = variante(v, s.value);
+        var card = s.closest('[data-ses-card]');
+        if (card) {
+          var pp = card.querySelector('[data-ses-prezzo]'), pn = card.querySelector('[data-ses-prezzo-n]');
+          if (pp) pp.textContent = eur(x.prezzo);
+          if (pn) pn.textContent = notaPrezzo(v, x);
+        }
+        track('ses_variante', { vino: nome, v: s.value });
+      });
+
+      /* ===================== sezione catalogo ================================= */
+      var nascondi = function (id) { var e = $(id); if (e) e.style.display = 'none'; };
+
+      if (typeof window.nascondiExtra === 'function') {
+        var ne = window.nascondiExtra;
+        window.nascondiExtra = function () { nascondi(SEC); return ne.apply(this, arguments); };
+      }
+      if (typeof window.tornaAllaHome === 'function') {
+        var th = window.tornaAllaHome;
+        window.tornaAllaHome = function () {
+          nascondi(SEC);
+          try { if (location.hash === HASH) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+          return th.apply(this, arguments);
+        };
+      }
+
+      window.apriCantinaSesi = function () {
+        if (typeof nascondiExtra === 'function') nascondiExtra();
+        ['hero-trust', 'risultati', 'loading-screen', 'sezione-profilo', 'sezione-confronta',
+         'sezione-tavola', 'fw-gusto', 'sezione-f-restaurant', 'sezione-poggio'].forEach(nascondi);
+        var s = $(SEC); if (!s) return;
+        disegnaCatalogo();
+        s.style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        track('ses_catalogo_open');
+      };
+
+      // Il riordino delle cantine partner (PAP_RANK, pap-ranking) è già collegato a
+      // fw4.prepara dall'interfaccia di Poggio al Pino e vale per tutte le cantine
+      // presenti in FORWINE_PARTNER: qui non va ricollegato.
+
+      /* ===================== decorazione immediata ============================ */
+      function decoraSubito() {
+        ['lista-vini', 'cf-out', 'fw-sett-out', 'tv-out'].forEach(function (id) { decora($(id)); });
+      }
+      var gc = window.generaCards;
+      if (typeof gc === 'function') {
+        window.generaCards = function () {
+          var r = gc.apply(this, arguments);
+          try { decoraSubito(); } catch (e) {}
+          return r;
+        };
+      }
+      var ec = window.eseguiConfronto;
+      if (typeof ec === 'function') {
+        window.eseguiConfronto = function () {
+          var r = ec.apply(this, arguments);
+          try { decoraSubito(); } catch (e) {}
+          return r;
+        };
+      }
+
+      /* ===================== ricerca libera: vitigni e denominazioni ==========
+         Si attiva solo quando la ricerca esistente non ha trovato nulla: cerca
+         «passerina», «offida», «rosso piceno», «sesì» fra i dati della cantina. */
+      var norm = function (s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
+      var cs = window.cercaTestoLibero;
+      if (typeof cs === 'function') {
+        window.cercaTestoLibero = function () {
+          var r = cs.apply(this, arguments);
+          try {
+            var inp = $('ricerca-libera'), q = inp ? inp.value.trim() : '';
+            var lista = $('lista-vini');
+            if (!q || !lista) return r;
+            var schede = lista.querySelectorAll('.fw-res');
+            var vuoto = schede.length === 1 && !schede[0].querySelector('.fw-heart');
+            if (!vuoto) return r;
+            var nq = norm(q);
+            var trovati = SES.vini.filter(function (v) {
+              return norm([v.nome, v.vitigno, v.denominazione, v.cantina, 'sesi', v.aroma, v.vinificazione, v.regione].join(' ')).indexOf(nq) > -1;
+            });
+            if (!trovati.length) return r;
+            window.generaCards(trovati, false, 0);
+            var head = lista.querySelector('.fw-res-head');
+            if (head) head.insertAdjacentHTML('afterend', '<li class="fw-note" role="status">Nel resto del database non c’è nulla per «' + esc(q) + '». Queste etichette di ' + esc(C.nome) + ', cantina partner di FORWINE, corrispondono alla ricerca.</li>');
+            track('ses_search_fallback', { q: q.slice(0, 40), n: trovati.length });
+          } catch (e) {}
+          return r;
+        };
+      }
+
+      /* ===================== avvio ============================================ */
+      window.SES_UI = {
+        senzaFoto: function (img) {
+          var box = img.parentNode; if (!box) { img.style.display = 'none'; return; }
+          var nome = (img.getAttribute('alt') || '').replace(/^Bottiglia di /, '').split(',')[0];
+          box.innerHTML = fallbackSvg(SES.indice[nome] || { nome: nome });
+        },
+        apri: function () { window.apriCantinaSesi(); }
+      };
+
+      // Le immagini statiche (richiamo in home) prendono la foto della cantina
+      Array.prototype.forEach.call(document.querySelectorAll('img[data-ses-img]'), function (img) {
+        var k = img.getAttribute('data-ses-img'), src = (window.SES_FOTO || {})[k];
+        if (src) img.src = src; else img.style.display = 'none';
+      });
+
+      window.sesApriDaFooter = function (ev) {
+        if (ev && ev.preventDefault) ev.preventDefault();
+        window.apriCantinaSesi();
+        track('footer_click', { voce: 'cantina-sesi' });
+        return false;
+      };
+
+      decora(document);
+
+      if (window.MutationObserver) {
+        new MutationObserver(function (list) {
+          list.forEach(function (m) {
+            Array.prototype.forEach.call(m.addedNodes, function (n) {
+              if (n.nodeType === 1 && document.documentElement.contains(n)) decora(n);
+            });
+          });
+        }).observe(document.body, { childList: true, subtree: true });
+      }
+
+      function daHash() { if (location.hash === HASH) window.apriCantinaSesi(); }
+      window.addEventListener('hashchange', daHash);
+      if (document.readyState === 'complete') daHash(); else window.addEventListener('load', daHash);
+    })();
+    </script>
+
     <script src="amazon-link.js"></script>
     <script src="forwine-plus.js"></script>
     <script src="forwine-home.js"></script>
