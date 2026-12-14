@@ -1354,6 +1354,7 @@
         .cp-body p{ color:#5A4E50; line-height:1.7; margin:0 0 12px; }
         .cp-body .pap-eyebrow{ font-size:.7rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--pap-gold, #B8924A); margin:0 0 8px; }
         .cp-how{ font-size:.86rem; color:#7A6E70 !important; }
+        .cp-logo{ display:block; height:auto; max-width:200px; max-height:56px; width:auto; margin:0 0 14px; }
         .cp-how i{ color:var(--pap-wine, #6B1F2E); margin-right:8px; }
         .cp-body .pap-buy{ flex:none; display:inline-block; min-width:0; }
         @media (max-width:600px){ .cp-card{ grid-template-columns:84px 1fr; gap:16px; padding:20px 16px; }
@@ -2124,6 +2125,8 @@
             <section id="sezione-sesi" class="pap-page" style="display:none" aria-labelledby="ses-title">
                 <button type="button" class="dna-close-btn" onclick="tornaAllaHome()" aria-label="Chiudi la sezione Cantina SeSì">&times;</button>
                 <div class="pap-head">
+                    <!-- Logo della cantina: compare appena esiste "logo" in SES_FOTO (file in img/sesi/) -->
+                    <img class="pap-logo" data-ses-img="logo" alt="Cantina SeSì" loading="lazy" decoding="async" style="display:none">
                     <p class="pap-eyebrow">Una selezione di FORWINE · Cantina partner</p>
                     <h1 id="ses-title" class="serif-font">Cantina SeSì</h1>
                     <p>Cantina SeSì coltiva ad Appignano del Tronto, in provincia di Ascoli Piceno, vigneti con certificazione biologica CCPB su terreni di medio impasto tendente argilloso, allevati a Guyot. Dalle sue uve nascono Offida Rosso e Offida Pecorino DOCG, Rosso Piceno e Rosso Piceno Superiore, Passerina e rosato delle Marche, due spumanti e il vino cotto.</p>
@@ -2152,6 +2155,7 @@
                     <article class="cp-card">
                         <div class="cp-shot"><img data-pap-img="lorigine" alt="Bottiglia di LORÌGINE, Cantina Poggio al Pino" width="177" height="600" loading="lazy" decoding="async"></div>
                         <div class="cp-body">
+                            <img class="cp-logo" data-pap-img="logo" alt="Poggio al Pino 1872" loading="lazy" decoding="async">
                             <p class="pap-eyebrow">Toscana · Cerreto Guidi (Firenze)</p>
                             <h2 class="serif-font">Cantina Poggio al Pino</h2>
                             <p>Undici etichette toscane da vigne vecchie e alberello, vinificate in giare di terracotta dell'Impruneta.</p>
@@ -2162,6 +2166,7 @@
                     <article class="cp-card">
                         <div class="cp-shot"><img data-ses-img="nec-vi-nec-ventis" alt="Bottiglia di NEC VI NEC VENTIS, Cantina SeSì" width="148" height="600" loading="lazy" decoding="async"></div>
                         <div class="cp-body">
+                            <img class="cp-logo" data-ses-img="logo" alt="Cantina SeSì" loading="lazy" decoding="async" style="display:none">
                             <p class="pap-eyebrow">Marche · Appignano del Tronto (Ascoli Piceno)</p>
                             <h2 class="serif-font">Cantina SeSì</h2>
                             <p>Nove etichette marchigiane con certificazione biologica: Offida Rosso e Offida Pecorino DOCG, Rosso Piceno, Passerina, rosato, bollicine e vino cotto.</p>
@@ -6955,7 +6960,7 @@
       // Le immagini statiche (richiamo in home) prendono la foto della cantina
       Array.prototype.forEach.call(document.querySelectorAll('img[data-ses-img]'), function (img) {
         var k = img.getAttribute('data-ses-img'), src = (window.SES_FOTO || {})[k];
-        if (src) img.src = src; else img.style.display = 'none';
+        if (src) { img.src = src; img.style.display = ''; } else img.style.display = 'none';
       });
 
       window.sesApriDaFooter = function (ev) {
