@@ -52,6 +52,11 @@ const PIU_TESTO = {
     p: ['Poggio al Pino 1872 coltiva a Cerreto Guidi, alle porte di Firenze, vecchi vigneti inerbiti con essenze spontanee, allevati ad archetto, capovolto e alberello, secondo i canoni dell’agricoltura biologica e biodinamica. La vinificazione avviene in giare di terracotta dell’Impruneta, senza chiarifica, filtrazione né stabilizzazione.',
         'Su FORWINE trovi le schede delle etichette (tra cui LORÌGINE, TEMPLÀRE, SALCIÀIA e MÀYA), i prezzi e la richiesta diretta alla cantina su WhatsApp, anche per una sola bottiglia. FORWINE ha una collaborazione commerciale con questa cantina.']
   },
+  '/cantine-partner': {
+    h1: 'Cantine partner',
+    p: ['Le cantine con cui FORWINE collabora: Cantina Poggio al Pino, a Cerreto Guidi in Toscana, con undici etichette vinificate in giare di terracotta dell’Impruneta, e Cantina SeSì, ad Appignano del Tronto nelle Marche, con nove etichette da vigneti con certificazione biologica.',
+        'I loro vini sono nel database FORWINE come tutti gli altri, con le fotografie delle bottiglie e le schede tecniche fornite dai produttori. Quelli di Poggio al Pino si richiedono alla cantina su WhatsApp; quelli di Cantina SeSì si acquistano sul sito ufficiale della cantina. FORWINE ha una collaborazione commerciale con queste cantine.']
+  },
   '/cantina-sesi': {
     h1: 'Cantina SeSì',
     p: ['Cantina SeSì coltiva ad Appignano del Tronto, in provincia di Ascoli Piceno, vigneti con certificazione biologica CCPB su terreni di medio impasto tendente argilloso, allevati a Guyot. Dalle sue uve nascono Offida Rosso e Offida Pecorino DOCG, Rosso Piceno e Rosso Piceno Superiore, Passerina e rosato delle Marche, due spumanti e il vino cotto.',
