@@ -26,7 +26,7 @@
 
     // Indirizzo dell'app Google Apps Script che scrive nel foglio dei click
     // (istruzioni in strumenti/contatore-click.gs). Vuoto = nessun invio.
-    contatore: '',
+    contatore: 'https://script.google.com/macros/s/AKfycbxw2ImW48wa5Ix2vZnCSTW7_m1L2Ii-Mxj1j29dENiwzIibaa4VYy6Qq053_VteXvpmvQ/exec',
 
     // Evento «partner_click» in Google Analytics 4 (solo con il consenso ai cookie).
     ga: true,
