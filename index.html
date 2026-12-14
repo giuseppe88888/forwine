@@ -2975,7 +2975,7 @@
 
         /* ---------------------------------------------------------------- 8 */
         {
-          nome: 'Pecorino Metodo Classico Brut Nature',
+          nome: 'LèFaRi',                         // nome dal sito della cantina (prodotto/lefari)
           tipo: 'bollicine',
           regione: 'Marche',
           paese: 'Italia',
@@ -2984,8 +2984,8 @@
           motivo: 'Il metodo classico della cantina, da uve Pecorino e senza dosaggio (Brut Nature).',
           piatti: ['pesce', 'pesce_grasso', 'etnico', 'formaggi', 'primi'],
           occasioni: ['aperitivo', 'festa', 'appuntamento', 'regalo'],
-          denominazione: 'Metodo Classico Brut Nature',
-          vitigno: 'Pecorino',
+          denominazione: 'Pecorino Spumante Metodo Classico Brut Nature',
+          vitigno: '100% Pecorino',
           premi: [],
           senzaScheda: true,
           senzaFoto: true,
@@ -6653,7 +6653,7 @@
         var nome = v ? v.nome : '';
         return '<a class="pap-buy ses-cta" href="' + esc(LINK.url(PID, nome)) + '" target="_blank" rel="noopener"' +
           ' data-ses-link="' + esc(nome) + '" data-ses-pos="' + esc(posizione) + '"' +
-          ' aria-label="' + esc((v ? etichettaVino() + ' di ' + C.nome + ': ' + v.nome : 'Visita il sito di ' + C.nome) + ' (si apre in una nuova scheda)') + '"' +
+          ' aria-label="' + esc((v ? v.nome + ': vai al sito di ' + C.nome : 'Visita il sito di ' + C.nome) + ' (si apre in una nuova scheda)') + '"' +
           ' title="Si apre il sito ufficiale di ' + esc(C.nome) + '">' +
           '<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>' +
           esc(v ? etichettaVino() : 'Visita il sito di ' + C.nome) + '</a>';

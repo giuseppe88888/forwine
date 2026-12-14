@@ -38,26 +38,26 @@
 
         // DA COMPLETARE: indirizzo del sito ufficiale, es. 'https://www.esempio.it/'.
         // Finché è vuoto i pulsanti non portano fuori da FORWINE e lo dicono.
-        sito: '',
+        sito: 'https://www.cantinasesi.it/',
 
         // true quando la cantina conferma che sul sito si può acquistare:
         // il pulsante diventa «Scopri e acquista».
-        vendeOnline: false,
+        vendeOnline: true,                    // il sito ha lo shop (14/12/2026)
 
         campagna: 'cantina_sesi',
 
         // Pagina di ciascun vino sul sito della cantina. Vuoto = sito principale.
         // La chiave è il nome del vino in minuscolo con i trattini (anche in /go/sesi/<chiave>).
         vini: {
-          'nec-vi-nec-ventis': '',
-          'castellaro': '',
-          'calanchi': '',
-          'colle-guardia': '',
-          'luigina-maria': '',
-          'gioia': '',
-          'luigina-maria-brut': '',
-          'pecorino-metodo-classico-brut-nature': '',
-          'vino-cotto': ''
+          'nec-vi-nec-ventis': 'https://www.cantinasesi.it/prodotto/nec-vi-nec-ventis-bio/',
+          'castellaro': 'https://www.cantinasesi.it/prodotto/castellaro-bio/',
+          'calanchi': 'https://www.cantinasesi.it/prodotto/calanchi-vino-rosso-piceno-doc-bio/',
+          'colle-guardia': 'https://www.cantinasesi.it/prodotto/colle-guardia-vino-bianco-docg-bio/',
+          'luigina-maria': 'https://www.cantinasesi.it/prodotto/luigina-maria-vino-bianco-passerina-igt-bio/',
+          'gioia': 'https://www.cantinasesi.it/prodotto/gioia-vino-rosato-igp-bio/',
+          'luigina-maria-brut': 'https://www.cantinasesi.it/prodotto/luigina-maria-vino-spumante-brut/',
+          'lefari': 'https://www.cantinasesi.it/prodotto/lefari/',
+          'vino-cotto': 'https://www.cantinasesi.it/prodotto/1959/'
         }
       }
     }
