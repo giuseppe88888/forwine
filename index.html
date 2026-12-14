@@ -1359,6 +1359,26 @@
         .cp-body .pap-buy{ flex:none; display:inline-block; min-width:0; }
         @media (max-width:600px){ .cp-card{ grid-template-columns:84px 1fr; gap:16px; padding:20px 16px; }
             .cp-body h2{ font-size:1.35rem; } }
+        /* --- Cantine partner: portfolio con i loghi (home e pagina /cantine-partner) --- */
+        .cp-port{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; max-width:860px; margin:0 auto; }
+        .cp-tile{ display:flex; flex-direction:column; align-items:center; justify-content:space-between; gap:12px; min-height:200px;
+            padding:26px 22px 20px; background:#fff; border:1px solid var(--pap-line, #E4D9C8); border-radius:6px;
+            text-decoration:none; color:inherit; transition:border-color .2s, box-shadow .2s, transform .2s; }
+        .cp-tile:hover, .cp-tile:focus-visible{ border-color:var(--pap-gold, #B8924A); box-shadow:0 10px 26px rgba(92,22,46,.10); transform:translateY(-2px); }
+        .cp-tile-logo{ flex:1; display:flex; align-items:center; justify-content:center; width:100%; }
+        .cp-tile-logo img{ display:block; width:auto; height:auto; max-width:min(100%,280px); max-height:110px; }
+        .cp-tile-reg{ font-size:.7rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--pap-gold, #B8924A); text-align:center; }
+        .cp-tile-go{ font-size:.78rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--pap-wine, #6B1F2E); }
+        .cp-tile-go i{ margin-left:6px; transition:transform .2s; }
+        .cp-tile:hover .cp-tile-go i{ transform:translateX(3px); }
+        .cp-home{ max-width:900px; margin:34px auto 26px; padding:0 4px; text-align:center; }
+        .cp-home .pap-eyebrow{ font-size:.7rem; font-weight:800; letter-spacing:.18em; text-transform:uppercase; color:var(--pap-gold, #B8924A); margin:0 0 6px; }
+        .cp-home h2{ font-size:1.9rem; margin:0 0 18px; color:#1C1417; }
+        .cp-home-note{ margin:14px 0 0; font-size:.8rem; color:#7A6E70; }
+        .cp-home-note a{ color:var(--pap-wine, #6B1F2E); font-weight:700; margin-left:4px; }
+        @media (max-width:600px){ .cp-port{ gap:10px; } .cp-tile{ min-height:150px; padding:18px 10px 14px; gap:8px; }
+            .cp-tile-logo img{ max-height:72px; } .cp-tile-reg{ font-size:.6rem; letter-spacing:.1em; } .cp-tile-go{ font-size:.68rem; letter-spacing:.04em; }
+            .cp-home{ margin:24px auto 18px; } .cp-home h2{ font-size:1.5rem; margin-bottom:12px; } }
         .ses-info{ text-align:left; }
         .ses-luoghi{ display:grid; grid-template-columns:2fr 1fr 1fr; grid-auto-rows:190px; gap:12px; max-width:1100px; margin:0 auto 30px; padding:0 16px; }
         .ses-luoghi figure{ margin:0; border-radius:14px; overflow:hidden; border:1px solid rgba(201,169,110,.35); background:#efe7d9; }
@@ -1594,9 +1614,8 @@
             <a class="nav-item" href="/f-for-restaurant" onclick="apriFForRestaurant(); return false;" style="background:none; border:none; text-decoration:none; display:inline-block;">
                 <span>F for Restaurant</span>
             </a>
-            <a class="fwadv-nav" href="https://www.sommelierwinebox.com/pages/selezione-stagionale" target="_blank" rel="sponsored noopener" aria-label="Pubblicità: Sommelier Wine Box, 2 vini a 9 euro">
-                <span class="fwadv-nav__ph" aria-hidden="true"></span>
-                <span class="fwadv-nav__t"><span class="adv">ADV</span>Sommelier Wine Box &middot; <b>2 vini 9&nbsp;&euro;</b></span>
+            <a class="nav-item" href="/cantine-partner" onclick="apriCantinePartner(); return false;" style="background:none; border:none; text-decoration:none; display:inline-block;">
+                <span>Cantine partner</span>
             </a>
         </nav>
 
@@ -1625,7 +1644,6 @@
             <a href="/wine-dna" class="mobile-nav-item" onclick="toggleMobileMenu(); apriWineDNA(); return false;"><i class="fa-solid fa-dna"></i> Wine DNA</a>
             <a href="#" class="mobile-nav-item" onclick="toggleMobileMenu(); mostraCantinaPulita(); return false;"><i class="fa-solid fa-wine-bottle"></i> Cantina</a>
             <a href="/f-for-restaurant" class="mobile-nav-item" onclick="toggleMobileMenu(); apriFForRestaurant(); return false;"><i class="fa-solid fa-bell-concierge"></i> F for Restaurant</a>
-            <a href="/cantina-poggio-al-pino" class="mobile-nav-item" onclick="toggleMobileMenu(); apriPoggioAlPino(); return false;"><i class="fa-solid fa-award"></i> Cantina partner</a>
             <a href="/cantine-partner" class="mobile-nav-item" onclick="toggleMobileMenu(); apriCantinePartner(); return false;"><i class="fa-solid fa-award"></i> Cantine partner</a>
             <a class="fwadv-mnav" href="https://www.sommelierwinebox.com/pages/selezione-stagionale" target="_blank" rel="sponsored noopener" aria-label="Pubblicità: Sommelier Wine Box">
                 <span class="fwadv-mnav__ph" aria-hidden="true"></span>
@@ -1707,6 +1725,24 @@
                     <button type="button" class="search-tag" onclick="document.getElementById('ricerca-libera').value='Speziato'; nascondiExtra(); cercaTestoLibero();">Speziato</button>
                     <button type="button" class="search-tag" onclick="document.getElementById('ricerca-libera').value='Carne'; nascondiExtra(); cercaTestoLibero();">Per la carne</button>
                 </div>
+                <!-- CANTINE PARTNER: portfolio con i loghi, ogni logo apre la pagina della cantina -->
+                <section class="cp-home" id="cp-home" aria-labelledby="cp-home-t">
+                    <p class="pap-eyebrow">Una selezione di FORWINE</p>
+                    <h2 id="cp-home-t" class="serif-font">Cantine partner</h2>
+                    <div class="cp-port">
+                    <a class="cp-tile" href="/cantina-poggio-al-pino" onclick="apriPoggioAlPino(); return false;" aria-label="Cantina Poggio al Pino: vedi le etichette">
+                        <span class="cp-tile-logo"><img src="/img/pap/logo.webp" alt="Poggio al Pino 1872" width="723" height="90" loading="lazy" decoding="async"></span>
+                        <span class="cp-tile-reg">Toscana · Cerreto Guidi</span>
+                        <span class="cp-tile-go">Vedi le etichette <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                    </a>
+                    <a class="cp-tile" href="/cantina-sesi" onclick="apriCantinaSesi(); return false;" aria-label="Cantina SeSì: vedi le etichette">
+                        <span class="cp-tile-logo"><img src="/img/sesi/logo.webp" alt="Cantina SeSì, Appignano del Tronto" width="727" height="324" loading="lazy" decoding="async"></span>
+                        <span class="cp-tile-reg">Marche · Appignano del Tronto</span>
+                        <span class="cp-tile-go">Vedi le etichette <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                    </a>
+                </div>
+                    <p class="cp-home-note">FORWINE ha una collaborazione commerciale con queste cantine. <a href="/cantine-partner" onclick="apriCantinePartner(); return false;">Tutte le cantine partner</a></p>
+                </section>
                 <aside class="fwadv fwadv-feed" aria-label="Pubblicità partner: Sommelier Wine Box">
                   <div class="fwadv-feed__top"><span class="fwadv-chip">ADV</span><span class="fwadv-kick">Partner FORWINE &middot; Pubblicità</span></div>
                   <div class="fwadv-feed__body">
@@ -1733,30 +1769,6 @@
                 <section class="fw-block" id="fw-settimana" aria-labelledby="fw-sett-t">
                     <h2 id="fw-sett-t" class="serif-font">Il vino della settimana</h2>
                     <div id="fw-sett-out"></div>
-                </section>
-                <!-- CANTINA PARTNER: richiamo discreto in home, dichiarato come tale -->
-                <section class="fw-block fw-cantine" id="pap-home" aria-labelledby="pap-home-t">
-                    <div class="pap-home">
-                        <img data-pap-img="lorigine" alt="Bottiglia di LORÌGINE, Cantina Poggio al Pino" width="177" height="600" loading="lazy" decoding="async">
-                        <div>
-                            <p class="pap-eyebrow">Una selezione di FORWINE · Cantina partner</p>
-                            <h2 id="pap-home-t" class="serif-font">Scopri i vini di Cantina Poggio al Pino</h2>
-                            <p>Undici etichette toscane da vigne vecchie e alberello, vinificate in giare di terracotta dell'Impruneta. Sono nel database FORWINE come tutte le altre e puoi richiederle direttamente alla cantina su WhatsApp, anche una sola bottiglia.</p>
-                            <button type="button" class="fw-btn" style="border:0;cursor:pointer;" onclick="apriPoggioAlPino()">Vedi le etichette</button>
-                        </div>
-                    </div>
-                </section>
-                <!-- CANTINA PARTNER: richiamo discreto in home, dichiarato come tale (Cantina SeSì) -->
-                <section class="fw-block fw-cantine" id="ses-home" aria-labelledby="ses-home-t">
-                    <div class="pap-home">
-                        <img data-ses-img="nec-vi-nec-ventis" alt="Bottiglia di NEC VI NEC VENTIS, Cantina SeSì" width="148" height="600" loading="lazy" decoding="async">
-                        <div>
-                            <p class="pap-eyebrow">Una selezione di FORWINE · Cantina partner</p>
-                            <h2 id="ses-home-t" class="serif-font">Scopri i vini di Cantina SeSì</h2>
-                            <p>Nove etichette marchigiane da Appignano del Tronto, con certificazione biologica: Offida Rosso e Offida Pecorino DOCG, Rosso Piceno, Passerina, rosato, bollicine e vino cotto. Sono nel database FORWINE come tutte le altre e da ogni scheda puoi passare al sito ufficiale della cantina.</p>
-                            <button type="button" class="fw-btn" style="border:0;cursor:pointer;" onclick="apriCantinaSesi()">Vedi le etichette</button>
-                        </div>
-                    </div>
                 </section>
                 <section class="fw-block fw-cantine" aria-labelledby="fw-tav-t" style="margin-bottom: 0;">
                     <h2 id="fw-tav-t" class="serif-font">Hai ospiti? Pianifica tutta la tavola.</h2>
@@ -2164,30 +2176,18 @@
                     <p>Le cantine con cui FORWINE collabora: i loro vini sono nel database come tutti gli altri, con le fotografie delle bottiglie e le schede tecniche fornite dai produttori.</p>
                     <p class="pap-note"><strong>FORWINE ha una collaborazione commerciale con queste cantine.</strong> Gli abbinamenti con piatti e occasioni restano la classificazione editoriale di FORWINE.</p>
                 </div>
-                <div class="cp-grid">
-                    <article class="cp-card">
-                        <div class="cp-shot"><img data-pap-img="lorigine" alt="Bottiglia di LORÌGINE, Cantina Poggio al Pino" width="177" height="600" loading="lazy" decoding="async"></div>
-                        <div class="cp-body">
-                            <img class="cp-logo" data-pap-img="logo" alt="Poggio al Pino 1872" loading="lazy" decoding="async">
-                            <p class="pap-eyebrow">Toscana · Cerreto Guidi (Firenze)</p>
-                            <h2 class="serif-font">Cantina Poggio al Pino</h2>
-                            <p>Undici etichette toscane da vigne vecchie e alberello, vinificate in giare di terracotta dell'Impruneta.</p>
-                            <p class="cp-how"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>Richiesta diretta alla cantina su WhatsApp, anche una sola bottiglia</p>
-                            <button type="button" class="pap-buy" onclick="apriPoggioAlPino()">Vedi le etichette</button>
-                        </div>
-                    </article>
-                    <article class="cp-card">
-                        <div class="cp-shot"><img data-ses-img="nec-vi-nec-ventis" alt="Bottiglia di NEC VI NEC VENTIS, Cantina SeSì" width="148" height="600" loading="lazy" decoding="async"></div>
-                        <div class="cp-body">
-                            <img class="cp-logo" data-ses-img="logo" alt="Cantina SeSì" loading="lazy" decoding="async" style="display:none">
-                            <p class="pap-eyebrow">Marche · Appignano del Tronto (Ascoli Piceno)</p>
-                            <h2 class="serif-font">Cantina SeSì</h2>
-                            <p>Nove etichette marchigiane con certificazione biologica: Offida Rosso e Offida Pecorino DOCG, Rosso Piceno, Passerina, rosato, bollicine e vino cotto.</p>
-                            <p class="cp-how"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>Acquisto sul sito ufficiale della cantina</p>
-                            <button type="button" class="pap-buy" onclick="apriCantinaSesi()">Vedi le etichette</button>
-                        </div>
-                    </article>
-                </div>
+                <div class="cp-port">
+                        <a class="cp-tile" href="/cantina-poggio-al-pino" onclick="apriPoggioAlPino(); return false;" aria-label="Cantina Poggio al Pino: vedi le etichette">
+                            <span class="cp-tile-logo"><img src="/img/pap/logo.webp" alt="Poggio al Pino 1872" width="723" height="90" loading="lazy" decoding="async"></span>
+                            <span class="cp-tile-reg">Toscana · Cerreto Guidi</span>
+                            <span class="cp-tile-go">Vedi le etichette <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                        </a>
+                        <a class="cp-tile" href="/cantina-sesi" onclick="apriCantinaSesi(); return false;" aria-label="Cantina SeSì: vedi le etichette">
+                            <span class="cp-tile-logo"><img src="/img/sesi/logo.webp" alt="Cantina SeSì, Appignano del Tronto" width="727" height="324" loading="lazy" decoding="async"></span>
+                            <span class="cp-tile-reg">Marche · Appignano del Tronto</span>
+                            <span class="cp-tile-go">Vedi le etichette <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                        </a>
+                    </div>
             </section>
 
             <!-- CHI SIAMO -->
@@ -4596,7 +4596,6 @@
             <li><a href="/wine-dna" onclick="return fwFooterApri(event, 'dna');"><span class="fwf-link-t">Wine DNA</span><span class="fwf-link-d">Il tuo profilo enologico</span></a></li>
             <li><a href="#fw-gusto" onclick="return fwFooterApri(event, 'cantina');"><span class="fwf-link-t">La mia cantina</span><span class="fwf-link-d">I vini salvati col cuore</span></a></li>
             <li><a href="#fw-gusto" onclick="return fwFooterApri(event, 'consigli');"><span class="fwf-link-t">I tuoi consigli</span><span class="fwf-link-d">Suggerimenti sui tuoi gusti</span></a></li>
-            <li><a href="/cantina-poggio-al-pino" onclick="return window.papApriDaFooter ? window.papApriDaFooter(event) : true;"><span class="fwf-link-t">Cantina partner</span><span class="fwf-link-d">Le etichette di Poggio al Pino</span></a></li>
             <li><a href="/cantine-partner" onclick="return window.cpApriDaFooter ? window.cpApriDaFooter(event) : true;"><span class="fwf-link-t">Cantine partner</span><span class="fwf-link-d">Poggio al Pino e Cantina SeSì</span></a></li>
           </ul>
         </nav>

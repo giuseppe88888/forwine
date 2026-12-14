@@ -52,7 +52,6 @@
       V('mostraCantinaPulita', 'fa-solid fa-wine-bottle', 'La mia cantina', 'I vini salvati col cuore') +
       V('apriConsigli', 'fa-solid fa-wand-magic-sparkles', 'I tuoi consigli', 'Suggerimenti sui tuoi gusti') +
       '<p class="fw2m-h">FORWINE</p>' +
-      V('apriPoggioAlPino', 'fa-solid fa-award', 'Cantina partner', 'Le etichette di Poggio al Pino') +
       V('apriCantinePartner', 'fa-solid fa-award', 'Cantine partner', 'Poggio al Pino e Cantina SeSì') +
       V('apriFForRestaurant', 'fa-solid fa-bell-concierge', 'F for Restaurant', 'Per ristoranti: abbinamenti con un QR') +
       V('fwApriChiSono', 'fa-solid fa-user-group', 'Chi siamo', '') +
@@ -99,7 +98,6 @@
     ['fw2-c1', 'fa-scale-balanced', 'Confronta', 'Hai già delle bottiglie? Ti diciamo quale aprire.', 'apriConfronto'],
     ['fw2-c2', 'fa-dna', 'Wine DNA', '7 domande per scoprire il tuo gusto.', 'apriWineDNA'],
     ['fw2-c3', 'fa-utensils', 'Tavola', 'Hai ospiti? Un vino per ogni portata.', 'apriTavola'],
-    ['fw2-c4', 'fa-award', 'Cantina partner', 'I vini in terracotta di Poggio al Pino.', 'apriPoggioAlPino'],
     ['fw2-c4 fw2-c4b', 'fa-award', 'Cantine partner', 'Poggio al Pino, Cantina SeSì e i loro vini.', 'apriCantinePartner'],
     ['fw2-c5', 'fa-heart', 'I tuoi vini', 'La tua cantina e i consigli su misura.', 'apriMieiVini'],
     ['fw2-c6', 'fa-bell-concierge', 'F for Restaurant', 'Per ristoranti: abbinamenti con un QR.', 'apriFForRestaurant']
