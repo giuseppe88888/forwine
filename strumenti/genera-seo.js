@@ -52,6 +52,16 @@ const PIU_TESTO = {
     p: ['Poggio al Pino 1872 coltiva a Cerreto Guidi, alle porte di Firenze, vecchi vigneti inerbiti con essenze spontanee, allevati ad archetto, capovolto e alberello, secondo i canoni dell’agricoltura biologica e biodinamica. La vinificazione avviene in giare di terracotta dell’Impruneta, senza chiarifica, filtrazione né stabilizzazione.',
         'Su FORWINE trovi le schede delle etichette (tra cui LORÌGINE, TEMPLÀRE, SALCIÀIA e MÀYA), i prezzi e la richiesta diretta alla cantina su WhatsApp, anche per una sola bottiglia. FORWINE ha una collaborazione commerciale con questa cantina.']
   },
+  '/cantine-partner': {
+    h1: 'Cantine partner',
+    p: ['Le cantine con cui FORWINE collabora: Cantina Poggio al Pino, a Cerreto Guidi in Toscana, con undici etichette vinificate in giare di terracotta dell’Impruneta, e Cantina SeSì, ad Appignano del Tronto nelle Marche, con nove etichette da vigneti con certificazione biologica.',
+        'I loro vini sono nel database FORWINE come tutti gli altri, con le fotografie delle bottiglie e le schede tecniche fornite dai produttori. Quelli di Poggio al Pino si richiedono alla cantina su WhatsApp; quelli di Cantina SeSì si acquistano sul sito ufficiale della cantina. FORWINE ha una collaborazione commerciale con queste cantine.']
+  },
+  '/cantina-sesi': {
+    h1: 'Cantina SeSì',
+    p: ['Cantina SeSì coltiva ad Appignano del Tronto, in provincia di Ascoli Piceno, vigneti con certificazione biologica CCPB su terreni di medio impasto tendente argilloso, allevati a Guyot. Dalle sue uve nascono Offida Rosso e Offida Pecorino DOCG, Rosso Piceno e Rosso Piceno Superiore, Passerina e rosato delle Marche, due spumanti e il vino cotto.',
+        'Su FORWINE trovi le schede delle etichette (tra cui NEC VI NEC VENTIS, CASTELLARO, COLLE GUARDIA e LUIGINA MARIA), i prezzi indicativi del listino della cantina e il collegamento al suo sito ufficiale. FORWINE ha una collaborazione commerciale con questa cantina.']
+  },
   '/f-for-restaurant': {
     h1: 'F for Restaurant: la tua carta delle bevande, consigliata piatto per piatto',
     p: ['Per ristoranti, trattorie, pizzerie, bistrot ed enoteche. Il cliente inquadra il QR code al tavolo, sceglie il piatto e riceve abbinamenti tra le bevande che hai davvero in carta: vino in bottiglia, al calice, birra e analcolici.',
@@ -87,6 +97,12 @@ const LD_PAGINA = {
     address: { '@type': 'PostalAddress', addressLocality: 'Cerreto Guidi', addressRegion: 'FI', addressCountry: 'IT' },
     telephone: '+39 345 580 4703', email: 'info@poggioalpino.com',
     url: ORIGINE + '/cantina-poggio-al-pino'
+  },
+  '/cantina-sesi': {
+    '@context': 'https://schema.org', '@type': 'Winery', name: 'Cantina SeSì',
+    description: 'Cantina di Appignano del Tronto (Ascoli Piceno) con certificazione biologica CCPB: Offida Rosso DOCG, Offida Pecorino DOCG, Rosso Piceno, Passerina e rosato delle Marche.',
+    address: { '@type': 'PostalAddress', addressLocality: 'Appignano del Tronto', addressRegion: 'AP', addressCountry: 'IT' },
+    url: ORIGINE + '/cantina-sesi'
   }
 };
 
