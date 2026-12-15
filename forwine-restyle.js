@@ -636,21 +636,34 @@
   testa.appendChild(cerca);
   cerca.addEventListener('click', function () { window.fwApriRicerca(''); });
 
-  /* ---------- cantine partner che scorrono ---------- */
-  var PAP = window.PAP;
-  var vini = PAP && PAP.vini ? PAP.vini.filter(function (v) { return v.foto; }) : [];
+  /* ---------- cantine partner che scorrono: le bottiglie di tutte le cantine partner ----------
+     Se in pagina c'è il riquadro con i loghi (#cp-home), il nastro va lì sotto i loghi,
+     così «Cantine partner» compare una volta sola. */
+  var CANTINE = [
+    { dati: window.PAP, nome: 'Poggio al Pino', apri: 'apriPoggioAlPino' },
+    { dati: window.SES, nome: 'Cantina SeSì', apri: 'apriCantinaSesi' }
+  ];
+  var liste = CANTINE.map(function (c, i) {
+    return c.dati && c.dati.vini ? c.dati.vini.filter(function (v) { return v.foto; }).map(function (v) { return { v: v, i: i }; }) : [];
+  });
+  var vini = [];
+  for (var k = 0; liste.some(function (l) { return k < l.length; }); k++) liste.forEach(function (l) { if (l[k]) vini.push(l[k]); });
   if (vini.length) {
-    var pezzi = vini.map(function (v) {
-      return '<button type="button" class="dm-cantina"><img src="' + v.foto + '" alt="" loading="lazy"><span><b>' + esc(v.nome) + '</b><small>Poggio al Pino</small></span></button>';
+    var pezzi = vini.map(function (x) {
+      return '<button type="button" class="dm-cantina" data-dm-cantina="' + x.i + '"><img src="' + x.v.foto + '" alt="" loading="lazy"><span><b>' + esc(x.v.nome) + '</b><small>' + esc(CANTINE[x.i].nome) + '</small></span></button>';
     }).join('') + '<button type="button" class="dm-cantina dm-entra-anche"><span><b>Sei una cantina?</b><small>Entra tra i partner</small></span></button>';
-    var nastro = document.createElement('section');
-    nastro.className = 'dm-partner';
-    nastro.setAttribute('aria-label', 'Cantine partner');
-    nastro.innerHTML = '<h2>Cantine partner</h2><div class="dm-nastro"><div class="dm-giro"><div>' + pezzi + '</div><div aria-hidden="true">' + pezzi.replace(/<button /g, '<button tabindex="-1" ') + '</div></div></div>';
-    cima.after(nastro);
+    var loghi = $('cp-home');
+    var nastro = document.createElement(loghi ? 'div' : 'section');
+    nastro.className = 'dm-partner' + (loghi ? ' dm-partner-loghi' : '');
+    nastro.setAttribute('aria-label', 'Le etichette delle cantine partner');
+    nastro.innerHTML = (loghi ? '' : '<h2>Cantine partner</h2>') + '<div class="dm-nastro"><div class="dm-giro"><div>' + pezzi + '</div><div aria-hidden="true">' + pezzi.replace(/<button /g, '<button tabindex="-1" ') + '</div></div></div>';
+    var nota = loghi && loghi.querySelector('.cp-home-note');
+    if (nota) nota.before(nastro); else if (loghi) loghi.appendChild(nastro); else cima.after(nastro);
     nastro.addEventListener('click', function (e) {
       var b = e.target.closest('.dm-cantina'); if (!b) return;
-      if (b.classList.contains('dm-entra-anche')) window.forwineApriEmailCollaborazione(e); else window.apriPoggioAlPino();
+      if (b.classList.contains('dm-entra-anche')) { window.forwineApriEmailCollaborazione(e); return; }
+      var f = window[CANTINE[+b.getAttribute('data-dm-cantina')].apri];
+      if (typeof f === 'function') f();
     });
   }
 
@@ -691,7 +704,7 @@
   var fermo = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.addEventListener('touchstart', function () {}, { passive: true }); /* fa valere :active su iPhone */
   if (fermo) return;
-  var PAGINE = /apri(Confronto|Tavola|WineDNA|MieiVini|FForRestaurant|PoggioAlPino|Consigli|ChiSono)|fwApri|tornaAllaHome|mostraCantina/;
+  var PAGINE = /apri(Confronto|Tavola|WineDNA|MieiVini|FForRestaurant|PoggioAlPino|CantinaSesi|CantinePartner|Consigli|ChiSono)|fwApri|tornaAllaHome|mostraCantina/;
   var MENU = /^(trova|settimana|cerca|apri\w+|tornaAllaHome|mostraCantinaPulita|fwApri(?!Instagram)\w+)$/;
   var passa = false, occupato = false;
   function naviga(el) {

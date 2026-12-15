@@ -401,3 +401,21 @@ body.dm-con-banner .pap-fab{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 
 #fw-settimana .fw-acts{grid-area:6/1/7/-1!important;display:flex;flex-direction:column;gap:8px;margin:16px 20px 0!important}
 #fw-settimana .fw-acts>*{display:flex!important;align-items:center;justify-content:center;gap:8px;width:100%!important;box-sizing:border-box;min-height:52px;margin:0!important;border-radius:999px!important;border:0!important;background:var(--dm-vino)!important;color:var(--dm-bianco)!important;font-weight:700;text-decoration:none}
 @media (min-width:700px){#fw-settimana .fw-res{grid-template-columns:170px minmax(0,1fr)!important;column-gap:28px}#fw-settimana .fw-bottle{width:136px!important;margin-left:34px!important}#fw-settimana h3{font-size:2rem!important}}
+
+/* Cantine partner (Poggio al Pino e Cantina SeSì) nello stile bordeaux e crema: loghi, nastro delle bottiglie, pagine. */
+.cp-home{max-width:1120px;margin:30px auto 10px;padding:0}
+.cp-home h2,#sezione-cantine h2,#sezione-sesi h2{font-family:"Playfair Display",Georgia,serif;font-weight:400;color:var(--dm-vino)}
+.cp-home .pap-eyebrow,#sezione-cantine .pap-eyebrow,#sezione-sesi .pap-eyebrow{color:var(--dm-tenue)!important}
+.cp-tile{border-radius:22px!important;border:1px solid var(--dm-filo)!important;background:var(--dm-bianco)!important;box-shadow:none;transition:transform .35s var(--dm-ease),box-shadow .35s var(--dm-ease),border-color .2s}
+.cp-tile:hover,.cp-tile:focus-visible{border-color:var(--dm-vino)!important;box-shadow:0 14px 32px rgba(46,18,22,.12)}
+.cp-tile:active{transform:scale(.98)}
+.cp-tile-reg{color:var(--dm-tenue)!important}
+.cp-tile-go{color:var(--dm-vino)!important}
+.cp-home-note{color:var(--dm-tenue)}.cp-home-note a{color:var(--dm-vino)}
+.dm-partner.dm-partner-loghi{margin:16px 0 0;max-width:none}
+.pap-page .pap-card{border-radius:22px!important;border-color:var(--dm-filo)!important;background:var(--dm-bianco)!important}
+.pap-page .pap-card:hover{border-color:var(--dm-vino)!important;box-shadow:0 14px 32px rgba(46,18,22,.10)}
+.pap-page .pap-premi{border-radius:12px}
+.pap-page .pap-card select{border-radius:12px;border-color:var(--dm-filo)}
+.pap-page .pap-buy{border-radius:16px!important}
+.ses-head-cta,.ses-luoghi img{border-radius:16px}
