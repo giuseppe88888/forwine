@@ -110,7 +110,7 @@
     }
     var buy = card.querySelector('.fw-buy[href*="amazon."]');
     if (buy) buy.textContent = 'Acquista su Amazon';
-    var pap = card.querySelector('.pap-buy');
+    var pap = card.querySelector('.pap-buy:not(.ses-cta):not(.ses-cta-off)'); /* solo Poggio al Pino: SeSì porta al sito della cantina */
     if (pap && pap.lastChild) pap.lastChild.textContent = 'Acquista su WhatsApp';
   }
 

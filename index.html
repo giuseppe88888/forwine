@@ -3153,6 +3153,21 @@
           '<a class="fw-share" href="' + wa + '" target="_blank" rel="noopener noreferrer">Condividi</a></div></li>';
       }
 
+      function partnerInVista(mostrati, candidati) {
+        var R = window.PAP_RANK;
+        if (!R || !candidati) return null;
+        var gia = {};
+        mostrati.forEach(function (v) { if (v && v.partner) gia[v.partner] = 1; });
+        var migliore = {};
+        R.riordina(candidati.slice()).forEach(function (v) {
+          if (v.partner && !gia[v.partner] && !migliore[v.partner] && R.bonus(v) > 0) migliore[v.partner] = v;
+        });
+        var cantine = Object.keys(migliore).sort();
+        if (!cantine.length) return null;
+        var giro = 0;
+        try { giro = +sessionStorage.getItem('fw_giro_partner') || 0; sessionStorage.setItem('fw_giro_partner', giro + 1); } catch (e) {}
+        return migliore[cantine[giro % cantine.length]];
+      }
       window.generaCards = function (risultati, wizard, limite) {
         var lista = document.getElementById('lista-vini'); if (!lista) return;
         var fav = JSON.parse(localStorage.getItem('forwine_preferiti') || '[]');
@@ -3173,6 +3188,10 @@
           var pre = altri.filter(function (v) { return v.prezzo > top.prezzo; }).sort(function (a, b) { return b.prezzo - a.prezzo; })[0];
           if (eco) items.push(card(eco, 'Per spendere meno', false, fav.indexOf(eco.nome) > -1));
           if (pre) items.push(card(pre, 'Per alzare il livello', false, fav.indexOf(pre.nome) > -1));
+          // Cantine partner: se una cantina ha un vino adatto a piatto, occasione e budget ma non compare
+          // fra le tre schede, se ne aggiunge una, dichiarata. Con più cantine adatte si alternano a ogni ricerca.
+          var pv = partnerInVista([top, eco, pre], window.fwCandidatiWizard || risultati);
+          if (pv) items.push(card(pv, 'Dalle cantine partner', false, fav.indexOf(pv.nome) > -1));
           lista.innerHTML = out + items.join('');
         } else {
           var mostra = function (da, a) { return risultati.slice(da, a).map(function (v) { return card(v, '', false, fav.indexOf(v.nome) > -1); }).join(''); };
@@ -4737,12 +4756,20 @@
         // Quanti vini partner possono essere valorizzati in questa lista
         var tetto = 2, c0 = conf(attivi[0]);
         if (c0 && typeof c0.maxValorizzati === 'number') tetto = c0.maxValorizzati;
-        var ammessi = {};
-        attivi.map(function (v) { return { v: v, b: bonus(v), s: punteggioBase(v, P) }; })
+        // Con più cantine partner il posto si divide: prima il vino migliore di ogni cantina,
+        // poi, se avanza posto, gli altri in ordine di punteggio. Nessuna cantina oltre il suo maxValorizzati.
+        var ammessi = {}, perCantina = {}, scelti = 0;
+        var cand = attivi.map(function (v) { return { v: v, b: bonus(v), s: punteggioBase(v, P) }; })
               .filter(function (x) { return x.b > 0; })
-              .sort(function (a, b) { return (b.s + b.b) - (a.s + a.b); })
-              .slice(0, Math.max(0, tetto))
-              .forEach(function (x) { ammessi[x.v.nome] = 1; });
+              .sort(function (a, b) { return (b.s + b.b) - (a.s + a.b); });
+        var primi = [], resto = [];
+        cand.forEach(function (x) { (perCantina[x.v.partner] ? resto : primi).push(x); perCantina[x.v.partner] = 1; });
+        perCantina = {};
+        primi.concat(resto).forEach(function (x) {
+          var max = conf(x.v).maxValorizzati, n = perCantina[x.v.partner] || 0;
+          if (scelti >= tetto || (typeof max === 'number' && n >= max)) return;
+          ammessi[x.v.nome] = 1; perCantina[x.v.partner] = n + 1; scelti++;
+        });
 
         return lista.map(function (v, i) {
           var b = ammessi[v.nome] ? bonus(v) : 0;
@@ -4836,6 +4863,7 @@
         nota = '';
         if (wizard && !ris.length) { var f = fallback(); ris = f.list; nota = f.msg; }
         var lista = prepara(ris, !inCantina);
+        window.fwCandidatiWizard = wizard ? lista.slice() : null; // per la scheda «Dalle cantine partner»
         if (wizard && lista.length) {
           // «Per spendere meno» e «Per alzare il livello» devono essere passi sensati, non gli estremi del listino
           var top = lista[0], cap = Math.max(top.prezzo * 2, top.prezzo + 15);
