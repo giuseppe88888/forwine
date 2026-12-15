@@ -19,6 +19,8 @@ const IMMAGINI = [
   ['wine-dna', 'Wine DNA', 'Il tuo profilo di gusto, in sette domande'],
   ['tavola', 'La Tavola', 'Un vino per ogni portata, nel tuo budget'],
   ['cantina-poggio-al-pino', 'Cantina partner', 'Poggio al Pino: vini in terracotta da Cerreto Guidi'],
+  ['cantina-sesi', 'Cantina partner', 'Cantina SeSì: vini biologici da Appignano del Tronto'],
+  ['cantine-partner', 'Cantine partner', 'Le cantine che collaborano con FORWINE'],
   ['f-for-restaurant', 'F for Restaurant', 'La carta delle bevande, consigliata piatto per piatto'],
   ['ricerca', 'Cerca', 'Un vino per nome, piatto o aroma'],
   ['instagram', 'Da Instagram', 'Dici cosa mangi, ti diciamo cosa stappare'],
