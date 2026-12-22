@@ -12,7 +12,6 @@
   5. Confronto: verdetto esplicito
   6. Amazon: link alla scheda esatta quando c'è (amazon-link.js), altrimenti «Cerca su Amazon»
   7. Wine DNA: invito a salvare il profilo con la propria email (account gratuito)
-  8. Cantina partner: prezzi per privati o per HO.RE.CA.
   9. Pagina «Chi sono» (si apre solo quando è completata)
 */
 (function () {
@@ -67,6 +66,21 @@
       title: 'Cantina Poggio al Pino: i vini in terracotta di Cerreto Guidi | FORWINE',
       desc: 'Le etichette di Cantina Poggio al Pino, cantina partner di FORWINE: schede tecniche, prezzi e richiesta diretta alla cantina, anche per una sola bottiglia.'
     },
+    '/cantine-partner': {
+      apri: 'apriCantinePartner',
+      title: 'Cantine partner: Poggio al Pino, Cantina SeSì e Cà Matta | FORWINE',
+      desc: 'Le cantine partner di FORWINE: Cantina Poggio al Pino (Toscana), Cantina SeSì (Marche) e Cantina Cà Matta (Veneto), con le loro etichette, schede tecniche e come acquistarle.'
+    },
+    '/cantina-ca-matta': {
+      apri: 'apriCantinaCamatta',
+      title: 'Cantina Cà Matta: i vini biologici di Marano di Valpolicella | FORWINE',
+      desc: 'Le etichette di Cantina Cà Matta, cantina partner di FORWINE: Valpolicella Classico, Superiore e Ripasso, Amarone Riserva, Recioto e Rosso Verona, con schede tecniche e richiesta diretta alla cantina.'
+    },
+    '/cantina-sesi': {
+      apri: 'apriCantinaSesi',
+      title: 'Cantina SeSì: i vini biologici di Appignano del Tronto | FORWINE',
+      desc: 'Le etichette di Cantina SeSì, cantina partner di FORWINE: Offida Rosso e Offida Pecorino DOCG, Rosso Piceno, Passerina, schede tecniche, prezzi indicativi e collegamento al sito ufficiale della cantina.'
+    },
     '/f-for-restaurant': {
       apri: 'apriFForRestaurant',
       title: 'F for Restaurant: abbinamenti vino al tavolo con un QR code | FORWINE',
@@ -120,7 +134,7 @@
   // Pagine che riusano la home: ricerca (con ?q=) e landing Instagram
   var paramQ = function () { try { return new URLSearchParams(location.search).get('q') || ''; } catch (e) { return ''; } };
   var altraSezioneAperta = function () {
-    return ['sezione-confronta', 'sezione-tavola', 'sezione-f-restaurant', 'sezione-poggio', 'sezione-chi-sono', 'risultati', 'fw-gusto', 'sezione-profilo']
+    return ['sezione-confronta', 'sezione-tavola', 'sezione-f-restaurant', 'sezione-poggio', 'sezione-camatta', 'sezione-sesi', 'sezione-cantine', 'sezione-chi-sono', 'risultati', 'fw-gusto', 'sezione-profilo']
       .some(function (id) { var e = $(id); return e && e.style.display === 'block'; });
   };
   window.fwApriRicerca = function (q) {
@@ -180,7 +194,7 @@
         if (window[p.apri]() === false) { try { history.replaceState(null, '', '/'); } catch (e) {} impostaMeta('/'); }
       } else if (path === '/' || path === '/index.html') {
         if (path === '/index.html') { try { history.replaceState(null, '', '/' + location.search + location.hash); } catch (e) {} }
-        var visibile = ['sezione-confronta', 'sezione-tavola', 'sezione-f-restaurant', 'sezione-poggio', 'sezione-chi-sono']
+        var visibile = ['sezione-confronta', 'sezione-tavola', 'sezione-f-restaurant', 'sezione-poggio', 'sezione-camatta', 'sezione-sesi', 'sezione-cantine', 'sezione-chi-sono']
           .some(function (id) { var e = $(id); return e && e.style.display === 'block'; });
         if (visibile && typeof window.tornaAllaHome === 'function') window.tornaAllaHome();
         impostaMeta('/');
@@ -208,7 +222,7 @@
     var s = $('sezione-chi-sono');
     if (!s || s.getAttribute('data-pronta') !== 'true') return false;
     if (typeof window.nascondiExtra === 'function') window.nascondiExtra();
-    ['hero-trust', 'risultati', 'loading-screen', 'sezione-profilo', 'sezione-confronta', 'sezione-tavola', 'fw-gusto', 'sezione-poggio', 'sezione-f-restaurant'].forEach(nascondi);
+    ['hero-trust', 'risultati', 'loading-screen', 'sezione-profilo', 'sezione-confronta', 'sezione-tavola', 'fw-gusto', 'sezione-poggio', 'sezione-camatta', 'sezione-sesi', 'sezione-cantine', 'sezione-f-restaurant'].forEach(nascondi);
     s.style.display = 'block';
     window.scrollTo({ top: 0, behavior: 'smooth' });
     track('chi_sono_open');
@@ -666,18 +680,4 @@
     salvaDnaQuandoLoggato();
   });
 
-  /* =====================================================================
-     8. CANTINA PARTNER: prezzi per privati o per HO.RE.CA.
-     ===================================================================== */
-  function pubblico(k) {
-    var s = $('sezione-poggio'); if (!s) return;
-    s.classList.toggle('is-horeca', k === 'horeca');
-    qa('[data-pap-pubblico]', s).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-pap-pubblico') === k)); });
-    try { localStorage.setItem('forwine_pap_pubblico', k); } catch (e) {}
-  }
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('[data-pap-pubblico]'); if (!b) return;
-    var k = b.getAttribute('data-pap-pubblico'); pubblico(k); track('pap_pubblico', { k: k });
-  });
-  try { if (localStorage.getItem('forwine_pap_pubblico') === 'horeca') pubblico('horeca'); } catch (e) {}
 })();

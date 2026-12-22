@@ -25,7 +25,7 @@
   .fw2-card span { display: block; margin-top: 2px; font-size: .85rem; line-height: 1.4; color: #6B5E60; }
 
   /* Meno blocchi sotto: strumenti, cantina partner e tavola sono nella fila; Instagram resta nel footer */
-  .fw-v2 .fw-below .fw-tools, .fw-v2 .fw-below #pap-home, .fw-v2 .fw-below .fw-ig,
+  .fw-v2 .fw-below .fw-tools, .fw-v2 .fw-below #pap-home, .fw-v2 .fw-below #ses-home, .fw-v2 .fw-below .fw-ig,
   .fw-v2 .fw-below .fw-cantine[aria-labelledby="fw-tav-t"] { display: none !important; }
 
   /* Ancora più essenziale: via i suggerimenti sotto la ricerca, il contatore del database, il box «Sei una cantina»

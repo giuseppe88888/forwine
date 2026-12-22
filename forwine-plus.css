@@ -55,13 +55,7 @@
 .fw-dna-salva li { margin: 3px 0; }
 .fw-dna-salva-n { font-size: .8rem; color: #7A6E70; margin: 10px 0 0; }
 
-/* ---------- Cantina partner: privati / HO.RE.CA., disponibilità, condizioni ---------- */
-.pap-pubblico { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 22px auto 6px; }
-.pap-pubblico button { border: 1px solid #D9CFC4; background: #fff; border-radius: 999px; padding: 10px 16px; font-weight: 700; font-size: .85rem; cursor: pointer; min-height: 44px; }
-.pap-pubblico button[aria-pressed="true"] { background: #6B1F2E; border-color: #6B1F2E; color: #fff; }
-.pap-p-horeca { display: none; }
-#sezione-poggio.is-horeca .pap-p-privati { display: none; }
-#sezione-poggio.is-horeca .pap-p-horeca { display: block; }
+/* ---------- Cantina partner: disponibilità, condizioni ---------- */
 button.pap-buy.is-off, button.pap-buy[disabled], button.pap-buy[disabled]:hover { background: #EDE7E1; border-color: #D9CFC4; color: #7A6E70; cursor: not-allowed; }
 .pap-card .pap-stato.is-off { color: #9B2C2C; }
 .pap-info { text-align: left; background: #FCFAF8; border: 1px solid #EBE5DF; border-radius: 12px; padding: 14px 16px; margin: 12px 0; font-size: .86rem; line-height: 1.5; }

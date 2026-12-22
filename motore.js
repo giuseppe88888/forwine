@@ -136,7 +136,7 @@ function cercaTestoLibero() {
     const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
     const nq = norm(query);
     // Prima i vini il cui nome inizia con la ricerca («Chianti Classico» prima di «Vin Santo del Chianti»)
-    const perNome = viniDatabase.filter(v => norm(v.nome).includes(nq))
+    const perNome = viniDatabase.filter(v => norm(v.nome).includes(nq) || (v.partner && norm(v.denominazione).includes(nq)))
         .map((v, i) => ({ v, i, s: norm(v.nome).startsWith(nq) ? 0 : 1 }))
         .sort((a, b) => a.s - b.s || a.i - b.i).map(x => x.v);
     const risultati = perNome.length ? perNome : viniDatabase.filter(v =>
