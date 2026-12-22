@@ -5399,10 +5399,12 @@
       locale: true,
 
       // 4 · Notifica sul TUO telefono con l'app gratuita «ntfy» (iPhone e Android).
-      //     Nell'app: tocca «+», scrivi il nome che segue ntfy.sh/ qui sotto, «Iscriviti».
+      //     Nell'app: tocca «+», scrivi il nome del canale (sta in api/avviso.js), «Iscriviti».
       //     Chi conosce questo nome può leggere le notifiche: non pubblicarlo altrove.
       //     Per spegnere le notifiche lascia ntfy: ''
-      ntfy: 'https://ntfy.sh/forwine-poggio-s4csgt1s9pzy96',
+      //     ntfy.sh rifiuta gli avvisi mandati dalle pagine web: li gira al canale la funzione
+      //     api/avviso.js del progetto Vercel forwine-demo-cantine (che accetta solo i nostri siti).
+      ntfy: 'https://forwine-demo-cantine.vercel.app/api/avviso',
 
       // 5 · Dopo qualche giorno, quando il cliente torna su FORWINE dallo stesso
       //     telefono o computer, gli si chiede se il vino è arrivato.
