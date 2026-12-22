@@ -1,0 +1,532 @@
+/* Generato: angoli netti e niente ombre diffuse su tutto il sito. */
+.search-bar-container{border-radius:6px!important;box-shadow:none!important}
+.search-tag{border-radius:6px!important}
+.video-wrapper{border-radius:6px!important;box-shadow:none!important}
+.video-wrapper video{border-radius:6px!important}
+.wizard-engine{border-radius:6px!important;box-shadow:none!important}
+.choice-card:hover{box-shadow:none!important}
+.eco-card{border-radius:6px!important}
+.eco-card.main-eco-card:hover{box-shadow:none!important}
+.eco-card:hover:not(.main-eco-card){box-shadow:none!important}
+.btn-dna-premium:hover{box-shadow:none!important}
+.dna-image-wrapper{border-radius:6px!important;box-shadow:none!important}
+.confronta-section{border-radius:6px!important;box-shadow:none!important}
+.slot-bottiglia:hover{box-shadow:none!important}
+.piatto-confronto-btn:hover{box-shadow:none!important}
+.btn-avvia-confronto:hover:not([disabled]){box-shadow:none!important}
+.user-dashboard{border-radius:6px!important;box-shadow:none!important}
+.dash-avatar-large{box-shadow:none!important}
+.dash-stat-card{border-radius:6px!important}
+.dash-stat-card:hover{box-shadow:none!important}
+.dna-modal-box{border-radius:6px!important}
+.fw-hero .wizard-engine{box-shadow:none!important}
+.fw-tools button{border-radius:6px!important}
+.fw-cantine{border-radius:6px!important}
+.fw-btn{border-radius:6px!important}
+.fw-res{border-radius:6px!important}
+.fw-res.top{box-shadow:none!important}
+.fw-why{border-radius:6px!important}
+.fw-acts a{border-radius:6px!important}
+.fw-arch{border-radius:4px 4px 4px 4px!important;box-shadow:none!important}
+.fw-hero .wizard-engine{border-radius:6px!important}
+.fw-hero .choice-card{border-radius:6px!important}
+.fw-hero .choice-card:hover{box-shadow:none!important}
+.fw-hero .search-bar-container{border-radius:4px!important}
+.fw-res::before{border-radius:4px 4px 4px 4px!important}
+.fw-cf-form input, .fw-cf-form select{border-radius:6px!important}
+.fw-cf-col.fit{box-shadow:none!important}
+@media (max-width: 860px){.fw-arch{border-radius:4px 4px 4px 4px!important}}
+.fw-rate button{border-radius:4px!important}
+.dna-modal-box .confronta-text-input{border-radius:6px!important}
+.dna-option-btn{border-radius:6px!important}
+.btn-avvia-confronto{border-radius:6px!important}
+.btn-secondary, .btn-torna-home{border-radius:6px!important}
+.user-dashboard{border-radius:6px!important}
+.fw-empty{border-radius:6px!important}
+.fw-toast{border-radius:6px!important;box-shadow:none!important}
+.fw-tv-row button, .fw-tv-row a{border-radius:4px!important}
+.fw-swap{border-radius:4px!important}
+.fw-tv-lista{border-radius:6px!important}
+@media (max-width: 860px){.fw-arch{border-radius:6px!important;box-shadow:none!important}}
+@media (max-width: 700px){.fw-hero .wizard-engine{border-radius:6px!important}}
+@media (max-width: 700px){.user-dashboard{border-radius:6px!important}}
+#sezione-f-restaurant .fr-btn{border-radius:6px!important}
+#sezione-f-restaurant .fr-fig{border-radius:4px 4px 4px 4px!important;box-shadow:none!important}
+#sezione-f-restaurant .fr-cats-list{border-radius:6px!important}
+#sezione-f-restaurant .fr-steps li{border-radius:6px!important}
+#sezione-f-restaurant .fr-card{border-radius:6px!important}
+#sezione-f-restaurant .fr-price-wrap{border-radius:6px!important;box-shadow:none!important}
+#sezione-f-restaurant .fr-faq details{border-radius:6px!important}
+#sezione-f-restaurant .fr-collab{border-radius:6px!important}
+@media (max-width: 700px){#sezione-f-restaurant .fr-collab{border-radius:6px!important}}
+.fw-hub-tabs{border-radius:4px!important}
+.fw-hub-tab{border-radius:4px!important}
+.fw-hub-count{border-radius:4px!important}
+@media (max-width: 700px){.fw-hero-cta{border-radius:4px!important}}
+@media (max-width: 700px){#sezione-f-restaurant .fr-hero{border-radius:6px!important;box-shadow:none!important}}
+#sezione-f-restaurant .fr-pains li{border-radius:6px 6px 6px 6px!important}
+#sezione-f-restaurant .fr-plan{border-radius:6px!important}
+#sezione-f-restaurant .fr-plan.is-selected{box-shadow:none!important}
+#sezione-f-restaurant .fr-summary{border-radius:6px!important;box-shadow:none!important}
+#sezione-f-restaurant .fr-sum-input{border-radius:6px!important}
+#footer-forwine .fwf-pro{border-radius:6px!important}
+#footer-forwine .fwf-pro-cta{border-radius:4px!important}
+@media (max-width: 700px){#footer-forwine .fwf-col--scopri .fwf-links a{border-radius:6px!important}}
+.fwadv-feed{border-radius:6px!important;box-shadow:none!important}
+.fwadv-feed__art{border-radius:6px!important}
+.fwadv-cta{border-radius:4px!important;box-shadow:none!important}
+@media (min-width:1080px){.fwadv-nav{border-radius:4px!important}}
+.fwadv-mnav{border-radius:6px!important}
+.fwadv-mnav__ph{border-radius:6px!important}
+.pap-flag{border-radius:4px!important}
+.pap-buy{border-radius:6px!important}
+.pap-card:hover{box-shadow:none!important}
+.pap-qty{border-radius:6px!important}
+.pap-fab{border-radius:4px!important;box-shadow:none!important}
+.pap-fab .n{border-radius:4px!important}
+.pap-cart{box-shadow:none!important}
+.pap-riga .pap-mini{border-radius:6px!important}
+.pap-anteprima{border-radius:6px!important}
+.pap-wa{border-radius:6px!important}
+@media (max-width: 560px){.fwadv-feed{border-radius:6px!important}}
+@media (max-width: 560px){.fwadv-feed__art{border-radius:6px!important}}
+.pap-ver{border-radius:6px!important;box-shadow:none!important}
+.pap-ver-b button{border-radius:6px!important}
+.pap-ver-b button:hover{box-shadow:none!important}
+.ses-var select{border-radius:6px!important}
+.ses-luoghi figure{border-radius:6px!important}
+#modal-dna .dna-modal-box.fwd-box{border-radius:6px!important}
+#modal-dna .fwd-punti li{border-radius:6px!important}
+#modal-dna .fwd-btn{border-radius:6px!important}
+#modal-dna .fwd-opz{border-radius:6px!important}
+#modal-dna .fwd-chip div{border-radius:6px!important}
+#modal-dna .fwd-vino{border-radius:6px!important}
+#modal-dna .fwd-perche p{border-radius:6px!important}
+#modal-dna .fwd-prossimo{border-radius:6px!important}
+@media (max-width: 700px){.fw2-card{border-radius:6px!important}}
+@media (max-width: 700px){.fw2-esempio{border-radius:6px!important}}
+@media (max-width: 900px){.fw2m-cta{border-radius:4px!important}}
+.fw-wiz-back{border-radius:4px!important}
+.fw-wiz-chip{border-radius:4px!important}
+.fw-sbar{border-radius:6px!important}
+.fw-sbar select{border-radius:6px!important}
+.fw-sbar-tipi button{border-radius:4px!important}
+.fw-verdetto{border-radius:6px!important}
+.fw-ig{border-radius:6px!important}
+.fw-ig-benvenuto{border-radius:6px!important}
+.fw-ig-a{border-radius:4px!important}
+.fw-dna-salva{border-radius:6px!important}
+.pap-pubblico button{border-radius:4px!important}
+.pap-info{border-radius:6px!important}
+.fw-chi-grid img{border-radius:6px!important}
+.fw-chi-cred li{border-radius:6px!important}
+.fw-dna-gate{border-radius:6px!important;box-shadow:none!important}
+.fw-dna-gate input{border-radius:6px!important}
+.dm-copertina{box-shadow:none!important}
+.dm-giu{border-radius:4px!important;box-shadow:none!important}
+#lista-vini .dm-giostra{border-radius:6px!important}
+#lista-vini .dm-binario .fw-bottle::after{border-radius:6px 6px 0 0!important}
+#lista-vini .dm-binario>li.fw-res>.fw-role{border-radius:4px!important}
+#lista-vini .dm-binario>li.fw-res>.pap-flag{border-radius:4px!important}
+#lista-vini .dm-binario>li.fw-res>.fw-heart{box-shadow:none!important}
+#lista-vini .dm-binario .fw-price::after{border-radius:4px!important}
+#lista-vini .dm-binario .fw-buy,#lista-vini .dm-binario .pap-buy{border-radius:4px!important}
+#lista-vini .dm-binario .dm-scheda-btn{border-radius:4px!important}
+.dm-3d{border-radius:4px!important}
+.dm-traccia{border-radius:4px!important}
+.dm-traccia i{border-radius:4px!important}
+.fw-hero #wizard-container{border-radius:6px!important;box-shadow:none!important}
+.fw-hero .options-grid .choice-card.dm-foto{border-radius:6px!important}
+.fw-hero .options-grid .choice-card:hover{box-shadow:none!important}
+.fw-hero #fase-3 .options-grid .choice-card{border-radius:4px!important;box-shadow:none!important}
+.fw-hero #fase-3 .options-grid .choice-card{border-radius:6px!important;box-shadow:none!important}
+.fw-hero .search-bar-container{border-radius:4px!important;box-shadow:none!important}
+.dm-barra{border-radius:4px!important;box-shadow:none!important}
+.dm-aiuti{border-radius:6px!important}
+.dm-idee button{border-radius:4px!important}
+.dm-adv{border-radius:6px!important}
+.dm-adv-foto{border-radius:6px!important}
+.dm-adv-vai{border-radius:4px!important}
+.dm-sfida{border-radius:6px!important;box-shadow:none!important}
+.dm-sfida span{box-shadow:none!important}
+.dm-campo{border-radius:6px!important;box-shadow:none!important}
+.dm-campo input,.dm-campo select{border-radius:6px!important}
+.dm-cf .fw-cf-form .fw-btn{border-radius:4px!important}
+.dm-cf .fw-cf-col{border-radius:6px!important}
+.dm-modo{border-radius:4px!important}
+.dm-modo button{border-radius:4px!important}
+.dm-risposta .fw-cf-col{border-radius:6px!important}
+.dm-risposta a,.dm-risposta .pap-buy{border-radius:4px!important}
+.dm-famiglie button{border-radius:4px!important}
+.dm-tv-indietro{border-radius:4px!important}
+.dm-pillole button{border-radius:4px!important}
+.dm-avanti{border-radius:4px!important}
+.dm-scheda{border-radius:6px!important}
+.dm-portate button{border-radius:6px!important}
+.dm-modi button{border-radius:6px!important}
+.dm-fatti li{border-radius:6px 6px 6px 6px!important}
+.dm-chat{border-radius:4px!important}
+.dm-chat button{border-radius:4px!important}
+.dm-tavola .dm-vini .fw-cf-col{border-radius:6px!important;box-shadow:none!important}
+.dm-vini a,.dm-vini .pap-buy{border-radius:4px!important}
+.dm-trova{border-radius:6px!important;box-shadow:none!important}
+.dm-cantina{border-radius:6px!important}
+#fw-settimana .fw-res{border-radius:6px!important;box-shadow:none!important}
+#fw-settimana .fw-role{border-radius:4px!important}
+#fw-settimana .fw-why small{border-radius:6px!important}
+#fw-settimana .fw-rate button{border-radius:4px!important}
+#fw-settimana .fw-acts>*{border-radius:4px!important}
+.dm-sk-palco::after{border-radius:6px 6px 0 0!important}
+.dm-sk-titolo{border-radius:4px!important}
+.dm-sk-hint{border-radius:4px!important}
+.dm-sk-cuore{box-shadow:none!important}
+.dm-sk-chip{border-radius:4px!important}
+.dm-sk-prezzo{border-radius:6px!important}
+.dm-sk-compra{border-radius:4px!important}
+.fw-hero .options-grid .choice-card.dm-foto{border-radius:6px!important;box-shadow:none!important}
+.fw-hero .options-grid .choice-card.dm-foto img{border-radius:6px 6px 0 0!important}
+.search-bar-container{border-radius:4px!important;box-shadow:none!important}
+.search-tag{border-radius:4px!important}
+#lista-vini .dm-giostra{border-radius:6px!important;box-shadow:none!important}
+.dm-usi button,.dm-scheda{border-radius:6px!important}
+.dm-sk .dm-sk-foglio{border-radius:6px 6px 0 0!important}
+.dm-posti i{box-shadow:none!important}
+.dm-tondo .dm-pm{box-shadow:none!important}
+.dm-spesa button{border-radius:6px!important}
+.dm-spesa button[aria-pressed=true]{box-shadow:none!important}
+.dm-ig{border-radius:6px!important;box-shadow:none!important}
+.dm-ig-rig span{border-radius:6px!important;box-shadow:none!important}
+.dm-ig-btn{border-radius:4px!important;box-shadow:none!important}
+.dm-bn-vista{border-radius:6px!important}
+.dm-bn-ig{border-radius:6px!important;box-shadow:none!important}
+.dm-bn-ig{box-shadow:none!important}
+.dm-c-cond{border-radius:4px!important;box-shadow:none!important}
+.dm-c-barra{border-radius:4px!important}
+.dm-c-barra i{border-radius:4px!important}
+.dm-cf{border-radius:4px!important}
+.dm-c-cerca{border-radius:4px!important}
+.dm-c-ord button{border-radius:4px!important}
+.dm-armadio{border-radius:6px!important}
+.dm-ripiano::after{box-shadow:none!important}
+.dm-cb:focus-visible{border-radius:6px!important}
+.dm-cant-vuota{border-radius:6px!important}
+.dm-c-cta{border-radius:4px!important}
+.dm-cp-foglio{border-radius:6px 6px 0 0!important;box-shadow:none!important}
+.dm-cp-azioni>*{border-radius:4px!important}
+@media (min-width:820px){.dm-cp-foglio{border-radius:6px!important}}
+.dm-cp .dm-cp-togli{border-radius:4px!important}
+.dm-cb-x{box-shadow:none!important}
+.dm-avviso{border-radius:4px!important;box-shadow:none!important}
+.dm-annulla{border-radius:4px!important}
+@media (max-width:699px){.fw-hero .options-grid .choice-card.dm-foto{border-radius:6px!important}}
+@media (hover:hover) and (pointer:fine){.dm-bn-x{box-shadow:none!important}}
+.dm-in-giu{border-radius:4px!important;box-shadow:none!important}
+@media (min-width:900px){.dm-vetrina{border-radius:6px!important}}
+@media (min-width:900px){.dm-vt-vai{border-radius:4px!important}}
+@media (min-width:900px){.dm-vt-punti button::before{border-radius:4px!important}}
+.cp-tile{border-radius:6px!important}
+.pap-page .pap-card{border-radius:6px!important}
+.pap-page .pap-card:hover{box-shadow:none!important}
+.pap-page .pap-premi{border-radius:6px!important}
+.pap-page .pap-card select{border-radius:6px!important}
+.pap-page .pap-buy{border-radius:6px!important}
+.ses-head-cta,.ses-luoghi img{border-radius:6px!important}
+.pap-page .pap-foot .dm-scheda-card{border-radius:6px!important}
+
+/* ---------- impaginazione da carta dei vini: fili sottili, carta piena, gerarchia tipografica ---------- */
+:root{--sb-filo:#D9CCB8;--sb-carta:#FAF6EF}
+
+/* barra */
+.top-navbar{border-bottom:1px solid var(--sb-filo)!important;box-shadow:none!important}
+
+/* niente occhielli sopra i titoli, niente corsivo decorativo */
+#cp-home>.pap-eyebrow,.cp-home .pap-eyebrow{display:none!important}
+.fw-hero h1,.fw-hero h1 *,.dm-top h1,.dm-top h1 *{font-style:normal!important}
+
+/* domanda del piatto: un menu, non otto schedine */
+.fw-hero #wizard-container{background:var(--sb-carta)!important;border:1px solid var(--sb-filo)!important;backdrop-filter:none!important}
+.fw-hero .options-grid{gap:18px 14px!important}
+.fw-hero .options-grid .choice-card.dm-foto{background:transparent!important;border:0!important;border-radius:0!important}
+.fw-hero .options-grid .choice-card.dm-foto img{border-radius:4px!important}
+.fw-hero .options-grid .choice-card.dm-foto p{padding:9px 0 0!important;text-align:left!important;justify-content:flex-start!important}
+.fw-hero .options-grid .choice-card.dm-foto small{text-align:left!important;display:block;padding:2px 0 0!important;margin:0!important}
+.fw-hero .options-grid .choice-card.dm-foto:hover{transform:none!important}
+.fw-hero .options-grid .choice-card.dm-foto:hover p{color:#7A1F2E!important;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.fw-wiz-step{letter-spacing:0!important;text-transform:none!important;font-weight:500!important}
+
+/* ricerca: un campo, non un pulsantone */
+.dm-trova{min-height:62px!important}
+.dm-trova>i:last-child{background:transparent!important;color:#F3ECE2!important;width:auto!important}
+
+/* nastro delle etichette: un elenco con filetti, senza riquadri */
+.dm-nastro{border-block:1px solid var(--sb-filo)}
+.dm-cantina{background:transparent!important;border:0!important;border-right:1px solid var(--sb-filo)!important;border-radius:0!important;margin:0!important}
+.dm-giro>div{gap:0!important}
+
+/* riquadri Instagram: tinta piena, niente aloni né gradiente da app */
+.dm-ig::before{display:none!important}
+.dm-ig-foto{background:#C9B79A!important;padding:2px!important}
+.dm-adv.dm-fisso a[href*="instagram"] [class*="btn"],.dm-adv.dm-fisso a[href*="instagram"]>span:last-child{background:#F3ECE2!important;color:#531B24!important}
+.dm-ig-btn:hover,.cp-tile:hover,.fw-res:hover,.pap-card:hover{transform:none!important}
+
+/* domande frequenti: righe separate da un filo */
+#faq details{background:transparent!important;border:0!important;border-bottom:1px solid var(--sb-filo)!important;border-radius:0!important}
+
+::selection{background:#531B24;color:#F3ECE2}
+@media (max-width:699px){
+  .fw-hero .options-grid{gap:16px 12px!important}
+  .fw-hero .options-grid .choice-card.dm-foto{min-height:0!important;height:auto!important;justify-content:flex-start!important;align-self:start}
+  .fw-hero .options-grid .choice-card.dm-foto p{min-height:0!important;margin:0!important;font-size:1rem!important;line-height:1.25!important}
+  .fw-wiz-step{text-align:left}
+}
+
+/* ---------- Hallmark: niente etichette in maiuscolo spaziato, niente occhielli, niente bianco puro ---------- */
+:root{--hm-carta:#FBF7F0;--hm-carta-testo:#FBF7F0;--hm-vino:#531B24;--hm-tinta-ig:#C9B79A;--hm-crema:#F3ECE2}
+html,body{overflow-x:clip}
+#footer-forwine .fwf-h,
+#footer-forwine .fwf-signature,
+#footer-forwine .fwf-tag,
+#modal-dna #fwd-passo,
+#modal-dna .fwd-chip dt,
+#modal-dna .fwd-occhiello,
+#modal-dna .fwd-partner,
+#sezione-f-restaurant .fr-eyebrow,
+#sezione-f-restaurant .fr-hero-copy .fr-eyebrow,
+#sezione-f-restaurant .fr-kicker,
+#sezione-f-restaurant .fr-plan-name,
+#sezione-f-restaurant .fr-sum-kicker,
+.badge-scelta-migliore,
+.btn-aggiungi-vino,
+.btn-avvia-confronto,
+.btn-conferma-vino,
+.btn-dna,
+.btn-dna-premium,
+.btn-secondary, .btn-torna-home,
+.card-res-status,
+.confronta-badge,
+.cp-body .pap-eyebrow,
+.cp-home .pap-eyebrow,
+.cp-tile-go,
+.cp-tile-reg,
+.dash-form-group label,
+.dm-cart-p,
+.dm-cp-tipo,
+.dm-spesa small,
+.dm-vt-occhio,
+.dna-premium-badge,
+.dna-result-badge,
+.engine-label,
+.fw-buy,
+.fw-cf-col dt,
+.fw-eyebrow,
+.fw-hero-copy .fw-eyebrow,
+.fw-hero-cta,
+.fw-hub-tab,
+.fw-or,
+.fw-role,
+.fw-share,
+.fw-swap,
+.fw-tv-row button, .fw-tv-row a,
+.fw-verdetto-k,
+.fw-wiz-chip span,
+.fw-wiz-step,
+.fw2-esempio .k,
+.fw2m-cta,
+.fw2m-h,
+.fwadv-chip,
+.fwadv-cta,
+.fwadv-kick,
+.fwadv-mnav__t .adv,
+.fwadv-nav__t .adv,
+.fwadv-partner,
+.hero-title,
+.metrica-label-row,
+.pap-anteprima > summary,
+.pap-buy,
+.pap-card .pap-den,
+.pap-card .pap-stato,
+.pap-cart header p,
+.pap-dl dt,
+.pap-flag,
+.pap-head .pap-eyebrow,
+.pap-home .pap-eyebrow,
+.pap-riga .pap-sub,
+.pap-scheda > summary,
+.pap-ver-k,
+.pap-wa,
+.ses-var span,
+.slot-label,
+.tags-label,
+.vincente-ribbon{text-transform:none!important;letter-spacing:0!important;font-variant:normal!important}
+/* occhielli sopra i titoli: tolti (la pubblicità resta dichiarata) */
+.pap-eyebrow,.fw-eyebrow,.fr-eyebrow,.fr-kicker,.fr-sum-kicker,.hero-title,.dm-vt-occhio,.confronta-badge,#modal-dna .fwd-occhiello{display:none!important}
+/* corsivo decorativo nei titoli */
+:is(h1,h2,h3) :is(em,i:not([class*="fa-"])){font-style:normal!important}
+/* frecce attaccate ai link */
+:is(a,button):not(.dm-trova):not(.dm-vt-freccia) > i.fa-arrow-right:last-child{display:none!important}
+/* Instagram: una tinta, niente gradiente viola-rosa */
+.dm-ig-foto{background:var(--hm-tinta-ig)!important}
+.dm-vai-ig{background:var(--hm-crema)!important;color:var(--hm-vino)!important}
+/* niente animazioni di larghezza */
+.dm-bn-punti i,.dm-bn-punti button::before{transition-property:background-color,opacity!important}
+/* anello di focus immediato */
+.cp-tile:focus-visible,.pap-card:focus-visible,a:focus-visible,button:focus-visible{transition:none!important}
+/* carta calda al posto del bianco puro */
+#modal-dna .fwd-btn--sec:hover,
+#modal-dna .fwd-opz-segno,
+#modal-dna .fwd-prossimo,
+#modal-dna .fwd-top > button:hover,
+#sezione-f-restaurant .fr-card,
+#sezione-f-restaurant .fr-cats-list,
+#sezione-f-restaurant .fr-faq details,
+#sezione-f-restaurant .fr-pains li,
+#sezione-f-restaurant .fr-plan,
+#sezione-f-restaurant .fr-price-wrap,
+#sezione-f-restaurant .fr-steps li,
+.autocomplete-list,
+.btn-avvia-confronto:hover:not(:disabled),
+.card-bottiglia-res,
+.choice-card,
+.confronta-section,
+.confronta-text-input,
+.cp-card,
+.cp-tile,
+.dash-stat-card,
+.dm-bn-x:hover,
+.dna-modal-box .confronta-text-input,
+.dna-option-btn:hover,
+.dna-section,
+.faq-inner details,
+.fw-cf-col,
+.fw-cf-form input, .fw-cf-form select,
+.fw-dna-gate,
+.fw-empty,
+.fw-hero .choice-card:hover,
+.fw-hero .wizard-engine,
+.fw-hub-tabs,
+.fw-ig,
+.fw-ig-a,
+.fw-note,
+.fw-rate button,
+.fw-res,
+.fw-sbar,
+.fw-tools button,
+.fw-tv-lista,
+.fw-tv-row button, .fw-tv-row a,
+.fw-wiz-back,
+.fw-wiz-chip.is-on,
+.fw2-card,
+.pap-buy.is-in,
+.pap-card,
+.pap-cart footer,
+.pap-pubblico button,
+.pap-qty button,
+.pap-ver-b button,
+.pap-ver-x:hover,
+.piatto-confronto-btn,
+.search-bar-container,
+.ses-head-cta a.pap-buy,
+.ses-var select,
+.slot-btn,
+.wine-loader-glass{background-color:var(--hm-carta)!important}
+#modal-dna .fwd-btn,
+#modal-dna .fwd-opz.scelta,
+#sezione-f-restaurant .fr-btn--line:hover,
+#sezione-f-restaurant .fr-btn--wine,
+.badge-scelta-migliore,
+.btn-aggiungi-vino,
+.btn-avvia-confronto,
+.btn-dna,
+.btn-hero-cta,
+.btn-reset-confronto:hover,
+.btn-secondary:hover,
+.btn-torna-home,
+.choice-card.selezionato i, .choice-card.selezionato p,
+.confronta-step-title span,
+.dna-result-badge,
+.fw-buy,
+.fw-cf-form .fw-btn,
+.fw-gusto .fw-btn,
+.fw-hero .choice-card.selezionato i, .fw-hero .choice-card.selezionato p,
+.fw-hub-tab[aria-selected="true"],
+.fw-ig-a--main,
+.fw-rate button[aria-pressed="true"],
+.fw-sbar-tipi button[aria-pressed="true"],
+.fw-tv-row button:hover, .fw-tv-row a:hover,
+.fwadv-feed,
+.fwadv-feed__h,
+.fwadv-mnav,
+.fwadv-nav__t b,
+.fwadv-partner b,
+.pap-buy,
+.pap-fab,
+.pap-pubblico button[aria-pressed="true"],
+.pap-ver-b button[data-ver="arrivato"],
+.pap-wa,
+.piatto-confronto-btn.selezionato,
+.piatto-confronto-btn.selezionato i,
+.ses-head-cta a.pap-buy:hover{color:var(--hm-carta-testo)!important}
+/* «Nella richiesta» era crema su crema */
+.pap-buy.is-in,.pap-buy.is-in i{color:var(--hm-vino)!important}
+/* pannello «La tua richiesta»: scorrono vini e informazioni, in basso restano solo totale e invio */
+#pap-cart{width:480px;max-width:100%}
+#pap-cart header{padding:16px 24px 12px}
+#pap-cart .pap-body{min-height:0;padding:12px 24px 20px;scrollbar-width:thin;scrollbar-color:#BFAE93 transparent}
+#pap-cart footer{padding:14px 24px 12px}
+#pap-cart footer .pap-cond{margin:2px 0 10px}
+#pap-cart footer .pap-back{margin-top:4px;padding:8px}
+@media (max-width:520px){#pap-cart{width:100%}#pap-cart header,#pap-cart .pap-body,#pap-cart footer{padding-left:18px;padding-right:18px}}
+.dm-adv-testo em{font:500 .75rem "Inter",system-ui,sans-serif!important;font-style:normal!important;letter-spacing:0!important;text-transform:none!important}
+/* home più corta */
+html:not(.nv-tutto) .fw-below>:not(#fw-settimana){display:none!important}
+html:not(.nv-tutto) .fw-below~#faq,html:not(.nv-tutto) #faq,html:not(.nv-tutto) #faq~.fw-cantine{display:none!important}
+.dm-ig,.fw-block.fw-ig{display:none!important}
+.nv-altro{justify-content:center;flex-wrap:wrap;gap:12px;padding:10px 16px 120px}
+/* banner solo dopo l'avviso cookie */
+body:has(.klaro .cookie-notice) .dm-adv.dm-fisso{display:none!important}
+/* acquisto uguale ovunque */
+.fw-buy,.pap-page .pap-buy:not(.ses-cta-off),#lista-vini .pap-buy:not(.ses-cta-off),.dm-sk-compra{background:var(--hm-vino)!important;color:var(--hm-crema)!important;border:1px solid var(--hm-vino)!important;border-radius:4px!important;font:600 .9rem "Inter",system-ui,sans-serif!important;text-transform:none!important;letter-spacing:0!important;text-decoration:none!important}
+/* tasti e pagine nuove */
+.nv-btn{min-height:48px;padding:0 24px;border:1px solid var(--hm-vino);border-radius:4px;background:var(--hm-vino);color:var(--hm-crema);font:600 .95rem "Inter",system-ui,sans-serif;cursor:pointer}
+.nv-btn.nv-vuoto{background:var(--hm-carta);color:var(--hm-vino)}
+.nv-link{border:0;background:none;padding:8px 0;color:var(--hm-vino);font:600 .9rem "Inter",system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.nv-btn:focus-visible,.nv-link:focus-visible,.nv-x:focus-visible,.nv-prezzi button:focus-visible{outline:3px solid #B08D45;outline-offset:2px}
+.nv-pagina{position:fixed;inset:0;z-index:1200;overflow-y:auto;background:var(--hm-crema);padding:24px 16px 60px}
+.nv-foglio{position:relative;max-width:620px;margin:0 auto;color:#2E1216;font:400 1rem/1.6 "Inter",system-ui,sans-serif}
+.nv-foglio h2{font:600 clamp(1.7rem,6vw,2.4rem)/1.15 "Playfair Display",Georgia,serif;margin:8px 56px 18px 0;color:var(--hm-vino)}
+.nv-foglio h3{font:600 1.25rem "Playfair Display",Georgia,serif;margin:28px 0 8px}
+.nv-x{position:absolute;right:0;top:0;width:44px;height:44px;border:1px solid #D9CCB8;border-radius:4px;background:var(--hm-carta);color:var(--hm-vino);font-size:1.6rem;cursor:pointer}
+.nv-form{display:grid;gap:14px}
+.nv-form label{display:grid;gap:6px;font-weight:600;font-size:.9rem}
+.nv-form input,.nv-form textarea{min-height:48px;padding:10px 12px;border:1px solid #BFAE93;border-radius:4px;background:var(--hm-carta);color:#2E1216;font:400 1rem "Inter",system-ui,sans-serif}
+.nv-nota{color:#6E5B57;font-size:.9rem;margin:0}
+.nv-avviso{border:1px solid #BFAE93;padding:12px 14px;background:var(--hm-carta)}
+.nv-foglio table{width:100%;border-collapse:collapse;font-size:.9rem}
+.nv-foglio th,.nv-foglio td{text-align:left;padding:8px 6px;border-bottom:1px solid #D9CCB8;font-variant-numeric:tabular-nums}
+.nv-lista{list-style:none;padding:0;margin:0}
+.nv-lista li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 0;border-bottom:1px solid #D9CCB8}
+.nv-lista li button{grid-column:1/-1;justify-self:start}
+.nv-condividi{display:block;margin:0 auto 18px}
+.nv-prezzi{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto 18px;padding:0 12px}
+.nv-prezzi button{min-height:44px;padding:0 16px;border:1px solid #BFAE93;border-radius:4px;background:var(--hm-carta);color:var(--hm-vino);font:500 .9rem "Inter",system-ui,sans-serif;cursor:pointer}
+.nv-prezzi button[aria-pressed="true"]{background:var(--hm-vino);border-color:var(--hm-vino);color:var(--hm-crema)}
+.nv-vuota{text-align:center;margin-bottom:24px}
+html.nv-filtrato #lista-vini li:has(>.fw-more){display:none}
+
+/* F for Restaurant, computer: foto di sala dietro al riquadro della carta, velata (il testo resta il protagonista) */
+@media (min-width:901px){
+  #sezione-f-restaurant .fr-hero{padding:48px 44px;border:1px solid #D9CCB8;border-radius:6px;background:linear-gradient(90deg,rgba(246,240,231,.95) 0%,rgba(246,240,231,.88) 50%,rgba(246,240,231,.45) 100%),url(/img/restyle/sala-ristorante.webp) center 62%/cover no-repeat}
+  #sezione-f-restaurant .fr-fig{align-self:end;aspect-ratio:auto!important;outline:0!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+  #sezione-f-restaurant .fr-fig img,#sezione-f-restaurant .fr-fig::before,#sezione-f-restaurant .fr-fig::after{display:none!important}
+  #sezione-f-restaurant .fr-fig figcaption{position:static!important}
+}
+
+/* Riquadri delle cantine in home: solo il logo; il nome per chi usa un lettore di schermo resta nell'aria-label */
+#cp-home .cp-port{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;max-width:520px;margin:0 auto!important}
+#cp-home .cp-tile{display:flex!important;align-items:center;justify-content:center;min-height:0!important;height:88px;padding:12px 20px!important;background:#FBF7F0!important;border:1px solid #D9CCB8!important;border-radius:6px!important;box-shadow:none!important;transition:border-color .2s ease,background-color .2s ease}
+#cp-home .cp-tile:hover{border-color:#531B24!important;background:#FFFDF8!important;transform:none!important}
+#cp-home .cp-tile:focus-visible{outline:2px solid #531B24;outline-offset:2px}
+#cp-home .cp-tile-logo{display:flex!important;align-items:center;justify-content:center;width:100%;height:100%!important;min-height:0!important;margin:0!important;padding:0!important}
+#cp-home .cp-tile-logo img{width:auto!important;height:auto!important;max-width:100%!important;max-height:62px!important;object-fit:contain;mix-blend-mode:multiply}
+#cp-home .cp-tile-reg,#cp-home .cp-tile-go{display:none!important}
+@media (max-width:700px){#cp-home .cp-port{gap:10px!important}#cp-home .cp-tile{height:74px;padding:10px 12px!important}#cp-home .cp-tile-logo img{max-height:52px!important}}

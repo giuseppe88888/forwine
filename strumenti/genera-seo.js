@@ -50,12 +50,17 @@ const PIU_TESTO = {
   '/cantina-poggio-al-pino': {
     h1: 'Cantina Poggio al Pino',
     p: ['Poggio al Pino 1872 coltiva a Cerreto Guidi, alle porte di Firenze, vecchi vigneti inerbiti con essenze spontanee, allevati ad archetto, capovolto e alberello, secondo i canoni dell’agricoltura biologica e biodinamica. La vinificazione avviene in giare di terracotta dell’Impruneta, senza chiarifica, filtrazione né stabilizzazione.',
-        'Su FORWINE trovi le schede delle etichette (tra cui LORÌGINE, TEMPLÀRE, SALCIÀIA e MÀYA), i prezzi e la richiesta diretta alla cantina su WhatsApp, anche per una sola bottiglia. FORWINE ha una collaborazione commerciale con questa cantina.']
+        'Su FORWINE trovi le schede delle etichette (LORÌGINE, TEMPLÀRE e MÀYA), i prezzi per i privati e la richiesta diretta alla cantina su WhatsApp, anche per una sola bottiglia. FORWINE ha una collaborazione commerciale con questa cantina.']
   },
   '/cantine-partner': {
     h1: 'Cantine partner',
-    p: ['Le cantine con cui FORWINE collabora: Cantina Poggio al Pino, a Cerreto Guidi in Toscana, con undici etichette vinificate in giare di terracotta dell’Impruneta, e Cantina SeSì, ad Appignano del Tronto nelle Marche, con nove etichette da vigneti con certificazione biologica.',
-        'I loro vini sono nel database FORWINE come tutti gli altri, con le fotografie delle bottiglie e le schede tecniche fornite dai produttori. Quelli di Poggio al Pino si richiedono alla cantina su WhatsApp; quelli di Cantina SeSì si acquistano sul sito ufficiale della cantina. FORWINE ha una collaborazione commerciale con queste cantine.']
+    p: ['Le cantine con cui FORWINE collabora: Cantina Poggio al Pino, a Cerreto Guidi in Toscana, con tre etichette vinificate in giare di terracotta dell’Impruneta; Cantina SeSì, ad Appignano del Tronto nelle Marche, con nove etichette da vigneti con certificazione biologica; Cantina Cà Matta, a Marano di Valpolicella in Veneto, con sei etichette biologiche della Valpolicella.',
+        'I loro vini sono nel database FORWINE come tutti gli altri, con le fotografie delle bottiglie e le schede tecniche fornite dai produttori. Quelli di Poggio al Pino e di Cà Matta si richiedono alla cantina su WhatsApp; quelli di Cantina SeSì si acquistano sul sito ufficiale della cantina. FORWINE ha una collaborazione commerciale con queste cantine.']
+  },
+  '/cantina-ca-matta': {
+    h1: 'Cantina Cà Matta',
+    p: ['Cantina Cà Matta nasce a Marano di Valpolicella, in provincia di Verona, dall’azienda agricola creata da nonno Gianni e portata avanti dal nipote Alessandro. Oggi è una piccola azienda vitivinicola biologica a gestione familiare.',
+        'Su FORWINE trovi le schede delle sei etichette (LE FRADARE, I MOSTACCI, IL GABAI, ANTRUM, AMARONE RISERVA 2020 e il recioto I MONTI), i prezzi del listino della cantina e la richiesta diretta su WhatsApp. FORWINE ha una collaborazione commerciale con questa cantina.']
   },
   '/cantina-sesi': {
     h1: 'Cantina SeSì',
@@ -98,6 +103,13 @@ const LD_PAGINA = {
     telephone: '+39 345 580 4703', email: 'info@poggioalpino.com',
     url: ORIGINE + '/cantina-poggio-al-pino'
   },
+  '/cantina-ca-matta': {
+    '@context': 'https://schema.org', '@type': 'Winery', name: 'Cantina Cà Matta',
+    description: 'Cantina biologica a gestione familiare di Marano di Valpolicella (Verona): Valpolicella Classico, Superiore e Ripasso, Amarone Riserva, Recioto e Rosso Verona.',
+    address: { '@type': 'PostalAddress', addressLocality: 'Marano di Valpolicella', addressRegion: 'VR', addressCountry: 'IT' },
+    telephone: '+39 349 698 3946', email: 'info@cantinacamatta.it',
+    url: ORIGINE + '/cantina-ca-matta'
+  },
   '/cantina-sesi': {
     '@context': 'https://schema.org', '@type': 'Winery', name: 'Cantina SeSì',
     description: 'Cantina di Appignano del Tronto (Ascoli Piceno) con certificazione biologica CCPB: Offida Rosso DOCG, Offida Pecorino DOCG, Rosso Piceno, Passerina e rosato delle Marche.',
@@ -136,7 +148,7 @@ ${ICONE}`;
 
 const LINK_PRINCIPALI = [
   ['/', 'Trova il tuo vino'], ['/confronta', 'Confronta'], ['/tavola', 'Tavola'], ['/wine-dna', 'Wine DNA'],
-  ['/guide/', 'Guide agli abbinamenti'], ['/cantina-poggio-al-pino', 'Cantina partner'],
+  ['/guide/', 'Guide agli abbinamenti'], ['/cantine-partner', 'Cantine partner'],
   ['/f-for-restaurant', 'F for Restaurant'], ['/chi-siamo', 'Chi siamo']
 ];
 

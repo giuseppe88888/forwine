@@ -28,7 +28,7 @@
     // Le voci che hanno una pagina propria sono link veri (<a href>), così Google le trova e le segue;
     // il clic resta gestito qui sotto e apre la sezione senza ricaricare.
     var PERCORSI = { cerca: '/ricerca', apriConfronto: '/confronta', apriTavola: '/tavola', apriWineDNA: '/wine-dna',
-      apriPoggioAlPino: '/cantina-poggio-al-pino', apriCantinaSesi: '/cantina-sesi', apriCantinePartner: '/cantine-partner', apriFForRestaurant: '/f-for-restaurant', fwApriChiSono: '/chi-siamo',
+      apriPoggioAlPino: '/cantina-poggio-al-pino', apriCantinaSesi: '/cantina-sesi', apriCantinaCamatta: '/cantina-ca-matta', apriCantinePartner: '/cantine-partner', apriFForRestaurant: '/f-for-restaurant', fwApriChiSono: '/chi-siamo',
       guide: '/guide/', instagram: 'https://www.instagram.com/forwine.app/' };
     var V = function (az, ic, t, d) {
       var dentro = '<i class="' + ic + '" aria-hidden="true"></i>' +
@@ -52,7 +52,7 @@
       V('mostraCantinaPulita', 'fa-solid fa-wine-bottle', 'La mia cantina', 'I vini salvati col cuore') +
       V('apriConsigli', 'fa-solid fa-wand-magic-sparkles', 'I tuoi consigli', 'Suggerimenti sui tuoi gusti') +
       '<p class="fw2m-h">FORWINE</p>' +
-      V('apriCantinePartner', 'fa-solid fa-award', 'Cantine partner', 'Poggio al Pino e Cantina SeSì') +
+      V('apriCantinePartner', 'fa-solid fa-award', 'Cantine partner', 'Poggio al Pino, SeSì e Cà Matta') +
       V('apriFForRestaurant', 'fa-solid fa-bell-concierge', 'F for Restaurant', 'Per ristoranti: abbinamenti con un QR') +
       V('fwApriChiSono', 'fa-solid fa-user-group', 'Chi siamo', '') +
       V('instagram', 'fa-brands fa-instagram', 'Instagram', '@forwine.app') +
@@ -61,7 +61,7 @@
       '<div class="fw2m-piede">' +
       '<a href="mailto:forwine.app@gmail.com">Contatti</a>' +
       '<a href="mailto:?subject=Proposta%20di%20collaborazione%20con%20FORWINE" data-fw2m="collabora">Sei una cantina? Collabora</a>' +
-      '<a href="./privacy.html">Privacy</a><a href="./cookie.html">Cookie</a>' +
+      '<a href="/privacy.html">Privacy</a><a href="/cookie.html">Cookie</a>' +
       '</div>';
     menu.querySelectorAll('.mobile-nav-item').forEach(function (el) { el.remove(); });
     menu.insertAdjacentHTML('afterbegin', html);
@@ -98,7 +98,7 @@
     ['fw2-c1', 'fa-scale-balanced', 'Confronta', 'Hai già delle bottiglie? Ti diciamo quale aprire.', 'apriConfronto'],
     ['fw2-c2', 'fa-dna', 'Wine DNA', '7 domande per scoprire il tuo gusto.', 'apriWineDNA'],
     ['fw2-c3', 'fa-utensils', 'Tavola', 'Hai ospiti? Un vino per ogni portata.', 'apriTavola'],
-    ['fw2-c4 fw2-c4b', 'fa-award', 'Cantine partner', 'Poggio al Pino, Cantina SeSì e i loro vini.', 'apriCantinePartner'],
+    ['fw2-c4 fw2-c4b', 'fa-award', 'Cantine partner', 'Poggio al Pino, SeSì, Cà Matta e i loro vini.', 'apriCantinePartner'],
     ['fw2-c5', 'fa-heart', 'I tuoi vini', 'La tua cantina e i consigli su misura.', 'apriMieiVini'],
     ['fw2-c6', 'fa-bell-concierge', 'F for Restaurant', 'Per ristoranti: abbinamenti con un QR.', 'apriFForRestaurant']
   ];

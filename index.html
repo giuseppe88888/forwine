@@ -26,7 +26,7 @@
     <meta name="google-site-verification" content="oYH423Qd7-GyzuwqhQY2zGvC_QxdFTQzAoskEbWtd9k" />
     
     <title>Che vino abbinare? Il sommelier digitale | FORWINE</title>
-    <meta name="description" content="FORWINE è il tuo sommelier digitale personale. Lasciati guidare dall'intelligenza enologica per scoprire l'abbinamento vino perfetto per il tuo piatto, la tua serata o il tuo budget in pochi istanti.">
+    <meta name="description" content="Il sommelier digitale FORWINE: scegli il vino per il piatto, la serata o il budget, confronta le bottiglie e scopri i tuoi gusti.">
     <meta name="author" content="FORWINE">
     
     <link rel="manifest" href="manifest.json">
@@ -220,7 +220,7 @@
 
         /* PROFILE DASHBOARD - CLEAN UX */
         .user-dashboard { max-width: 1000px; margin: 60px auto; background: var(--white); border-radius: 12px; border: 1px solid var(--border-color); position: relative; box-shadow: 0 20px 40px rgba(0,0,0,0.04); overflow: hidden; }
-        .dash-cover-image { width: 100%; height: 220px; background-image: url('https://images.unsplash.com/photo-1584916201218-f4242ceb4809?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80'); background-size: cover; background-position: center; position: relative; }
+        .dash-cover-image { width: 100%; height: 220px; background-image: url('/img/restyle/copertina.webp'); background-size: cover; background-position: center; position: relative; }
         .dash-cover-image::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.5) 100%); }
         .dash-header-content { padding: 0 40px; position: relative; top: -50px; display: flex; align-items: flex-end; gap: 30px; margin-bottom: -10px; }
         .dash-avatar-large { width: 120px; height: 120px; background: var(--bg-light); border: 4px solid var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--bordeaux); font-size: 3rem; font-family: var(--fw-font-titolo); box-shadow: 0 10px 20px rgba(0,0,0,0.1); z-index: 2; text-transform: uppercase; }
@@ -269,7 +269,7 @@
         .dna-option-btn:hover { border-color: var(--bordeaux); background-color: #FCFAF8; }
         
         @media (max-width: 900px) {
-            .navbar-menu, .navbar-profile { display: none !important; }
+            .navbar-menu, .navbar-profile, .navbar-ig, .navbar-acts { display: none !important; }
             .mobile-menu-btn { display: block; }
             .top-navbar { padding: 15px 25px; }
             .ecosystem-grid { grid-template-columns: 1fr; }
@@ -1593,6 +1593,30 @@
         }
     </style>
 
+    <link rel="stylesheet" href="forwine-novita.css">
+    
+
+<style id="cmt-stili">
+/* Cantina Cà Matta: solo ciò che non è già nelle classi pap-* comuni */
+#sezione-camatta h2{font-family:"Playfair Display",Georgia,serif;font-weight:400;color:var(--dm-vino)}
+#sezione-camatta .pap-eyebrow{color:var(--dm-tenue)!important}
+#sezione-camatta .cmt-logo{width:210px;max-width:56%;height:auto}
+.cmt-motto{font-size:1.25rem;line-height:1.5;font-style:italic;color:var(--dm-vino,#531B24)}
+/* Tre loghi: tre colonne su PC; su telefono il terzo occupa la riga intera */
+.cp-port{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1120px}
+@media (max-width:760px){
+  .cp-port{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cp-tile:nth-child(3):last-child{grid-column:1/-1}
+}
+/* Richiesta: un solo pannello, un blocco (e un invio) per ogni cantina */
+.rc-cantina+.rc-cantina{margin-top:30px;padding-top:26px;border-top:1px solid var(--pap-line,#E4D9C8)}
+.rc-nome{margin:0 0 6px;font-size:1.15rem;color:var(--pap-wine,#6B1F2E)}
+.rc-cantina .pap-wa{margin-top:12px}
+/* home: tre loghi in fila sul PC */
+@media (min-width:701px){#cp-home .cp-port{grid-template-columns:repeat(3,minmax(0,1fr))!important;max-width:760px}}
+/* risultati: il listino di Cà Matta non indica l'IVA, accanto al prezzo c'è il formato */
+#lista-vini .dm-binario>li[data-partner="1"] .fw-price strong[data-formato]::after{content:" " attr(data-formato)}
+</style>
 </head>
 <body>
     <script src="forwine-copertina.js"></script>
@@ -1610,8 +1634,8 @@
                 <span>Wine DNA</span>
             </a>
             <!-- «I tuoi vini»: unifica La mia cantina e I tuoi consigli in un'unica sezione a schede -->
-            <button class="nav-item" onclick="apriMieiVini()" style="background:none; border:none;" title="La tua cantina e i consigli per te">
-                <span>I tuoi vini</span>
+            <button class="nav-item" onclick="apriMieiVini('cantina')" style="background:none; border:none;" title="I vini salvati col cuore e i consigli per te">
+                <span>La mia cantina</span>
             </button>
             <a class="nav-item" href="/f-for-restaurant" onclick="apriFForRestaurant(); return false;" style="background:none; border:none; text-decoration:none; display:inline-block;">
                 <span>F for Restaurant</span>
@@ -1621,8 +1645,11 @@
             </a>
         </nav>
 
+        <div class="navbar-acts">
+        <a class="navbar-profile navbar-ig" href="https://www.instagram.com/forwine.app/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @forwine.app" title="Instagram @forwine.app"><i class="fa-brands fa-instagram"></i></a>
         <div class="navbar-profile" onclick="gestisciClickProfilo()" aria-label="Profilo Utente">
             <i class="fa-solid fa-user"></i>
+        </div>
         </div>
 
         <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Apri menu">
@@ -1663,7 +1690,7 @@
                 <h1 class="fw-h1 serif-font">Stasera cosa mangi?<br><em>Ti diciamo cosa stappare.</em></h1>
                 <p class="fw-lead">Tre scelte, nessuna registrazione: piatto, occasione e budget. Ricevi il vino giusto e, quando ci sono, un'alternativa più economica e una per alzare il livello.</p>
                 <a class="fw-hero-cta" href="#wizard-container" onclick="var w=document.getElementById('wizard-container'); if(w){ w.scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'}); return false; }">Inizia dal piatto <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
-                <!-- WIZARD ENGINE --></div><figure class="fw-arch"><picture><source type="image/webp" srcset="/img/vigneto-800.webp 800w, /img/vigneto-1200.webp 1200w" sizes="(max-width: 860px) 200vw, 600px"><img src="/img/vigneto-1200.jpg" srcset="/img/vigneto-800.jpg 800w, /img/vigneto-1200.jpg 1200w" sizes="(max-width: 860px) 200vw, 600px" alt="Filari di un vigneto italiano" width="1200" height="800" fetchpriority="high" decoding="async"></picture></figure></div>
+                <!-- WIZARD ENGINE --></div></div>
 
                 <section id="wizard-container" class="wizard-engine">
                 <div id="progress-container" class="wizard-progress-wrap" aria-hidden="true">
@@ -1742,6 +1769,7 @@
                         <span class="cp-tile-reg">Marche · Appignano del Tronto</span>
                         <span class="cp-tile-go">Vedi le etichette <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
                     </a>
+<a class="cp-tile" href="/cantina-ca-matta" onclick="apriCantinaCamatta(); return false;"><span class="cp-tile-logo"><img src="/img/camatta/logo.webp" alt="Cà Matta, Marano di Valpolicella" width="559" height="285" loading="lazy" decoding="async"></span><span class="cp-tile-reg">Veneto · Marano di Valpolicella</span><span class="cp-tile-go">Vedi le etichette <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a>
                 </div>
                     <p class="cp-home-note">FORWINE ha una collaborazione commerciale con queste cantine. <a href="/cantine-partner" onclick="apriCantinePartner(); return false;">Tutte le cantine partner</a></p>
                 </section>
@@ -1790,8 +1818,6 @@
                     </div>
                     <a class="fw-btn" data-fw-ig href="https://www.instagram.com/forwine.app/" target="_blank" rel="noopener">Segui @forwine.app</a>
                 </section>
-
-
 
                 <!-- FAQ -->
             <section class="faq-section dna-section-wrapper" id="faq" aria-labelledby="faq-title">
@@ -1883,7 +1909,7 @@
                         </ul>
                     </div>
                     <figure class="fr-fig">
-                        <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Calici di vino rosso su un tavolo" width="900" height="990" loading="lazy" decoding="async" onerror="this.style.display='none'">
+                        <img src="/img/restyle/sala-ristorante.webp" alt="Un cameriere versa il vino al tavolo di un ristorante" width="756" height="960" loading="lazy" decoding="async" onerror="this.style.display='none'">
                         <figcaption><i class="fa-solid fa-qrcode" aria-hidden="true"></i><span>Un QR code sul tavolo o sul menu: nessuna app da scaricare.</span></figcaption>
                     </figure>
                 </div>
@@ -2124,11 +2150,7 @@
                     <p class="pap-eyebrow">Una selezione di FORWINE · Cantina partner</p>
                     <h1 id="pap-title" class="serif-font">Cantina Poggio al Pino</h1>
                     <p>Poggio al Pino 1872 SRLS coltiva a Cerreto Guidi, alle porte di Firenze, vecchi vigneti inerbiti con essenze spontanee, allevati ad archetto, capovolto e alberello, secondo i canoni dell'agricoltura biologica e biodinamica. La vinificazione avviene in giare di terracotta dell'Impruneta, senza chiarifica, filtrazione né stabilizzazione.</p>
-                    <p class="pap-note">Le schede tecniche, le fotografie delle bottiglie e i prezzi qui riportati provengono dai materiali ufficiali della cantina. Gli abbinamenti con piatti e occasioni sono la classificazione editoriale di FORWINE. <strong>FORWINE ha una collaborazione commerciale con questa cantina.</strong></p>
-                </div>
-                <div class="pap-pubblico" role="group" aria-label="Mostra i prezzi per">
-                    <button type="button" data-pap-pubblico="privati" aria-pressed="true">Privati · IVA inclusa</button>
-                    <button type="button" data-pap-pubblico="horeca" aria-pressed="false">Ristoranti e HO.RE.CA. · IVA esclusa</button>
+                    <p class="pap-note">Le schede tecniche e le fotografie delle bottiglie provengono dai materiali ufficiali della cantina. I prezzi sono per i privati, IVA inclusa. Gli abbinamenti con piatti e occasioni sono la classificazione editoriale di FORWINE. <strong>FORWINE ha una collaborazione commerciale con questa cantina.</strong></p>
                 </div>
                 <div class="pap-grid" id="pap-grid"></div>
                 <p class="pap-note" style="margin-top:38px;text-align:center;">L'acquisto non si conclude su FORWINE: il pulsante «Acquista» prepara una richiesta di informazioni da inviare su WhatsApp a Cantina Poggio al Pino (<a href="https://wa.me/393455804703" target="_blank" rel="noopener noreferrer">+39 345 580 4703</a>), che risponderà su disponibilità, prezzi e modalità. Puoi richiedere anche una sola bottiglia.</p>
@@ -2165,6 +2187,27 @@
             </section>
 
             <!-- ====================================================================
+                 CANTINA PARTNER · CANTINA CÀ MATTA — Catalogo completo
+                 Aperta da apriCantinaCamatta(), chiusa da tornaAllaHome(). Le schede
+                 le costruisce richieste-cantine.js a partire da window.CMT.vini.
+                 ==================================================================== -->
+            <section id="sezione-camatta" class="pap-page" style="display:none" aria-labelledby="cmt-title">
+                <button type="button" class="dna-close-btn" onclick="tornaAllaHome()" aria-label="Chiudi la sezione Cantina Cà Matta">&times;</button>
+                <div class="pap-head">
+                    <img class="pap-logo cmt-logo" data-cmt-img="logo" alt="Cà Matta" width="559" height="285" loading="lazy" decoding="async">
+                    <p class="pap-eyebrow">Una selezione di FORWINE · Cantina partner</p>
+                    <h1 id="cmt-title" class="serif-font">Cantina Cà Matta</h1>
+                    <p>Cantina Cà Matta nasce a Marano di Valpolicella dall'azienda agricola che nonno Gianni ha creato con sacrificio e passione nel corso di tutta la sua vita. Alla sua morte il nipote Alessandro ha deciso di prenderla completamente in carico e di portarla avanti.</p>
+                    <p>Oggi è una piccola azienda vitivinicola biologica a gestione familiare, dove ognuno è un ingranaggio indispensabile per far funzionare la squadra ogni giorno.</p>
+                    <p class="cmt-motto serif-font">«Amiamo la terra che lavoriamo, l'uva, le viti, l'aria, il sole e il nostro paese, Marano di Valpolicella.»</p>
+                    <p class="pap-note">Le schede tecniche e le fotografie delle bottiglie provengono dai materiali ufficiali della cantina. I prezzi sono quelli del listino della cantina. Gli abbinamenti con piatti e occasioni sono la classificazione editoriale di FORWINE. <strong>FORWINE ha una collaborazione commerciale con questa cantina.</strong></p>
+                </div>
+                <div class="pap-grid" id="cmt-grid"></div>
+                <p class="pap-note" style="margin-top:38px;text-align:center;">L'acquisto non si conclude su FORWINE: il pulsante «Acquista» prepara una richiesta di informazioni da inviare su WhatsApp a Cantina Cà Matta (<a href="https://wa.me/393496983946" target="_blank" rel="noopener noreferrer">+39 349 698 3946</a>), che risponderà su disponibilità, spedizione e modalità.</p>
+                <div class="pap-note" id="cmt-condizioni" style="max-width:760px;margin:16px auto 0;text-align:center;"></div>
+            </section>
+
+            <!-- ====================================================================
                  CANTINE PARTNER — pagina che raccoglie tutte le cantine partner.
                  Ogni scheda apre la sezione della cantina (apriPoggioAlPino,
                  apriCantinaSesi). Aperta da apriCantinePartner(), chiusa da
@@ -2189,6 +2232,7 @@
                             <span class="cp-tile-reg">Marche · Appignano del Tronto</span>
                             <span class="cp-tile-go">Vedi le etichette <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
                         </a>
+<a class="cp-tile" href="/cantina-ca-matta" onclick="apriCantinaCamatta(); return false;"><span class="cp-tile-logo"><img src="/img/camatta/logo.webp" alt="Cà Matta, Marano di Valpolicella" width="559" height="285" loading="lazy" decoding="async"></span><span class="cp-tile-reg">Veneto · Marano di Valpolicella</span><span class="cp-tile-go">Vedi le etichette <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a>
                     </div>
             </section>
 
@@ -2453,14 +2497,8 @@
     <script id="pap-foto">
     window.PAP_FOTO = {
         "lorigine": "/img/pap/lorigine.webp",
-        "nicchiarello-rosso": "/img/pap/nicchiarello-rosso.webp",
         "templare": "/img/pap/templare.webp",
-        "salciaia": "/img/pap/salciaia.webp",
         "maya": "/img/pap/maya.webp",
-        "nicchiarello-bianco": "/img/pap/nicchiarello-bianco.webp",
-        "leprode": "/img/pap/leprode.webp",
-        "san-teodoro": "/img/pap/san-teodoro.webp",
-        "quintonano": "/img/pap/quintonano.webp",
         "logo": "/img/pap/logo.webp"
     };
     </script>
@@ -2470,8 +2508,9 @@
          I vini entrano nello stesso array `viniDatabase` usato da tutto il sito:
          da qui in poi sono vini FORWINE a tutti gli effetti (ricerca, confronto,
          tavola, Wine DNA, cantina personale, raccomandazioni).
-         Tutti i contenuti descrittivi provengono dalle schede tecniche e dal
-         listino HO.RE.CA. 2026 forniti dalla cantina: nulla è inventato.
+         I contenuti descrittivi provengono dalle schede tecniche fornite dalla
+         cantina: nulla è inventato. Dal 22/12/2026 solo tre etichette, con il
+         prezzo per i privati (IVA inclusa) indicato da Lorenzo.
          I campi `piatti`, `occasioni` e `motivo` sono la classificazione
          editoriale FORWINE, come per ogni altra etichetta del database.
          ============================================================================ -->
@@ -2491,18 +2530,18 @@
         whatsapp: '393455804703',
         email: 'info@poggioalpino.com',
         logo: FOTO.logo,
-        listino: 'Listino HO.RE.CA. 2026',
+        listino: 'prezzi 2026',
+        notaListino: 'IVA inclusa, spedizione esclusa',   // un solo prezzo, per i privati
         condizioni: 'Si può acquistare anche una sola bottiglia. Disponibilità, prezzi finali e spedizione sono da confermare con Poggio al Pino.',
         // Condizioni mostrate PRIMA del contatto WhatsApp. Tratte dal listino della cantina.
         // reso: DA COMPLETARE con la politica di reso concordata con la cantina (finché è vuoto il sito invita a chiederla).
         vendita: {
-          quantita: 'Anche una sola bottiglia. Sconto del 3% da 36 bottiglie e del 5% da 72.',
+          quantita: 'Anche una sola bottiglia.',
           spedizione: 'Costo calcolato dalla cantina in base a quantità e indirizzo, non compreso nei prezzi.',
           consegna: 'Entro 48/72 ore dall\'accettazione dell\'ordine.',
           pagamento: 'Anticipato o alla consegna.',
           reso: ''
-        },
-        condizioniEstese: 'Prezzi del listino HO.RE.CA. 2026, al netto di IVA 22% e validi fino a esaurimento scorte. Si può acquistare anche una sola bottiglia. Sconto del 3% da 36 bottiglie e del 5% da 72. Spese di spedizione da quantificare caso per caso, non comprese. Consegna entro 48/72 ore dall\'accettazione dell\'ordine. Pagamento anticipato o alla consegna.'
+        }
       };
 
       // Testi ricorrenti delle schede tecniche (identici sulle etichette che li condividono)
@@ -2519,7 +2558,7 @@
           tipo: 'rosso',
           regione: 'Toscana',
           paese: 'Italia',
-          prezzo: 13.70,
+          prezzo: 96,
           aroma: 'pietra focaia, erbe aromatiche, viola mammola, amarena, finale minerale',
           motivo: "Sangiovese da vigne vecchie vinificato in terracotta: tannino fine e chiusura minerale che ripuliscono il palato fra un boccone e l'altro, senza coprire il piatto.",
           piatti: ['carne_rossa', 'carne_bianca', 'primi', 'formaggi', 'grigliata'],
@@ -2534,7 +2573,6 @@
           annate: ['2019 — 14,5% vol. — 1170 bottiglie da 750 mL', '2020 — 13,5% vol. — 2500 bottiglie da 750 mL'],
           premi: ['Bibenda 2025 · Cinque Grappoli', 'Gold 2023 · America Awards', 'Gold 2021 · America Awards'],
           annataListino: '2021',
-          formati: ['750 mL — 13,70 € (cartone) / 15,20 € (cassa di legno)', '1500 mL — 47,90 € (cassa di legno)', '3000 mL — 78,90 € (cassa di legno)'],
           stato: 'Annata 2020 esaurita (sold out)'
         },
 
@@ -2544,7 +2582,7 @@
           tipo: 'rosso',
           regione: 'Toscana',
           paese: 'Italia',
-          prezzo: 13.70,
+          prezzo: 96,
           aroma: 'cassis, foglia di tabacco, cioccolato amaro, pepe rosa, frutta rossa matura, pietra focaia',
           motivo: 'Petit Merlot di buona struttura con tannini vellutati e note di tabacco e cioccolato amaro: regge i piatti saporiti e le cotture alla brace.',
           piatti: ['carne_rossa', 'primi', 'formaggi', 'grigliata'],
@@ -2559,67 +2597,16 @@
           annate: ['2021 — 14,5% vol. — 1555 bottiglie da 750 mL'],
           premi: ['Silver 2023 · America Awards'],
           annataListino: '2022',
-          formati: ['750 mL — 13,70 € (cartone) / 15,20 € (cassa di legno)', '1500 mL — 47,90 € (cassa di legno)', '3000 mL — 78,90 € (cassa di legno)'],
           stato: 'Annata 2021 esaurita (sold out)'
         },
 
         /* ---------------------------------------------------------------- 3 */
         {
-          nome: 'SALCIÀIA',
-          tipo: 'rosso',
-          regione: 'Toscana',
-          paese: 'Italia',
-          prezzo: 13.70,
-          aroma: 'piccoli frutti rossi e neri, lievi note speziate, tannino setoso',
-          motivo: 'Colorino dal colore quasi inchiostrato ma di medio corpo: freschezza vivace e tannino setoso, pensato per i piatti di tutti i giorni più che per la bottiglia da meditazione.',
-          piatti: ['carne_rossa', 'primi', 'pizza', 'formaggi', 'grigliata'],
-          occasioni: ['cena_amici', 'pranzo_domenica', 'grigliata', 'divano'],
-          foto: FOTO['salciaia'],
-          denominazione: 'Toscana Rosso IGT',
-          vitigno: '100% Colorino',
-          viticoltura: "Vino rosso ottenuto dal vecchio vigneto SALCIÀIA, completamente inerbito con essenze spontanee. " + TERRENI + " " + BIO_VEGAN,
-          vinificazione: VINIF_TERRACOTTA,
-          descrizione: "Alla vista si presenta di un colore rosso rubino impenetrabile con riflessi porpora. Al naso è intenso, fine, con profumi di piccoli frutti rossi e neri seguiti da lievi note speziate. In bocca è di medio corpo, caldo e secco, caratterizzato da un tannino setoso e da una vivace freschezza che invita al sorso. Si fa ricordare per la sua elegante complessità, inaspettatamente avvolta in un colore di inchiostro purpureo.",
-          godibilita: '15-20 anni',
-          annate: ['2022 — 12,5% vol. — 270 bottiglie da 750 mL', '2024 — 12,5% vol. — 267 bottiglie da 750 mL'],
-          premi: [],
-          annataListino: '2025',
-          formati: ['750 mL — 13,70 € (cartone) / 15,20 € (cassa di legno)'],
-          stato: 'In produzione'
-        },
-
-        /* ---------------------------------------------------------------- 4 */
-        {
-          nome: 'QUINTONÀNO',
-          tipo: 'rosso',
-          regione: 'Toscana',
-          paese: 'Italia',
-          prezzo: 13.70,
-          aroma: 'pietra focaia, erbe aromatiche, viola mammola, ciliegia amarena, finale minerale',
-          motivo: 'Mammolo in purezza, vitigno raro: corpo presente ma snello e bouquet floreale di viola: accompagna la carne senza mai sovrastarla.',
-          piatti: ['carne_rossa', 'carne_bianca', 'primi', 'formaggi'],
-          occasioni: ['appuntamento', 'cena_amici', 'pranzo_domenica', 'divano'],
-          foto: FOTO['quintonano'],
-          denominazione: 'Toscana Rosso IGT',
-          vitigno: '100% Mammolo',
-          viticoltura: "Vino rosso ottenuto da vecchio vigneto, completamente inerbito con essenze spontanee. " + TERRENI + " " + BIO_VEGAN,
-          vinificazione: VINIF_TERRACOTTA,
-          descrizione: "Alla vista si presenta con un rosso rubino luminoso, che con l'evoluzione tende verso il granato. Al palato appare elegante e fresco, con un corpo ben presente ma snello. I tannini, fini e ben integrati, accompagnano un finale minerale che dona slancio e pulizia. All'olfatto emergono subito note di pietra focaia e erbe aromatiche, seguite dal caratteristico bouquet floreale di viola mammola, tipico del vitigno. Completano il quadro delle note di ciliegia amarena.",
-          godibilita: '10 anni',
-          annate: ['2025 — 13% vol. — 533 bottiglie da 750 mL'],
-          premi: [],
-          annataListino: '2025',
-          formati: ['750 mL — 13,70 € (cartone)'],
-          stato: 'In produzione'
-        },
-
-        /* ---------------------------------------------------------------- 5 */
-        {
           nome: 'MÀYA',
           tipo: 'bianco',
           regione: 'Toscana',
           paese: 'Italia',
-          prezzo: 12.70,
+          prezzo: 90,
           aroma: 'pesca gialla, fiori di acacia, nepitella, crosta di pane, pietra focaia',
           motivo: 'Trebbiano vinificato sulle bucce in terracotta: bianco pieno e sapido, con tannini delicati che tengono testa anche al pesce più grasso e ai piatti saporiti.',
           piatti: ['pesce', 'pesce_grasso', 'carne_bianca', 'primi', 'formaggi', 'vegan'],
@@ -2634,151 +2621,7 @@
           annate: ['2020 — 13,0% vol. — 600 bottiglie da 750 mL', '2021 — 12,5% vol. — 1135 bottiglie da 750 mL', '2022 — 13,5% vol. — 1346 bottiglie da 750 mL'],
           premi: ['Gold 2023 · America Awards'],
           annataListino: '2024',
-          formati: ['750 mL — 12,70 € (cartone) / 14,20 € (cassa di legno)'],
           stato: ''
-        },
-
-        /* ---------------------------------------------------------------- 6 */
-        {
-          nome: 'NICCHIARÈLLO Rosso',
-          tipo: 'rosso',
-          regione: 'Toscana',
-          paese: 'Italia',
-          prezzo: 7.90,
-          aroma: 'pietra focaia, erbe aromatiche, viola mammola, amarena',
-          motivo: "Il Sangiovese d'ingresso della cantina: corpo snello, tannini eleganti e mineralità. Il rosso quotidiano, a un prezzo che lo rende facile da stappare.",
-          piatti: ['carne_rossa', 'carne_bianca', 'primi', 'pizza', 'formaggi', 'grigliata'],
-          occasioni: ['cena_amici', 'pranzo_domenica', 'divano', 'grigliata', 'festa'],
-          foto: FOTO['nicchiarello-rosso'],
-          nomeEtichetta: 'NICCHIARÈLLO',
-          denominazione: 'Toscana Rosso IGT',
-          vitigno: '100% Sangiovese (vigne vecchie)',
-          viticoltura: "Vino rosso ottenuto da vecchi vigneti nell'areale Chianti, completamente inerbiti con essenze spontanee. " + TERRENI + " " + BIO_VEGAN,
-          vinificazione: VINIF_TERRACOTTA,
-          descrizione: "Alla vista si presenta di colore rosso rubino tendente al granato con l'invecchiamento, dove esprime la sua eleganza senza tempo. Al sorso si presenta elegante, fresco, con un corpo snello, mediamente persistente e dai tannini eleganti con caratteristica mineralità. All'olfatto si nota subito la pietra focaia, le erbe aromatiche, profuse a fiori di viola mammola e amarena.",
-          godibilita: '10-15 anni',
-          annate: ['2019 — 12,0% vol. — 1300 bottiglie da 750 mL', '2020 — 12,0% vol. — 2000 bottiglie da 750 mL', '2021 — 12,0% vol. — 1500 bottiglie da 750 mL', '2022 — 12,0% vol. — 1000 bottiglie da 750 mL'],
-          premi: [],
-          annataListino: '2022',
-          formati: ['750 mL — 7,90 € (cartone)'],
-          stato: ''
-        },
-
-        /* ---------------------------------------------------------------- 7 */
-        {
-          nome: 'NICCHIARÈLLO Bianco',
-          tipo: 'bianco',
-          regione: 'Toscana',
-          paese: 'Italia',
-          prezzo: 7.90,
-          aroma: 'fiori di acacia, nepitella, pesca gialla, mandorla, pietra focaia',
-          motivo: 'Trebbiano leggiadro, fresco e sapido con chiusura ammandorlata: il bianco da tavola per il pesce di tutti i giorni e per i primi di verdure.',
-          piatti: ['pesce', 'carne_bianca', 'primi', 'pizza', 'vegan'],
-          occasioni: ['aperitivo', 'cena_amici', 'divano', 'pranzo_domenica'],
-          foto: FOTO['nicchiarello-bianco'],
-          nomeEtichetta: 'NICCHIARÈLLO',
-          denominazione: 'Toscana Bianco IGT',
-          vitigno: '100% Trebbiano Toscano (vigne vecchie)',
-          viticoltura: "Vino bianco ottenuto da vecchi vigneti nell'areale Chianti, completamente inerbiti con essenze spontanee. " + TERRENI + " " + BIO,
-          vinificazione: "La vinificazione avviene in giare di terracotta dell'Impruneta. Qui il mosto rimane a contatto con le proprie bucce per un tempo che varia di anno in anno. Nessuna chiarifica, filtrazione, stabilizzazione.",
-          descrizione: "Alla vista si presenta di colore giallo paglierino scarico e brillante. Al sorso si presenta leggiadro, fresco, sapido ed elegante. Il finale si distingue per la mineralità e sapidità ben integrate ad un sentore lievemente ammandorlato che invitano al sorso successivo. All'olfatto si notano profumi floreali e fruttati tra cui si evidenziano i fiori di acacia e delle note balsamiche di nepitella. Delle note di pesca gialla si integrano perfettamente ad un finale che evidenzia una nota elegante di pietra focaia.",
-          godibilita: '5-7 anni',
-          annate: ['2020 — 12,0% vol. — 600 bottiglie da 750 mL', '2021 — 12,0% vol. — 1135 bottiglie da 750 mL', '2022 — 12,0% vol. — 1100 bottiglie da 750 mL', '2024 — 12,0% vol. — 1000 bottiglie da 750 mL'],
-          premi: [],
-          annataListino: '2025',
-          formati: ['750 mL — 7,90 € (cartone)'],
-          stato: 'In produzione'
-        },
-
-        /* ---------------------------------------------------------------- 8 */
-        {
-          nome: 'LÈPRODE',
-          tipo: 'rosato',
-          regione: 'Toscana',
-          paese: 'Italia',
-          prezzo: 7.90,
-          aroma: 'amarena rossa non matura, petali di rosa canina, crosta di pane, viola mammola, pietra focaia',
-          motivo: 'Rosato di Sangiovese macerato poche ore in terracotta: secco, teso e minerale, con tannini appena accennati. Un rosato da tavola, non da sola piscina.',
-          piatti: ['pesce', 'pesce_grasso', 'carne_bianca', 'primi', 'pizza', 'etnico', 'vegan'],
-          occasioni: ['aperitivo', 'cena_amici', 'festa', 'divano', 'appuntamento'],
-          foto: FOTO['leprode'],
-          denominazione: 'Toscana Rosato IGT',
-          vitigno: '100% Sangiovese (vigne vecchie e alberello)',
-          viticoltura: "Vino rosato ottenuto dal vecchio vigneto LORÌGINE, completamente inerbito con essenze spontanee. " + TERRENI + " " + BIO,
-          vinificazione: "La vinificazione avviene in giare di terracotta dell'Impruneta. Qui l'uva ad acino intero viene lasciata a macerare per alcune ore. Nessuna chiarifica, filtrazione, stabilizzazione.",
-          descrizione: "Alla vista si presenta di colore rosa tenue, brillante e vibrante. Al sorso si presenta elegante, fresco, dalla struttura leggiadra, piacevolmente secco e persistente. Il finale si distingue per i tannini appena evidenti, eleganti che invitano al sorso successivo e per la chiusura minerale. All'olfatto si nota subito l'amarena rossa non matura, i petali di rosa canina profusa a sentori di crosta di pane. La pietra focaia è ben integrata a note floreali di viola mammola.",
-          godibilita: '7-10 anni',
-          annate: ['2022 — 12,5% vol. — 700 bottiglie da 750 mL'],
-          premi: [],
-          annataListino: '2025',
-          formati: ['750 mL — 7,90 € (cartone)'],
-          stato: 'In produzione'
-        },
-
-        /* ---------------------------------------------------------------- 9 */
-        {
-          nome: 'SAN TEODORO',
-          tipo: 'dolce',
-          regione: 'Toscana',
-          paese: 'Italia',
-          /* nessun prezzo: questa etichetta non compare nel listino HO.RE.CA. 2026 */
-          aroma: 'albicocche appassite, datteri, frutta secca, miele, caffè, vaniglia',
-          motivo: "Vendemmia tardiva da caratelli in cui il mosto si unisce alle annate dal 1872: dolce e caldo ma con acidità spiccata, mai stucchevole. La cantina lo abbina a formaggi erborinati e pasticceria secca.",
-          piatti: ['formaggi', 'dolce', 'dessert'],
-          occasioni: ['regalo', 'appuntamento', 'cena_amici'],
-          foto: FOTO['san-teodoro'],
-          denominazione: 'Vendemmia Tardiva Toscana IGT',
-          vitigno: '85% Trebbiano Toscano, 10% Malvasia Toscana, 5% San Colombano',
-          viticoltura: "Vino ambrato ottenuto dal vecchio vigneto ad alberello LORÌGINE del 1872, completamente inerbito con essenze spontanee. Terreni franco argillosi, con presenza di concrezioni ferrose in profondità. Il sistema di allevamento è quello tradizionale ad alberello. " + BIO_VEGAN,
-          vinificazione: "La vinificazione avviene in caratelli di 50 litri in soffitta della casa colonica e solo nelle migliori annate, da uve appassite in vigneto. Nei caratelli il mosto viene unito alle varie annate dal 1872 al 2022. L'età del vino è impossibile determinarla e viene riportata solo l'annata di prelievo ed aggiunta del nuovo mosto.",
-          descrizione: "Da vendemmia tardiva, il vino si presenta di un colore giallo dorato con riflessi ambrati. Denso ma non troppo, al naso è intenso, con profumi che vanno dalle albicocche appassite, ai datteri, alla frutta secca, con note di miele, caffè e vaniglia. Al palato risulta di corpo, caldo e dolce, ma la sua spiccata acidità e un accenno di tannino lo rendono — per il suo genere — particolarmente godibile alla beva, mai stucchevole. Molto persistente, si abbina a formaggi erborinati e pasticceria secca.",
-          godibilita: '50 anni',
-          annate: ['2022 — 16,5% vol. — 266 bottiglie da 375 mL'],
-          premi: [],
-          annataListino: '2022',
-          formati: ['375 mL'],
-          prezzoSuRichiesta: true,
-          stato: 'Non presente nel listino HO.RE.CA. 2026'
-        },
-
-        /* --------------------------------------------------------------- 10 */
-        {
-          nome: 'ADONÀI',
-          tipo: 'rosso',
-          regione: 'Toscana',
-          paese: 'Italia',
-          prezzo: 390,
-          aroma: '',
-          motivo: "L'etichetta di vertice della cantina: Sangiovese da alberello e vigne vecchie, annata 2019, proposta esclusivamente in cassa di legno.",
-          piatti: ['carne_rossa', 'formaggi'],
-          occasioni: ['regalo', 'appuntamento'],
-          denominazione: 'Toscana Rosso IGT',
-          vitigno: 'Sangiovese alberello vigne vecchie',
-          annataListino: '2019',
-          formati: ['750 mL — 390,00 € (cassa di legno)'],
-          premi: [],
-          senzaScheda: true,
-          stato: ''
-        },
-
-        /* --------------------------------------------------------------- 11 */
-        {
-          nome: 'PARÌSI Rosa di Nero',
-          tipo: 'bollicine',
-          regione: 'Toscana',
-          paese: 'Italia',
-          prezzo: 13.70,
-          aroma: '',
-          motivo: 'Metodo classico brut nature millesimato da Sangiovese: la bollicina della cantina, senza dosaggio.',
-          piatti: ['pesce', 'pesce_grasso', 'carne_bianca', 'primi', 'pizza', 'etnico', 'formaggi'],
-          occasioni: ['aperitivo', 'festa', 'cena_amici', 'appuntamento'],
-          denominazione: 'Metodo Classico Brut Nature Millesimato',
-          vitigno: 'Sangiovese',
-          annataListino: '2024',
-          formati: ['750 mL — 13,70 € (cartone)'],
-          premi: [],
-          senzaScheda: true,
-          stato: 'In produzione'
         }
       ];
 
@@ -2786,6 +2629,7 @@
       var INDICE = {};
       VINI.forEach(function (v) {
         v.partner = CANTINA.id;
+        v.prezzoPubblico = v.prezzo;   // prezzo per i privati, IVA inclusa: il sito non aggiunge altro
         v.cantina = CANTINA.nome;
         INDICE[v.nome] = v;
       });
@@ -2799,6 +2643,8 @@
 
       window.PAP = { cantina: CANTINA, vini: VINI, indice: INDICE,
         is: function (v) { return !!(v && v.partner === CANTINA.id); } };
+      // «circa» davanti al prezzo nei testi da condividere: non per i prezzi esatti della cantina
+      window.fwCirca = function (v) { return window.PAP.is(v) || (window.CMT && window.CMT.is(v)) ? '' : 'circa '; };
     })();
     </script>
     <!-- ============================================================================
@@ -2808,6 +2654,198 @@
          «IMG_0003 copia.png»), ritagliate al contenuto e convertite in WebP.
          Ogni file è stato controllato sull'etichetta visibile nella fotografia.
          ============================================================================ -->
+    <script id="cmt-foto">
+window.CMT_FOTO = {
+ "le-fradare": "/img/camatta/le-fradare.webp",
+ "i-mostacci": "/img/camatta/i-mostacci.webp",
+ "il-gabai": "/img/camatta/il-gabai.webp",
+ "antrum": "/img/camatta/antrum.webp",
+ "amarone-riserva": "/img/camatta/amarone-riserva.webp",
+ "i-monti": "/img/camatta/i-monti.webp",
+ "logo": "/img/camatta/logo.webp"
+};
+</script>
+    <script id="cmt-data">
+(function () {
+  'use strict';
+
+  var FOTO = window.CMT_FOTO || {};
+
+  /* Fonti: schede tecniche della cantina (6 PDF), testo di presentazione inviato da Lorenzo,
+     sito www.cantinacamatta.it (indirizzo, telefono e foto delle bottiglie). Nulla è inventato: dove la cantina non
+     ha fornito un dato, il campo resta vuoto.
+     PREZZI: «Listino prezzi cantina» inviato da Lorenzo il 22/12/2026. `prezzo` è quello della bottiglia
+     di `formato`, così com'è stampato: il listino NON dice se l'IVA è inclusa, quindi il sito non lo dice.
+     Quando la cantina lo chiarisce, correggere `notaListino`. In `formati` tutti i formati del listino.
+     Il listino ha anche Amarone Classico 0,75 L a 45 € e olio extravergine: mancano scheda e foto. */
+  var CANTINA = {
+    id: 'ca-matta',
+    sigla: 'CM',                               // entra nei codici delle richieste: FW-CM-…
+    nome: 'Cantina Cà Matta',
+    nomeBreve: 'Cà Matta',
+    ragioneSociale: 'Lonardi Alessandro, Cantina Cà Matta',   // dal listino
+    sede: 'Marano di Valpolicella (Verona)',
+    telefono: '+39 349 698 3946',
+    whatsapp: '393496983946',                  // confermato da Lorenzo il 22/12/2026
+    email: 'info@cantinacamatta.it',
+    listino: 'listino',
+    notaListino: 'listino della cantina, spedizione esclusa',   // un solo listino, uguale per tutti
+    condizioni: 'Disponibilità e spedizione si concordano con Cantina Cà Matta.',
+    // DA COMPLETARE con le condizioni della cantina: finché sono vuote il sito invita a chiederle.
+    vendita: { quantita: '', spedizione: '', consegna: '', pagamento: '', reso: '' }
+  };
+
+  var PERGOLA = 'Pergola veronese con densità di 3.300 ceppi per ettaro e vigne di età superiore ai 50 anni.';
+  var SESTO = ' Distanza di 3,5 m tra i filari e di 0,8 m tra le piante.';
+
+  var VINI = [
+    {
+      nome: 'LE FRADARE',
+      tipo: 'rosso',
+      prezzo: 14,
+      formato: '0,75 L',
+      aroma: 'ciliegia, frutta rossa',
+      motivo: 'Valpolicella Classico affinato in acciaio, sapido, morbido ed elegante, con il profumo di ciliegia in primo piano: la cantina lo indica per i primi piatti non impegnativi e le carni bianche.',
+      piatti: ['primi', 'carne_bianca', 'pizza'],
+      occasioni: ['cena_amici', 'pranzo_domenica', 'divano', 'aperitivo'],
+      foto: FOTO['le-fradare'],
+      denominazione: 'Valpolicella Classico DOC · Biologico',
+      vitigno: 'Corvina e Corvinone 70%, Rondinella 25%, Molinara e Rebo 5%',
+      viticoltura: 'Valpolicella Classica, uve dei vigneti di Purano su terreni argillosi. ' + PERGOLA + SESTO,
+      vinificazione: "Pigiatura a rulli con diraspatura. Fermentazione a temperatura controllata, non oltre i 25°C. Breve macerazione di 7-10 giorni con due rimontaggi al giorno e due délestage per l'estrazione del colore. Separazione delle vinacce e affinamento in acciaio per circa 6 mesi.",
+      descrizione: 'Colore rosso rubino brillante. Profumo intenso con note fruttate di ciliegia. Sapore sapido, morbido ed elegante.',
+      abbinamentoCantina: 'Primi piatti non impegnativi, tutti i tipi di pasta e tutte le carni bianche.',
+      servizio: '18°C',
+      gradazione: '12,5% vol.'
+    },
+    {
+      nome: 'I MOSTACCI',
+      tipo: 'rosso',
+      prezzo: 20,
+      formato: '0,75 L',
+      aroma: 'amarena, piccoli frutti di sottobosco',
+      motivo: 'Uve appassite per circa 40 giorni e 12 mesi in tonneaux: un Valpolicella Superiore di buon corpo, vellutato e dal tannino delicato, pensato per arrosti, tagliate e formaggi.',
+      piatti: ['carne_rossa', 'grigliata', 'formaggi'],
+      occasioni: ['pranzo_domenica', 'cena_amici', 'grigliata', 'appuntamento'],
+      foto: FOTO['i-mostacci'],
+      denominazione: 'Valpolicella Classico Superiore DOC · Biologico',
+      vitigno: 'Corvina 60%, Corvinone 30%, Rondinella 10%',
+      viticoltura: 'Valpolicella Classica, terreni collinari di Purano a circa 400 m s.l.m., esposti a est. ' + PERGOLA + SESTO,
+      vinificazione: 'Vendemmia tardiva con selezione dei grappoli in plateau e appassimento di circa 40 giorni. Fermentazione in acciaio per due settimane a 18°C, con rimontaggi e délestage. Circa 12 mesi in tonneaux da 500 litri di rovere francese delle foreste di Allier, poi 3 mesi in bottiglia.',
+      descrizione: 'Colore rosso rubino pieno. Profumo intenso con sentori di amarena e note di piccoli frutti di sottobosco. Buon corpo, morbido e vellutato, con un tannino delicato.',
+      abbinamentoCantina: 'Arrosti, tagliate di manzo e formaggi.',
+      servizio: '18°C',
+      gradazione: '13,5% vol.'
+    },
+    {
+      nome: 'IL GABAI',
+      tipo: 'rosso',
+      prezzo: 22,
+      formato: '0,75 L',
+      formati: ['0,75 L: 22 €', '1,5 L: 60 €'],
+      aroma: 'pepe nero, tabacco, spezie',
+      motivo: "Rifermentato sulle vinacce dell'Amarone e affinato 18 mesi in tonneaux: morbido, ricco di corpo e speziato. Per la cantina è perfetto con carni rosse, formaggi stagionati e risotto all'Amarone.",
+      piatti: ['carne_rossa', 'formaggi', 'grigliata', 'primi'],
+      occasioni: ['cena_amici', 'pranzo_domenica', 'appuntamento', 'regalo', 'grigliata'],
+      foto: FOTO['il-gabai'],
+      denominazione: 'Valpolicella Ripasso Classico Superiore DOC · Biologico',
+      vitigno: 'Corvina 35%, Corvinone 35%, Rondinella 25%, Molinara 5%',
+      viticoltura: 'Valpolicella Classica, uve della vallata di Purano su terreni principalmente calcarei. ' + PERGOLA + SESTO,
+      vinificazione: "Rifermentazione del Valpolicella Classico della stessa annata sulle vinacce dell'Amarone, da cui estrae colore e corpo. Pulizia del vino e invecchiamento per circa 18 mesi in tonneaux da 500 litri di rovere francese delle foreste di Allier.",
+      descrizione: 'Colore rosso pieno granato. Profumo intenso con toni speziati di pepe nero e tabacco. Sapore morbido e vellutato, ricco di corpo, con un tannino delicato.',
+      abbinamentoCantina: "Tutte le carni rosse e i formaggi stagionati. Perfetto con il risotto all'Amarone.",
+      servizio: '18°C',
+      gradazione: '14,5% vol.'
+    },
+    {
+      nome: 'ANTRUM',
+      tipo: 'rosso',
+      prezzo: 25,
+      formato: '0,75 L',
+      aroma: 'spezie, liquirizia',
+      motivo: 'Uve del Monte Tenda appassite per circa 100 giorni e 24 mesi in rovere: intenso, speziato e di bel corpo, per tagliate, brasati e cacciagione oppure da solo, come vino da meditazione.',
+      piatti: ['carne_rossa', 'grigliata'],
+      occasioni: ['appuntamento', 'regalo', 'cena_amici', 'divano'],
+      foto: FOTO['antrum'],
+      denominazione: 'Rosso Verona IGT · Biologico',
+      vitigno: 'Corvina 70%, Corvinone 20%, Rondinella 10%',
+      viticoltura: 'Valpolicella Classica, uve del Monte Tenda su terreni calcarei. ' + PERGOLA + SESTO,
+      vinificazione: "Selezione delle uve migliori, dai grappoli più spargoli ed esposti al sole. Appassimento in cassette da 6 kg per circa 100 giorni, con una perdita di peso dell'acino di circa il 40%. Fermentazione iniziata in acciaio a 18°C e conclusa in tini di legno a 10-15°C. Affinamento di 24 mesi in botti di rovere da 225 litri e di 6 mesi in bottiglia.",
+      descrizione: 'Colore rosso molto intenso, tendente al granato. Profumo complesso con note speziate e sentori di liquirizia. Sapore intenso, con un bel corpo e un tannino in evoluzione.',
+      abbinamentoCantina: 'Tagliate di manzo, brasati e cacciagione. Anche da solo, come vino da meditazione.',
+      servizio: '18°C',
+      gradazione: '15,5% vol.'
+    },
+    {
+      nome: 'AMARONE RISERVA 2020',
+      tipo: 'rosso',
+      prezzo: 55,
+      formato: '0,75 L',
+      formati: ['0,75 L: 55 €', '1,5 L: 120 €', '3 L: 250 €'],
+      aroma: 'prugna, amarena, sottobosco, note balsamiche, cioccolato, tabacco, caffè',
+      motivo: 'Prodotto solo nelle annate migliori e affinato 48 mesi in botte grande: morbido e vellutato, con note di cioccolato, tabacco e caffè. Per carni importanti, formaggi stagionati o da solo.',
+      piatti: ['carne_rossa', 'grigliata', 'formaggi', 'primi'],
+      occasioni: ['regalo', 'appuntamento', 'pranzo_domenica', 'cena_amici'],
+      foto: FOTO['amarone-riserva'],
+      denominazione: 'Amarone della Valpolicella Classico Riserva DOCG · Biologico',
+      vitigno: 'Corvina 70%, Corvinone 20%, Rondinella 10%',
+      annataListino: '2020',
+      viticoltura: 'Valpolicella Classica, terreni calcareo-argillosi e tufacei che danno freschezza ed eleganza. ' + PERGOLA,
+      vinificazione: "Selezione dei grappoli migliori, i più spargoli ed esposti al sole, appassiti in cassette per circa 3 mesi con una perdita di peso dell'acino di circa il 40%. Pigiatura a gennaio in vasi di acciaio, fermentazione a 18°C in circa 25 giorni. Affinamento di 48 mesi in botti di rovere francese da 20 hl. Prodotto solo nelle annate migliori.",
+      descrizione: "Colore rosso molto intenso. Profumo complesso con note aromatiche, balsamiche e speziate, sentori di prugna, amarena e piccoli frutti del sottobosco. Sapore morbido e vellutato, note di cioccolato, tabacco e caffè, ricco di corpo con un tannino delicato ed elegante. Con l'invecchiamento evolve molto negli aromi e nella struttura.",
+      abbinamentoCantina: "Tagliate di manzo, cacciagione, carne grigliata e formaggi stagionati. Con il risotto con il tastasal o all'Amarone. Anche da meditazione.",
+      servizio: '18°C',
+      gradazione: '17% vol.'
+    },
+    {
+      nome: 'I MONTI',
+      tipo: 'dolce',
+      prezzo: 30,
+      formato: '0,5 L',
+      aroma: 'viola, prugna, ciliegia sciroppata, vaniglia, cacao, spezie',
+      motivo: 'Recioto da uve appassite per circa 5 mesi, dolce, fragrante e intenso, con profumi di viola, frutta sciroppata e cacao: per dolci al cioccolato, pasta secca e formaggi stagionati.',
+      piatti: ['dolce', 'dessert', 'formaggi'],
+      occasioni: ['regalo', 'pranzo_domenica', 'appuntamento', 'divano', 'cena_amici', 'festa'],
+      foto: FOTO['i-monti'],
+      denominazione: 'Recioto della Valpolicella Classico DOCG · Biologico',
+      vitigno: 'Corvina e Corvinone 70%, Rondinella 25%, Rebo 5%',
+      viticoltura: 'Uve da terreni argillosi e calcarei della vallata di Marano di Valpolicella. ' + PERGOLA + SESTO,
+      vinificazione: "Selezione dei grappoli migliori e appassimento di circa 5 mesi. In febbraio l'uva viene pigiata e diraspata, poi macera per oltre 40 giorni a basse temperature. La fermentazione viene interrotta separando il mosto dalle vinacce; ripetuti travasi mantengono un residuo zuccherino di circa il 10%. Affinamento di 6 mesi in acciaio e 3 mesi in bottiglia.",
+      descrizione: 'Colore rosso intenso con sfumature violacee. Profumo floreale di viola e di frutta sciroppata, prugna e ciliegia, con sentori speziati, vaniglia e cacao. Sapore dolce, fragrante, intenso ed elegante.',
+      abbinamentoCantina: 'Dolci al cioccolato e a pasta secca, formaggi stagionati di vario tipo.',
+      servizio: '16°C',
+      gradazione: '12,5% vol., con circa il 10% di zucchero residuo'
+    }
+  ];
+
+  var INDICE = {};
+  VINI.forEach(function (v) {
+    v.regione = 'Veneto'; v.paese = 'Italia';
+    v.premi = []; v.stato = '';
+    v.prezzoPubblico = v.prezzo;               // listino unico: evita il +22% del listino HO.RE.CA.
+    v.partner = CANTINA.id;
+    v.cantina = CANTINA.nome;
+    INDICE[v.nome] = v;
+  });
+
+  // Ingresso nel database generale: stesso array, stessa struttura, nessun duplicato.
+  if (typeof viniDatabase !== 'undefined' && viniDatabase && viniDatabase.push) {
+    var gia = {};
+    viniDatabase.forEach(function (v) { gia[v.nome] = 1; });
+    VINI.forEach(function (v) { if (!gia[v.nome]) viniDatabase.push(v); });
+  }
+
+  // Valorizzazione nei risultati: stessi pesi delle altre cantine (vedi pap-ranking).
+  window.FORWINE_PARTNER = window.FORWINE_PARTNER || {};
+  window.FORWINE_PARTNER[CANTINA.id] = window.FORWINE_PARTNER[CANTINA.id] || {
+    attivo: true, bonusPiatto: 0.55, bonusOccasione: 0.35, bonusPremi: 0.20,
+    bonusBase: 0.35, tetto: 1.10, maxValorizzati: 2
+  };
+
+  window.CMT = { cantina: CANTINA, vini: VINI, indice: INDICE,
+    is: function (v) { return !!(v && v.partner === CANTINA.id); } };
+})();
+</script>
     <script id="ses-foto">
     window.SES_FOTO = {
         "nec-vi-nec-ventis": "/img/sesi/nec-vi-nec-ventis.webp",
@@ -3143,7 +3181,7 @@
       if (count && typeof viniDatabase !== 'undefined') count.textContent = viniDatabase.length;
 
       function card(v, ruolo, top, fav) {
-        var wa = 'https://api.whatsapp.com/send?text=' + encodeURIComponent('🍷 ' + v.nome + ' (circa ' + v.prezzo + '€), trovato con FORWINE: ' + location.href.split('#')[0]);
+        var wa = 'https://api.whatsapp.com/send?text=' + encodeURIComponent('🍷 ' + v.nome + ' (' + fwCirca(v) + v.prezzo + '€), trovato con FORWINE: ' + location.href.split('#')[0]);
         return '<li class="fw-res' + (top ? ' top' : '') + '">' +
           '<button type="button" class="fw-heart" data-nome="' + esc(v.nome) + '" aria-label="Salva in cantina" style="color:' + (fav ? '#ff4757' : '#aaa') + '"><i class="' + (fav ? 'fa-solid' : 'fa-regular') + ' fa-heart"></i></button>' +
           (ruolo ? '<p class="fw-role">' + ruolo + '</p>' : '') +
@@ -3625,7 +3663,8 @@
           area: area,
           prezzo: typeof v.prezzo === 'number' ? v.prezzo : null,
           // il listino della cantina partner è IVA esclusa: per la fascia di prezzo si confronta IVA inclusa
-          prezzoFascia: typeof v.prezzo === 'number' ? (v.partner ? Math.round(v.prezzo * 122) / 100 : v.prezzo) : null,
+          prezzoFascia: typeof v.prezzo === 'number' ? (typeof v.prezzoPubblico === 'number' ? v.prezzoPubblico : v.partner ? Math.round(v.prezzo * 122) / 100 : v.prezzo) : null,
+          prezzoIvato: typeof v.prezzoPubblico === 'number',
           partner: !!v.partner,
           piatti: v.piatti || [], occasioni: v.occasioni || []
         };
@@ -4096,9 +4135,9 @@
           m.push({ peso: 1.4 + p.piatti, testo: 'Indicato per ' + elenca(tp.map(function (t) { return NOMI_TAG[t]; })) + '.' });
         }
         if (p._occasioni && p._occasioni.length) m.push({ peso: 1, testo: 'Pensato per ' + elenca(p._occasioni.map(function (t) { return NOMI_TAG[t]; })) + '.' });
-        if (P.budget && p.prezzo === 1 && a.prezzo !== null) m.push({ peso: 1.2, testo: a.partner
+        if (P.budget && p.prezzo === 1 && a.prezzo !== null) m.push({ peso: 1.2, testo: a.partner && !a.prezzoIvato
           ? 'Listino cantina ' + euro(a.prezzo) + ' IVA esclusa: anche con l’IVA resta nella tua fascia.'
-          : 'Prezzo indicativo ' + euro(a.prezzo) + ', dentro la tua fascia.' });
+          : (a.partner ? 'Listino cantina ' : 'Prezzo indicativo ') + euro(a.prezzo) + ', dentro la tua fascia.' });
         if (p.avventura >= 0.99) m.push({ peso: 1.1, testo: a.sperimentale ? 'Un vino fuori dagli schemi, come piace a te.' : 'Una denominazione classica, un riferimento sicuro.' });
         if (p.area === 1 && r.v.regione) m.push({ peso: 0.9, testo: 'Viene dall’area che hai scelto: ' + r.v.regione + '.' });
         return m.sort(function (x, y) { return y.peso - x.peso; }).filter(function (x) { return !(senzaTipo && x.tipo); })
@@ -4301,7 +4340,7 @@
       /* ---------- Risultato ---------- */
       function prezzo(v) {
         if (typeof v.prezzo !== 'number') return '';
-        return M.euro(v.prezzo) + (v.partner ? ' IVA esclusa' : '');
+        return M.euro(v.prezzo) + (v.partner && typeof v.prezzoPubblico !== 'number' ? ' IVA esclusa' : '');
       }
       function meta(v) {
         return [M.NOMI_TIPI[v.tipo] || v.tipo, v.regione || v.paese, prezzo(v)].filter(Boolean).map(esc).join(' · ');
@@ -4617,7 +4656,7 @@
             <li><a href="/wine-dna" onclick="return fwFooterApri(event, 'dna');"><span class="fwf-link-t">Wine DNA</span><span class="fwf-link-d">Il tuo profilo enologico</span></a></li>
             <li><a href="#fw-gusto" onclick="return fwFooterApri(event, 'cantina');"><span class="fwf-link-t">La mia cantina</span><span class="fwf-link-d">I vini salvati col cuore</span></a></li>
             <li><a href="#fw-gusto" onclick="return fwFooterApri(event, 'consigli');"><span class="fwf-link-t">I tuoi consigli</span><span class="fwf-link-d">Suggerimenti sui tuoi gusti</span></a></li>
-            <li><a href="/cantine-partner" onclick="return window.cpApriDaFooter ? window.cpApriDaFooter(event) : true;"><span class="fwf-link-t">Cantine partner</span><span class="fwf-link-d">Poggio al Pino e Cantina SeSì</span></a></li>
+            <li><a href="/cantine-partner" onclick="return window.cpApriDaFooter ? window.cpApriDaFooter(event) : true;"><span class="fwf-link-t">Cantine partner</span><span class="fwf-link-d">Poggio al Pino, SeSì e Cà Matta</span></a></li>
           </ul>
         </nav>
 
@@ -4645,8 +4684,8 @@
             <li><a href="/chi-siamo" onclick="if (window.fwApriChiSono) { window.fwApriChiSono(); return false; } return true;">Chi siamo</a></li>
             <li><a href="#faq" onclick="return fwFooterApri(event, 'faq');">Domande frequenti</a></li>
             <li><a href="mailto:forwine.app@gmail.com">Contatti</a></li>
-            <li><a href="./privacy.html">Privacy Policy</a></li>
-            <li><a href="./cookie.html">Cookie Policy</a></li>
+            <li><a href="/privacy.html">Privacy Policy</a></li>
+            <li><a href="/cookie.html">Cookie Policy</a></li>
             <li><button type="button" onclick="if (typeof window.apriPreferenzeCookie === 'function') window.apriPreferenzeCookie(); else console.warn('Preferenze cookie non disponibili');">Rivedi le tue scelte sui cookie</button></li>
           </ul>
         </nav>
@@ -5854,37 +5893,36 @@
          Tre canali, indipendenti fra loro. Si accendono da qui.
          ============================================================================ -->
     <script id="pap-tracking">
-    window.FORWINE_TRACKING = {
+/* Misurazione delle richieste, UNICA per tutte le cantine su WhatsApp (Poggio al Pino e Cà Matta).
+   Cosa si misura: chi preme «Invia richiesta su WhatsApp». Se poi l'ordine si conclude lo sa solo la
+   cantina: per questo ogni richiesta porta un codice (FW-PP-… Poggio al Pino, FW-CM-… Cà Matta) che la
+   cantina vede nel messaggio e che arriva anche a te nella notifica. */
+window.FORWINE_TRACKING = {
 
-      // 1 · Google Analytics — usa il GA4 già presente sul sito (G-PFB19F8632).
-      //     Funziona solo dopo che l'utente ha accettato i cookie: conta meno
-      //     del reale, ma non costa nulla e lo vedi in GA4 → Eventi.
-      ga: true,
+  // 1 · Google Analytics, solo dopo il consenso ai cookie.
+  ga: true,
 
-      // 2 · Notifica a te — incolla qui l'indirizzo dell'app Google Apps Script
-      //     (istruzioni nel file notifica-richieste.gs).
-      //     Finché resta vuoto NON viene inviato nulla a nessuno.
-      endpoint: '',
+  // 2 · Foglio Google tramite Apps Script. Vuoto = nessun invio.
+  endpoint: '',
 
-      // 3 · Registro locale sul dispositivo, utile per le tue prove.
-      //     Da console: FORWINE_RICHIESTE()
-      locale: true,
+  // 3 · Registro sul dispositivo, utile per le prove. Da console: FORWINE_RICHIESTE()
+  locale: true,
 
-      // 4 · Notifica sul TUO telefono con l'app gratuita «ntfy» (iPhone e Android).
-      //     Nell'app: tocca «+», scrivi il nome del canale (sta in api/avviso.js), «Iscriviti».
-      //     Chi conosce questo nome può leggere le notifiche: non pubblicarlo altrove.
-      //     Per spegnere le notifiche lascia ntfy: ''
-      //     ntfy.sh rifiuta gli avvisi mandati dalle pagine web: li gira al canale la funzione
-      //     api/avviso.js del progetto Vercel forwine-demo-cantine (che accetta solo i nostri siti).
-      ntfy: 'https://forwine-demo-cantine.vercel.app/api/avviso',
+  // 4 · Notifica sul telefono con l'app gratuita «ntfy»: è lo stesso canale già usato per Poggio al Pino,
+  //     quindi non serve iscriversi di nuovo. Il titolo dice codice e cantina.
+  //     ntfy.sh rifiuta gli avvisi mandati dalle pagine web: li riceve api/avviso.js del progetto Vercel
+  //     forwine-demo-cantine (accetta solo i nostri siti), che li gira al canale. Non eliminare quel progetto.
+  //     Il nome del canale sta lì. Per spegnere: ntfy: ''
+  ntfy: 'https://forwine-demo-cantine.vercel.app/api/avviso',
 
-      // 5 · Dopo qualche giorno, quando il cliente torna su FORWINE dallo stesso
-      //     telefono o computer, gli si chiede se il vino è arrivato.
-      //     La risposta arriva a te con il codice della richiesta.
-      verifica: true,
-      giorniVerifica: 5
-    };
-    </script>
+  // Scritto davanti al titolo delle notifiche: sul sito vero resta vuoto.
+  prefisso: '',
+
+  // 5 · Dopo qualche giorno, quando il cliente torna, gli si chiede se il vino è arrivato.
+  verifica: true,
+  giorniVerifica: 5
+};
+</script>
 
     <!-- ============================================================================
          CANTINA PARTNER · POGGIO AL PINO 1872 — Interfaccia
@@ -5894,741 +5932,796 @@
          da «La Tavola» e «F for Restaurant».
          ============================================================================ -->
     <script id="pap-ui">
-    (function () {
-      'use strict';
-      if (!window.PAP) return;
+/* ============================================================================
+   FORWINE · RICHIESTE ALLE CANTINE PARTNER SU WHATSAPP (sistema unico)
+   Nasce dall'interfaccia di Poggio al Pino e ora serve tutte le cantine del
+   modello «richiesta su WhatsApp»: Poggio al Pino e Cà Matta. Cantina SeSì resta
+   sul modello «vai al sito» (ses-ui + FORWINE_LINK).
+   Per tutte: stesse schede, un solo pannello «La tua richiesta», un messaggio e
+   un codice per cantina, notifica ntfy sullo stesso canale e, dopo qualche
+   giorno, la domanda «il vino è arrivato?». Le impostazioni sono in FORWINE_TRACKING.
+   Le classi e gli attributi pap-* sono quelli storici, condivisi da tutte.
+   ============================================================================ */
+(function () {
+  'use strict';
 
-      var PAP = window.PAP, C = PAP.cantina;
-      var SEC = 'sezione-poggio', HASH = '#poggio-al-pino', LS = 'forwine_poggio_carrello';
-      var $ = function (id) { return document.getElementById(id); };
-      var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-      var track = function (n, p) { try { if (window.fwTrack) window.fwTrack(n, p || {}); } catch (e) {} };
-      var eur = function (n) { return Number(n).toFixed(2).replace('.', ',') + ' €'; };
+  /* ===================== le cantine servite ===============================
+     Per aggiungerne una basta una riga qui (e i suoi dati, come window.PAP).
+     `sigla` finisce nel codice della richiesta: FW-PP-… Poggio, FW-CM-… Cà Matta. */
+  var CANTINE = [
+    { dati: window.PAP, sigla: 'PP', sezione: 'sezione-poggio', griglia: 'pap-grid', condizioni: 'pap-condizioni',
+      apri: 'apriPoggioAlPino', percorso: '/cantina-poggio-al-pino', hash: '#poggio-al-pino', foto: 'PAP_FOTO', attrFoto: 'data-pap-img' },
+    { dati: window.CMT, sigla: 'CM', sezione: 'sezione-camatta', griglia: 'cmt-grid', condizioni: 'cmt-condizioni',
+      apri: 'apriCantinaCamatta', percorso: '/cantina-ca-matta', hash: '#cantina-ca-matta', foto: 'CMT_FOTO', attrFoto: 'data-cmt-img' }
+  ].filter(function (k) { return k.dati && k.dati.vini; });
+  if (!CANTINE.length) return;
 
-      /* ===================== fotografia originale della bottiglia ============ */
-      function fallbackSvg(v) {
-        try { return window.fwBottiglia ? window.fwBottiglia(v) : ''; } catch (e) { return ''; }
+  var PER_ID = {}, INDICE = {};
+  CANTINE.forEach(function (k) {
+    k.C = k.dati.cantina; k.id = k.C.id; PER_ID[k.id] = k;
+    k.dati.vini.forEach(function (v) { INDICE[v.nome] = v; });
+  });
+  var diVino = function (v) { return PER_ID[v.partner]; };
+  var cantinaDi = function (v) { return diVino(v).C; };
+  var LS = 'forwine_richiesta_carrello';
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var track = function (n, p) { try { if (window.fwTrack) window.fwTrack(n, p || {}); } catch (e) {} };
+  var eur = function (n) { return Number(n).toFixed(2).replace('.', ',') + ' €'; };
+
+  /* ===================== fotografia originale della bottiglia ============ */
+  function fallbackSvg(v) {
+    try { return window.fwBottiglia ? window.fwBottiglia(v) : ''; } catch (e) { return ''; }
+  }
+  function fotoHTML(v, cls) {
+    if (!v.foto) return fallbackSvg(v);
+    return '<img class="pap-foto' + (cls ? ' ' + cls : '') + '" src="' + esc(v.foto) + '" alt="Bottiglia di ' +
+      esc(v.nome) + ', ' + esc(cantinaDi(v).nome) + '" loading="lazy" decoding="async" ' +
+      'onerror="window.PAP_UI&amp;&amp;window.PAP_UI.senzaFoto(this)">';
+  }
+
+  /* ===================== scheda tecnica =================================== */
+  function riga(dt, dd) {
+    return dd ? '<div class="r"><dt>' + esc(dt) + '</dt><dd>' + esc(dd) + '</dd></div>' : '';
+  }
+  function rigaLista(dt, arr) {
+    if (!arr || !arr.length) return '';
+    return '<div class="r"><dt>' + esc(dt) + '</dt><dd>' + arr.map(esc).join('<br>') + '</dd></div>';
+  }
+  function premiHTML(v) {
+    if (!v.premi || !v.premi.length) return '';
+    return '<ul class="pap-premi">' + v.premi.map(function (p) {
+      return '<li>' + esc(p) + '</li>';
+    }).join('') + '</ul>';
+  }
+  // Ogni cantina ha un solo prezzo per vino, quello per i privati: si mostra com'è, con la nota
+  // «notaListino» della cantina (IVA, spedizione). Niente IVA aggiunta e niente prezzi HO.RE.CA.
+  function aListino(v) { return !!v && !v.prezzoSuRichiesta && typeof v.prezzo === 'number'; }
+  function notaUnica(v) { return cantinaDi(v).notaListino || ''; }
+  function formato(v) { return v.formato || '750 mL'; }
+  function prezzoTesto(v) {
+    if (!aListino(v)) return 'Prezzo su richiesta alla cantina';
+    return eur(v.prezzo) + ', bottiglia da ' + formato(v);
+  }
+  function prezzoHTML(v, breve) {
+    if (!aListino(v))
+      return '<strong>Prezzo su richiesta</strong><span class="pap-prezzo-n">Etichetta senza prezzo comunicato dalla cantina</span>';
+    return '<strong>' + eur(v.prezzo) + '</strong><span class="pap-prezzo-n">' + (breve ? '' : formato(v) + ', ') + esc(notaUnica(v)) + '</span>' +
+      (v.formati && !breve ? '<span class="pap-prezzo-n">Altri formati: ' + esc(v.formati.slice(1).join(', ')) + '</span>' : '');
+  }
+  // 'si' = acquistabile · 'richiesta' = annata in produzione, si chiede la disponibilità · 'no' = esaurito
+  // Per segnare un vino esaurito aggiungi «esaurito: true» nella sua scheda.
+  function disponibilita(v) {
+    if (v.esaurito === true) return 'no';
+    if (/in produzione/i.test(v.stato || '')) return 'richiesta';
+    return 'si';
+  }
+  function statoTesto(v) {
+    var s = v.stato || '';
+    if (v.esaurito === true) return 'Esaurito: al momento non acquistabile';
+    if (/esaurit|sold out/i.test(s) && v.annataListino && s.indexOf(v.annataListino) < 0) {
+      var vecchia = (s.match(/\d{4}/) || [''])[0];
+      return 'Disponibile l\u2019annata ' + v.annataListino + (vecchia ? ' · la ' + vecchia + ' è esaurita' : '');
+    }
+    if (/in produzione/i.test(s)) return 'Annata ' + (v.annataListino || '') + ' in produzione: chiedi alla cantina quando sarà disponibile';
+    return s;
+  }
+  function etichettaAcquisto(v) { return disponibilita(v) === 'richiesta' ? 'Chiedi disponibilità' : 'Acquista'; }
+  function pulsanteAcquisto(v) {
+    if (disponibilita(v) === 'no')
+      return '<button type="button" class="pap-buy is-off" disabled aria-disabled="true">Esaurito</button>';
+    var q = qta(v.nome);
+    return '<button type="button" class="pap-buy' + (q ? ' is-in' : '') + '" data-pap-add="' + esc(v.nome) + '" data-pap-label="' + etichettaAcquisto(v) + '">' +
+      '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i>' + (q ? 'Nella richiesta' : etichettaAcquisto(v)) + '</button>';
+  }
+  function infoAcquistoHTML(C) {
+    var V = C.vendita || {};
+    var r = function (t, d) { return d ? '<li><b>' + t + '</b> ' + esc(d) + '</li>' : ''; };
+    return '<div class="pap-info"><p class="pap-info-t">Prima di inviare la richiesta</p><ul>' +
+      r('Chi vende:', C.ragioneSociale + ', ' + C.sede + '. FORWINE non incassa e non spedisce.') +
+      (V.quantita || V.spedizione || V.consegna || V.pagamento
+        ? r('Quantità:', V.quantita) + r('Spedizione:', V.spedizione) + r('Tempi:', V.consegna) + r('Pagamento:', V.pagamento)
+        : r('Da chiedere alla cantina:', (C.notaListino ? '' : 'prezzo, ') + 'quantità minima, spedizione, tempi e pagamento.')) +
+      r('Resi e bottiglie danneggiate:', V.reso || 'chiedi le condizioni alla cantina prima di confermare l\u2019ordine.') +
+      '</ul></div>';
+  }
+  function schedaHTML(v) {
+    var corpo = '', C = cantinaDi(v);
+    if (v.senzaScheda) {
+      corpo = '<p class="pap-src">Per questa etichetta la cantina non ha fornito una scheda tecnica né una fotografia della bottiglia: qui sono riportati solo i dati presenti nel ' + esc(C.listino) + '.</p>';
+    }
+    var dl = '<dl class="pap-dl">' +
+      riga('Denominazione', v.denominazione) +
+      riga('Vitigni', v.vitigno) +
+      riga('Annata a listino', v.annataListino) +
+      riga('Viticoltura', v.viticoltura) +
+      riga('Vinificazione', v.vinificazione) +
+      riga('Profilo organolettico', v.descrizione) +
+      riga('Gradazione', v.gradazione) +
+      riga('Temperatura di servizio', v.servizio) +
+      riga('Abbinamenti della cantina', v.abbinamentoCantina) +
+      riga('Periodo di godibilità', v.godibilita) +
+      rigaLista('Storico annate', v.annate) +
+      rigaLista('Formati e prezzi', v.formati) +
+      riga('Abbinamenti FORWINE', (v.piatti || []).map(function (p) {
+        return ({ carne_rossa: 'carne rossa', carne_bianca: 'carne bianca', pesce: 'pesce magro e frutti di mare', pesce_grasso: 'pesce grasso', primi: 'primi piatti', pizza: 'pizza', formaggi: 'formaggi', dolce: 'dolci', dessert: 'dolci', etnico: 'cucina etnica', vegan: 'piatti vegetariani', grigliata: 'grigliate' })[p] || p.replace(/_/g, ' ');
+      }).filter(function (x, i, a) { return a.indexOf(x) === i; }).join(', ')) +
+      '</dl>';
+    return '<details class="pap-scheda"><summary>Scheda tecnica della cantina</summary>' +
+      corpo + dl +
+      '<p class="pap-src">Fonte: schede tecniche e ' + esc(C.listino) + ' di ' + esc(C.ragioneSociale) + ', ' + esc(C.sede) + '. Gli abbinamenti sono la classificazione editoriale di FORWINE.</p>' +
+      '</details>';
+  }
+
+  /* ===================== carrello ========================================= */
+  var carrello = [];
+  // Prima esisteva solo Poggio al Pino: se c'è una sua richiesta in sospeso, si riprende da lì.
+  try { carrello = JSON.parse(localStorage.getItem(LS) || localStorage.getItem('forwine_poggio_carrello') || '[]') || []; } catch (e) { carrello = []; }
+  carrello = carrello.filter(function (r) { return r && INDICE[r.nome] && r.q > 0; });
+
+  function salva() { try { localStorage.setItem(LS, JSON.stringify(carrello)); } catch (e) {} }
+  function qta(nome) { var r = carrello.filter(function (x) { return x.nome === nome; })[0]; return r ? r.q : 0; }
+  // righe della richiesta: tutte, o solo quelle di una cantina
+  function righe(k) { return k ? carrello.filter(function (r) { return INDICE[r.nome].partner === k.id; }) : carrello; }
+  function bottiglie(k) { return righe(k).reduce(function (s, r) { return s + r.q; }, 0); }
+  function cantineScelte() { return CANTINE.filter(function (k) { return righe(k).length; }); }
+  function tuttiPrezzati(k) { return righe(k).every(function (r) { return aListino(INDICE[r.nome]); }); }
+  function totaleDi(k) { return righe(k).reduce(function (s, r) { return s + INDICE[r.nome].prezzo * r.q; }, 0); }
+  function setQta(nome, q) {
+    if (!INDICE[nome]) return;
+    q = Math.max(0, Math.min(999, q | 0));
+    var i = -1; carrello.forEach(function (x, k) { if (x.nome === nome) i = k; });
+    if (q === 0) { if (i > -1) carrello.splice(i, 1); }
+    else if (i > -1) carrello[i].q = q;
+    else carrello.push({ nome: nome, q: q });
+    salva(); disegnaTutto();
+  }
+
+  /* ===================== misurazione delle richieste ======================
+     Un codice per richiesta: finisce nel messaggio, così la cantina può
+     dirti quali richieste sono diventate ordini. È l'unico modo onesto di
+     collegare il sito alle vendite vere, che avvengono su WhatsApp.      */
+  var CONF = window.FORWINE_TRACKING || {};
+  var LS_CODICE = 'forwine_richiesta_codici', LS_LOG = 'forwine_richieste';
+  function leggi(chiave, vuoto) { try { return JSON.parse(localStorage.getItem(chiave)) || vuoto; } catch (e) { return vuoto; } }
+  function scrivi(chiave, x) { try { localStorage.setItem(chiave, JSON.stringify(x)); } catch (e) {} }
+
+  // Un codice per cantina, sempre lo stesso finché la richiesta non parte
+  var codici = leggi(LS_CODICE, {});
+  function codiceRichiesta(k) {
+    if (!codici[k.id]) {
+      codici[k.id] = 'FW-' + k.sigla + '-' + (Date.now().toString(36).slice(-3) + Math.random().toString(36).slice(2, 5)).toUpperCase();
+      scrivi(LS_CODICE, codici);
+    }
+    return codici[k.id];
+  }
+
+  function registra(dati) {
+    // a · Google Analytics (il GA4 già sul sito, solo con consenso)
+    if (CONF.ga !== false) track('pap_whatsapp_order', {
+      cantina: dati.cantina, codice: dati.codice, etichette: dati.etichette,
+      bottiglie: dati.bottiglie, valore: dati.valore
+    });
+
+    // b · registro locale, solo su questo dispositivo
+    if (CONF.locale !== false) {
+      var log = leggi(LS_LOG, []);
+      log.push(dati); scrivi(LS_LOG, log.slice(-200));
+    }
+
+    // c · notifica a te, se hai configurato l'indirizzo.
+    //     Viaggiano solo questi dati: niente nomi, email, cookie o profilazione.
+    if (CONF.endpoint) {
+      try {
+        var corpo = JSON.stringify(dati);
+        if (navigator.sendBeacon) navigator.sendBeacon(CONF.endpoint, new Blob([corpo], { type: 'text/plain;charset=UTF-8' }));
+        else fetch(CONF.endpoint, { method: 'POST', body: corpo, mode: 'no-cors', keepalive: true });
+      } catch (e) {}
+    }
+
+    // d · notifica sul tuo telefono (ntfy); se è lo stesso carrello appena rimandato, lo dice
+    var prima = leggiVerifiche().filter(function (r) { return r.vini === dati.vini && Date.now() - r.t < 30 * 60000; }).slice(-1)[0];
+    var ripetuta = prima ? prima.codice : '';
+    notifica((ripetuta ? 'Rimandata ' : 'Richiesta ') + dati.codice + ' · ' + PER_ID[dati.cantina].C.nomeBreve,
+      (ripetuta ? 'Stesso carrello di ' + ripetuta + ', inviato di nuovo: conta come una sola richiesta.\n' : '') +
+      dati.bottiglie + (dati.bottiglie === 1 ? ' bottiglia' : ' bottiglie') +
+      (dati.valore ? ' · ' + eur(dati.valore) + ' (' + PER_ID[dati.cantina].C.notaListino + ')' : '') + '\n' +
+      dati.vini + '\n' + dataBreve(dati.data) + (dati.pagina ? ' · ' + dati.pagina : '') + '\n' +
+      'Il cliente ha aperto WhatsApp con il messaggio per la cantina.', 'wine_glass');
+
+    // e · fra qualche giorno chiederemo al cliente se il vino è arrivato
+    if (CONF.verifica !== false) ricordaPerVerifica(dati);
+
+    // il prossimo ordine avrà un codice nuovo
+    delete codici[dati.cantina]; scrivi(LS_CODICE, codici);
+  }
+
+  /* ===================== notifica a te e verifica col cliente ==============
+     Metodo «casareccio» in tre pezzi:
+     1. ogni richiesta ha un codice FW-…, scritto nel messaggio alla cantina;
+     2. a ogni richiesta ti arriva una notifica sul telefono, con lo stesso codice;
+     3. qualche giorno dopo il cliente, se torna sul sito dallo stesso dispositivo,
+        risponde con un tocco «arrivato / non ancora / non ho ordinato».
+     Confrontando i codici con quelli che la cantina ti dichiara come spediti
+     sai quali richieste sono diventate vendite. Nessun dato personale:
+     niente nomi, numeri di telefono o indirizzi.                             */
+  var LS_VERIFICA = 'forwine_richiesta_verifica', GIORNO = 86400000;
+  function dataBreve(iso) {
+    try { var d = new Date(iso); return d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long' }) + ', ' + d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; }
+  }
+  function notifica(titolo, testo, tag) {
+    if (!CONF.ntfy || (window.fwConsenso && !window.fwConsenso('statistiche'))) return;
+    try {
+      var url = CONF.ntfy + (CONF.ntfy.indexOf('?') > -1 ? '&' : '?') + 'title=' + encodeURIComponent((CONF.prefisso || '') + titolo) + (tag ? '&tags=' + encodeURIComponent(tag) : '');
+      var inviato = false;
+      if (navigator.sendBeacon) inviato = navigator.sendBeacon(url, new Blob([testo], { type: 'text/plain;charset=UTF-8' }));
+      if (!inviato && window.fetch) fetch(url, { method: 'POST', body: testo, mode: 'no-cors', keepalive: true });
+    } catch (e) {}
+  }
+  function leggiVerifiche() { return leggi(LS_VERIFICA, null) || leggi('forwine_poggio_verifica', []); }
+  function scriviVerifiche(l) { scrivi(LS_VERIFICA, l.slice(-10)); }
+  function ricordaPerVerifica(dati) {
+    var l = leggiVerifiche(), ora = Date.now(), giorni = Math.max(1, Number(CONF.giorniVerifica) || 5);
+    // stesso carrello rimandato entro mezz'ora: una sola domanda, con il codice più recente
+    l = l.filter(function (r) { return !(r.vini === dati.vini && ora - r.t < 30 * 60000); });
+    l.push({ cantina: dati.cantina, codice: dati.codice, t: ora, vini: dati.vini, bottiglie: dati.bottiglie, stato: 'attesa', domande: 0, rinvii: 0, prossima: ora + giorni * GIORNO });
+    scriviVerifiche(l);
+  }
+  function daChiedere() {
+    var ora = Date.now();
+    return leggiVerifiche().filter(function (r) { return r.stato === 'attesa' && r.prossima <= ora; })[0] || null;
+  }
+  var vbox = null;
+  function chiudiVerifica() { if (vbox) { vbox.classList.remove('on'); var b = vbox; setTimeout(function () { if (b.parentNode) b.parentNode.removeChild(b); }, 300); vbox = null; } }
+  function aggiorna(codice, fn) {
+    var l = leggiVerifiche();
+    l.forEach(function (r) { if (r.codice === codice) fn(r); });
+    scriviVerifiche(l);
+  }
+  function rispondiVerifica(r, risposta) {
+    var giorni = Math.round((Date.now() - r.t) / GIORNO);
+    var di = ' · ' + (PER_ID[r.cantina] || CANTINE[0]).C.nomeBreve;
+    var testi = {
+      arrivato: ['Arrivato · ' + r.codice + di, 'white_check_mark', 'Il cliente conferma che il vino è arrivato'],
+      non_ancora: ['Non ancora arrivato · ' + r.codice + di, 'hourglass', 'Il cliente dice che il vino non è ancora arrivato'],
+      non_ordinato: ['Nessun ordine · ' + r.codice + di, 'x', 'Il cliente dice che alla fine non ha ordinato']
+    }[risposta];
+    notifica(testi[0], testi[2] + ', ' + giorni + (giorni === 1 ? ' giorno' : ' giorni') + ' dopo la richiesta.\n' + r.vini, testi[1]);
+    track('pap_verifica', { risposta: risposta, codice: r.codice, giorni: giorni });
+    aggiorna(r.codice, function (x) {
+      x.domande++; x.risposta = risposta; x.quando = Date.now();
+      if (risposta === 'non_ancora' && x.domande < 3) x.prossima = Date.now() + 4 * GIORNO;
+      else x.stato = 'chiusa';
+    });
+    vbox.querySelector('.pap-ver-corpo').innerHTML = '<p class="pap-ver-grazie">' +
+      (risposta === 'arrivato' ? 'Grazie! Buona bevuta.' : risposta === 'non_ancora' ? 'Grazie, te lo richiederemo fra qualche giorno.' : 'Grazie per avercelo detto.') + '</p>';
+    setTimeout(chiudiVerifica, 2600);
+  }
+  function mostraVerifica() {
+    var r = daChiedere(); if (!r || vbox) return;
+    // non sovrapporsi al banner dei cookie, al carrello aperto o ad altre finestre
+    var ingombro = document.querySelector('.klaro .cookie-notice, .pap-cart.on, #modal-dna[style*="flex"], #modal-auth[style*="flex"]');
+    if (ingombro && ingombro.offsetParent !== null) { setTimeout(mostraVerifica, 8000); return; }
+    vbox = document.createElement('aside');
+    vbox.className = 'pap-ver'; vbox.setAttribute('role', 'dialog'); vbox.setAttribute('aria-labelledby', 'pap-ver-t');
+    if (document.querySelector('.pap-fab.on')) vbox.classList.add('alto');
+    vbox.innerHTML = '<button type="button" class="pap-ver-x" aria-label="Chiedimelo più tardi">&times;</button>' +
+      '<p class="pap-ver-k">' + esc((PER_ID[r.cantina] || CANTINE[0]).C.nomeBreve) + ' · richiesta ' + esc(r.codice) + ' del ' + esc(new Date(r.t).toLocaleDateString('it-IT', { day: 'numeric', month: 'long' })) + '</p>' +
+      '<div class="pap-ver-corpo"><p class="pap-ver-t" id="pap-ver-t">Il vino è arrivato?</p>' +
+      '<p class="pap-ver-s">Ci aiuta a capire come lavora la cantina partner. Un tocco, nessun dato personale.</p>' +
+      '<div class="pap-ver-b"><button type="button" data-ver="arrivato">Sì, è arrivato</button>' +
+      '<button type="button" data-ver="non_ancora">Non ancora</button>' +
+      '<button type="button" data-ver="non_ordinato">Non ho ordinato</button></div></div>';
+    document.body.appendChild(vbox);
+    requestAnimationFrame(function () { if (vbox) vbox.classList.add('on'); });
+    track('pap_verifica_vista', { codice: r.codice });
+    vbox.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('button'); if (!b) return;
+      if (b.classList.contains('pap-ver-x')) {
+        aggiorna(r.codice, function (x) { x.rinvii++; if (x.rinvii >= 3) x.stato = 'chiusa'; else x.prossima = Date.now() + 2 * GIORNO; });
+        return chiudiVerifica();
       }
-      function fotoHTML(v, cls) {
-        if (!v.foto) return fallbackSvg(v);
-        return '<img class="pap-foto' + (cls ? ' ' + cls : '') + '" src="' + esc(v.foto) + '" alt="Bottiglia di ' +
-          esc(v.nome) + ', ' + esc(C.nome) + '" loading="lazy" decoding="async" ' +
-          'onerror="window.PAP_UI&amp;&amp;window.PAP_UI.senzaFoto(this)">';
+      var v = b.getAttribute('data-ver'); if (v) rispondiVerifica(r, v);
+    });
+  }
+  window.FORWINE_VERIFICHE = function () { var l = leggiVerifiche(); if (console && console.table) console.table(l); return l; };
+
+  window.FORWINE_RICHIESTE = function () {
+    var log = leggi(LS_LOG, []);
+    if (console && console.table) console.table(log);
+    return log;
+  };
+
+  /* ---- messaggio WhatsApp, costruito sui vini e sulle quantità scelte ----
+     WhatsApp non accetta immagini dentro un link wa.me: il messaggio è testo.
+     Per avere comunque un elemento visivo si usano il grassetto che WhatsApp
+     riconosce (*…*) e il link finale al sito, che WhatsApp trasforma in
+     un'anteprima con l'immagine di FORWINE.                                   */
+  var CALICE = '\uD83C\uDF77';
+
+  function indirizzoSito(k) {
+    try {
+      if (location.protocol === 'http:' || location.protocol === 'https:') {
+        return location.origin + k.percorso;
       }
+    } catch (e) {}
+    return '';
+  }
 
-      /* ===================== scheda tecnica =================================== */
-      function riga(dt, dd) {
-        return dd ? '<div class="r"><dt>' + esc(dt) + '</dt><dd>' + esc(dd) + '</dd></div>' : '';
-      }
-      function rigaLista(dt, arr) {
-        if (!arr || !arr.length) return '';
-        return '<div class="r"><dt>' + esc(dt) + '</dt><dd>' + arr.map(esc).join('<br>') + '</dd></div>';
-      }
-      function premiHTML(v) {
-        if (!v.premi || !v.premi.length) return '';
-        return '<ul class="pap-premi">' + v.premi.map(function (p) {
-          return '<li>' + esc(p) + '</li>';
-        }).join('') + '</ul>';
-      }
-      function prezzoTesto(v) {
-        if (v.prezzoSuRichiesta || typeof v.prezzo !== 'number') return 'Prezzo su richiesta alla cantina';
-        return 'Circa ' + eur(prezzoPrivati(v)) + ' IVA inclusa';
-      }
-      // Privati: prezzo IVA inclusa. Se la cantina comunica un prezzo al pubblico, inseriscilo in «prezzoPubblico»
-      // nella scheda del vino; altrimenti si mostra il listino HO.RE.CA. + IVA 22%.
-      function prezzoPrivati(v) {
-        return typeof v.prezzoPubblico === 'number' ? v.prezzoPubblico : Math.round(v.prezzo * 122) / 100;
-      }
-      function prezzoHTML(v, breve) {
-        if (v.prezzoSuRichiesta || typeof v.prezzo !== 'number')
-          return '<strong>Prezzo su richiesta</strong><span class="pap-prezzo-n">Etichetta non presente nel listino HO.RE.CA. 2026</span>';
-        return '<span class="pap-p-privati"><strong>' + eur(prezzoPrivati(v)) + '</strong><span class="pap-prezzo-n">' + (breve ? '' : '750 mL, ') +
-          'IVA inclusa' + (typeof v.prezzoPubblico === 'number' ? '' : ' (listino + IVA 22%)') + ', spedizione esclusa</span></span>' +
-          '<span class="pap-p-horeca"><strong>' + eur(v.prezzo) + '</strong><span class="pap-prezzo-n">HO.RE.CA., IVA esclusa · listino 2026</span></span>';
-      }
-      // 'si' = acquistabile · 'richiesta' = annata in produzione, si chiede la disponibilità · 'no' = esaurito
-      // Per segnare un vino esaurito aggiungi «esaurito: true» nella sua scheda.
-      function disponibilita(v) {
-        if (v.esaurito === true) return 'no';
-        if (/in produzione/i.test(v.stato || '')) return 'richiesta';
-        return 'si';
-      }
-      function statoTesto(v) {
-        var s = v.stato || '';
-        if (v.esaurito === true) return 'Esaurito: al momento non acquistabile';
-        if (/esaurit|sold out/i.test(s) && v.annataListino && s.indexOf(v.annataListino) < 0) {
-          var vecchia = (s.match(/\d{4}/) || [''])[0];
-          return 'Disponibile l\u2019annata ' + v.annataListino + (vecchia ? ' · la ' + vecchia + ' è esaurita' : '');
-        }
-        if (/in produzione/i.test(s)) return 'Annata ' + (v.annataListino || '') + ' in produzione: chiedi alla cantina quando sarà disponibile';
-        return s;
-      }
-      function etichettaAcquisto(v) { return disponibilita(v) === 'richiesta' ? 'Chiedi disponibilità' : 'Acquista'; }
-      function pulsanteAcquisto(v) {
-        if (disponibilita(v) === 'no')
-          return '<button type="button" class="pap-buy is-off" disabled aria-disabled="true">Esaurito</button>';
-        var q = qta(v.nome);
-        return '<button type="button" class="pap-buy' + (q ? ' is-in' : '') + '" data-pap-add="' + esc(v.nome) + '" data-pap-label="' + etichettaAcquisto(v) + '">' +
-          '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i>' + (q ? 'Nella richiesta' : etichettaAcquisto(v)) + '</button>';
-      }
-      function infoAcquistoHTML() {
-        var V = C.vendita || {};
-        var r = function (t, d) { return d ? '<li><b>' + t + '</b> ' + esc(d) + '</li>' : ''; };
-        return '<div class="pap-info"><p class="pap-info-t">Prima di inviare la richiesta</p><ul>' +
-          r('Chi vende:', C.ragioneSociale + ', ' + C.sede + '. FORWINE non incassa e non spedisce.') +
-          r('Quantità:', V.quantita) + r('Spedizione:', V.spedizione) + r('Tempi:', V.consegna) + r('Pagamento:', V.pagamento) +
-          r('Resi e bottiglie danneggiate:', V.reso || 'chiedi le condizioni alla cantina prima di confermare l\u2019ordine.') +
-          '</ul></div>';
-      }
-      function schedaHTML(v) {
-        var corpo = '';
-        if (v.senzaScheda) {
-          corpo = '<p class="pap-src">Per questa etichetta la cantina non ha fornito una scheda tecnica né una fotografia della bottiglia: qui sono riportati solo i dati presenti nel ' + esc(C.listino) + '.</p>';
-        }
-        var dl = '<dl class="pap-dl">' +
-          riga('Denominazione', v.denominazione) +
-          riga('Vitigni', v.vitigno) +
-          riga('Annata a listino', v.annataListino) +
-          riga('Viticoltura', v.viticoltura) +
-          riga('Vinificazione', v.vinificazione) +
-          riga('Profilo organolettico', v.descrizione) +
-          riga('Periodo di godibilità', v.godibilita) +
-          rigaLista('Storico annate', v.annate) +
-          rigaLista('Formati e prezzi', v.formati) +
-          riga('Abbinamenti FORWINE', (v.piatti || []).map(function (p) {
-            return ({ carne_rossa: 'carne rossa', carne_bianca: 'carne bianca', pesce: 'pesce magro e frutti di mare', pesce_grasso: 'pesce grasso', primi: 'primi piatti', pizza: 'pizza', formaggi: 'formaggi', dolce: 'dolci', dessert: 'dolci', etnico: 'cucina etnica', vegan: 'piatti vegetariani', grigliata: 'grigliate' })[p] || p.replace(/_/g, ' ');
-          }).filter(function (x, i, a) { return a.indexOf(x) === i; }).join(', ')) +
-          '</dl>';
-        return '<details class="pap-scheda"><summary>Scheda tecnica della cantina</summary>' +
-          corpo + dl +
-          '<p class="pap-src">Fonte: schede tecniche e ' + esc(C.listino) + ' di ' + esc(C.ragioneSociale) + ', ' + esc(C.sede) + '. Gli abbinamenti sono la classificazione editoriale di FORWINE. Prezzi al netto di IVA 22%.</p>' +
-          '</details>';
-      }
+  function messaggio(k) {
+    var C = k.C;
+    var testo = righe(k).map(function (r) {
+      var v = INDICE[r.nome];
+      var q = r.q + (r.q === 1 ? ' bottiglia' : ' bottiglie');
+      var prezzo = aListino(v) ? eur(v.prezzo) + ' a bottiglia' + (v.formato ? ' da ' + v.formato : '') : 'prezzo da confermare';
+      return CALICE + ' *' + r.nome + '*' + (v.denominazione ? ' \u2014 ' + v.denominazione : '') +
+             '\n' + q + ' \u00b7 ' + prezzo;
+    }).join('\n\n');
 
-      /* ===================== carrello ========================================= */
-      var carrello = [];
-      try { carrello = JSON.parse(localStorage.getItem(LS) || '[]') || []; } catch (e) { carrello = []; }
-      carrello = carrello.filter(function (r) { return r && PAP.indice[r.nome] && r.q > 0; });
+    var n = bottiglie(k);
+    var totale = '*Totale: ' + n + (n === 1 ? ' bottiglia' : ' bottiglie') +
+      (tuttiPrezzati(k) ? ' \u00b7 ' + eur(totaleDi(k)) + '*\n(' + C.notaListino + ')'
+        : righe(k).some(function (r) { return aListino(INDICE[r.nome]); }) ? '*\n(una o più etichette non hanno prezzo a listino)' : '*');
 
-      function salva() { try { localStorage.setItem(LS, JSON.stringify(carrello)); } catch (e) {} }
-      function qta(nome) { var r = carrello.filter(function (x) { return x.nome === nome; })[0]; return r ? r.q : 0; }
-      function bottiglie() { return carrello.reduce(function (s, r) { return s + r.q; }, 0); }
-      function imponibile() {
-        return carrello.reduce(function (s, r) {
-          var v = PAP.indice[r.nome];
-          return s + (v && typeof v.prezzo === 'number' ? v.prezzo * r.q : 0);
-        }, 0);
-      }
-      function totalePrivati() {
-        return carrello.reduce(function (t, r) { var v = PAP.indice[r.nome]; return t + (v && typeof v.prezzo === 'number' ? prezzoPrivati(v) * r.q : 0); }, 0);
-      }
-      function tuttiPrezzati() {
-        return carrello.every(function (r) { var v = PAP.indice[r.nome]; return v && typeof v.prezzo === 'number'; });
-      }
-      function setQta(nome, q) {
-        if (!PAP.indice[nome]) return;
-        q = Math.max(0, Math.min(999, q | 0));
-        var i = -1; carrello.forEach(function (x, k) { if (x.nome === nome) i = k; });
-        if (q === 0) { if (i > -1) carrello.splice(i, 1); }
-        else if (i > -1) carrello[i].q = q;
-        else carrello.push({ nome: nome, q: q });
-        salva(); disegnaTutto();
-      }
+    var sito = indirizzoSito(k);
 
-      /* ===================== misurazione delle richieste ======================
-         Un codice per richiesta: finisce nel messaggio, così la cantina può
-         dirti quali richieste sono diventate ordini. È l'unico modo onesto di
-         collegare il sito alle vendite vere, che avvengono su WhatsApp.      */
-      var CONF = window.FORWINE_TRACKING || {};
-      var LS_CODICE = 'forwine_poggio_codice', LS_LOG = 'forwine_poggio_richieste';
+    return '*Richiesta vini \u2014 ' + C.nome + '*\n\n' +
+      'Buongiorno, ho scelto queste etichette su FORWINE e vorrei informazioni per l\u2019acquisto.\n\n' +
+      testo + '\n\n' + totale + '\n\n' +
+      'Potreste confermarmi disponibilit\u00e0, ' + (C.notaListino ? 'costo' : 'prezzo finale') + ' e modalit\u00e0 di spedizione?\n\n' +
+      'Grazie!\n\n' +
+      'Codice richiesta FORWINE: ' + codiceRichiesta(k) +
+      (sito ? '\n' + sito : '');
+  }
+  function linkWhatsApp(k) {
+    return 'https://wa.me/' + k.C.whatsapp + '?text=' + encodeURIComponent(messaggio(k));
+  }
 
-      function codiceRichiesta() {
-        var c = null;
-        try { c = localStorage.getItem(LS_CODICE); } catch (e) {}
-        if (!c) {
-          c = 'FW-' + (Date.now().toString(36).slice(-3) + Math.random().toString(36).slice(2, 5)).toUpperCase();
-          try { localStorage.setItem(LS_CODICE, c); } catch (e) {}
-        }
-        return c;
-      }
+  /* ===================== elementi fissi: pulsante e pannello ============== */
+  var fab, ov, cart, body, foot;
+  function costruisci() {
+    fab = document.createElement('button');
+    fab.type = 'button'; fab.className = 'pap-fab';
+    fab.setAttribute('aria-haspopup', 'dialog');
+    fab.onclick = function () { apriCarrello(); };
+    document.body.appendChild(fab);
 
-      function registra(dati) {
-        // a · Google Analytics (il GA4 già sul sito, solo con consenso)
-        if (CONF.ga !== false) track('pap_whatsapp_order', {
-          codice: dati.codice, etichette: dati.etichette,
-          bottiglie: dati.bottiglie, valore: dati.valore
-        });
+    ov = document.createElement('div');
+    ov.className = 'pap-ov'; ov.hidden = true;
+    ov.onclick = function () { chiudiCarrello(); };
+    document.body.appendChild(ov);
 
-        // b · registro locale, solo su questo dispositivo
-        if (CONF.locale !== false) {
-          try {
-            var log = JSON.parse(localStorage.getItem(LS_LOG) || '[]');
-            log.push(dati); localStorage.setItem(LS_LOG, JSON.stringify(log.slice(-200)));
-          } catch (e) {}
-        }
+    cart = document.createElement('aside');
+    cart.className = 'pap-cart'; cart.id = 'pap-cart';
+    cart.setAttribute('role', 'dialog'); cart.setAttribute('aria-modal', 'true');
+    cart.setAttribute('aria-labelledby', 'pap-cart-t'); cart.hidden = true;
+    cart.innerHTML =
+      '<header><div><p>Cantina partner</p><h2 id="pap-cart-t" class="serif-font">La tua richiesta</h2></div>' +
+      '<button type="button" class="pap-x" aria-label="Chiudi la richiesta">&times;</button></header>' +
+      '<div class="pap-body" id="pap-cart-body"></div>' +
+      '<footer id="pap-cart-foot"></footer>';
+    document.body.appendChild(cart);
+    cart.querySelector('.pap-x').onclick = function () { chiudiCarrello(); };
+    body = $('pap-cart-body'); foot = $('pap-cart-foot');
 
-        // c · notifica a te, se hai configurato l'indirizzo.
-        //     Viaggiano solo questi dati: niente nomi, email, cookie o profilazione.
-        if (CONF.endpoint) {
-          try {
-            var corpo = JSON.stringify(dati);
-            if (navigator.sendBeacon) navigator.sendBeacon(CONF.endpoint, new Blob([corpo], { type: 'text/plain;charset=UTF-8' }));
-            else fetch(CONF.endpoint, { method: 'POST', body: corpo, mode: 'no-cors', keepalive: true });
-          } catch (e) {}
-        }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && cart.classList.contains('on')) chiudiCarrello();
+    });
+  }
 
-        // d · notifica sul tuo telefono (ntfy); se è lo stesso carrello appena rimandato, lo dice
-        var prima = leggiVerifiche().slice(-1)[0];
-        var ripetuta = prima && prima.vini === dati.vini && Date.now() - prima.t < 30 * 60000 ? prima.codice : '';
-        notifica((ripetuta ? 'Rimandata ' : 'Richiesta ') + dati.codice + ' · ' + C.nomeBreve,
-          (ripetuta ? 'Stesso carrello di ' + ripetuta + ', inviato di nuovo: conta come una sola richiesta.\n' : '') +
-          dati.bottiglie + (dati.bottiglie === 1 ? ' bottiglia' : ' bottiglie') +
-          (dati.valore ? ' · ' + eur(dati.valore) + ' di listino, IVA esclusa' : '') + '\n' +
-          dati.vini + '\n' + dataBreve(dati.data) + (dati.pagina ? ' · ' + dati.pagina : '') + '\n' +
-          'Il cliente ha aperto WhatsApp con il messaggio per la cantina.', 'wine_glass');
+  var ultimoFocus = null, aperto = false;
+  function apriCarrello() {
+    ultimoFocus = document.activeElement;
+    aperto = true;
+    ov.hidden = false; cart.hidden = false;
+    disegnaCarrello(); body.scrollTop = 0;
+    requestAnimationFrame(function () { ov.classList.add('on'); cart.classList.add('on'); });
+    var b = cart.querySelector('.pap-x'); if (b) b.focus();
+    track('pap_cart_open', { n: bottiglie() });
+  }
+  function chiudiCarrello() {
+    aperto = false;
+    ov.classList.remove('on'); cart.classList.remove('on');
+    setTimeout(function () { if (!aperto) { ov.hidden = true; cart.hidden = true; } }, 320);
+    if (ultimoFocus && ultimoFocus.focus) ultimoFocus.focus();
+  }
 
-        // e · fra qualche giorno chiederemo al cliente se il vino è arrivato
-        if (CONF.verifica !== false) ricordaPerVerifica(dati);
+  /* ===================== disegno ========================================= */
+  function qtaHTML(nome, piccolo) {
+    var q = qta(nome);
+    return '<div class="pap-qty" role="group" aria-label="Quantità per ' + esc(nome) + '">' +
+      '<button type="button" data-pap-meno="' + esc(nome) + '" aria-label="Togli una bottiglia">&minus;</button>' +
+      '<span data-pap-q="' + esc(nome) + '">' + q + '</span>' +
+      '<button type="button" data-pap-piu="' + esc(nome) + '" aria-label="Aggiungi una bottiglia">&plus;</button></div>';
+  }
 
-        // il prossimo ordine avrà un codice nuovo
-        try { localStorage.removeItem(LS_CODICE); } catch (e) {}
-      }
+  function cardCatalogo(v) {
+    var q = qta(v.nome);
+    return '<article class="pap-card">' +
+      '<div class="pap-shot">' + fotoHTML(v) + '</div>' +
+      '<h3 class="serif-font">' + esc(v.nome) + '</h3>' +
+      '<p class="pap-uva">' + esc(v.vitigno || '') + '</p>' +
+      '<p class="pap-den">' + esc(v.denominazione || '') + '</p>' +
+      premiHTML(v) +
+      '<p class="pap-prezzo">' + prezzoHTML(v) + '</p>' +
+      (statoTesto(v) ? '<p class="pap-stato' + (disponibilita(v) === 'no' ? ' is-off' : '') + '">' + esc(statoTesto(v)) + '</p>' : '') +
+      schedaHTML(v) +
+      '<div class="pap-foot">' + (disponibilita(v) === 'no' ? '' : qtaHTML(v.nome)) +
+      pulsanteAcquisto(v) +
+      '</div></article>';
+  }
 
-      /* ===================== notifica a te e verifica col cliente ==============
-         Metodo «casareccio» in tre pezzi:
-         1. ogni richiesta ha un codice FW-…, scritto nel messaggio alla cantina;
-         2. a ogni richiesta ti arriva una notifica sul telefono, con lo stesso codice;
-         3. qualche giorno dopo il cliente, se torna sul sito dallo stesso dispositivo,
-            risponde con un tocco «arrivato / non ancora / non ho ordinato».
-         Confrontando i codici con quelli che la cantina ti dichiara come spediti
-         sai quali richieste sono diventate vendite. Nessun dato personale:
-         niente nomi, numeri di telefono o indirizzi.                             */
-      var LS_VERIFICA = 'forwine_poggio_verifica', GIORNO = 86400000;
-      function dataBreve(iso) {
-        try { var d = new Date(iso); return d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long' }) + ', ' + d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; }
-      }
-      function notifica(titolo, testo, tag) {
-        if (!CONF.ntfy) return;
-        try {
-          var url = CONF.ntfy + (CONF.ntfy.indexOf('?') > -1 ? '&' : '?') + 'title=' + encodeURIComponent(titolo) + (tag ? '&tags=' + encodeURIComponent(tag) : '');
-          var inviato = false;
-          if (navigator.sendBeacon) inviato = navigator.sendBeacon(url, new Blob([testo], { type: 'text/plain;charset=UTF-8' }));
-          if (!inviato && window.fetch) fetch(url, { method: 'POST', body: testo, mode: 'no-cors', keepalive: true });
-        } catch (e) {}
-      }
-      function leggiVerifiche() { try { return JSON.parse(localStorage.getItem(LS_VERIFICA) || '[]'); } catch (e) { return []; } }
-      function scriviVerifiche(l) { try { localStorage.setItem(LS_VERIFICA, JSON.stringify(l.slice(-10))); } catch (e) {} }
-      function ricordaPerVerifica(dati) {
-        var l = leggiVerifiche(), ora = Date.now(), giorni = Math.max(1, Number(CONF.giorniVerifica) || 5);
-        // stesso carrello rimandato entro mezz'ora: una sola domanda, con il codice più recente
-        var ult = l[l.length - 1];
-        if (ult && ult.vini === dati.vini && ora - ult.t < 30 * 60000) l.pop();
-        l.push({ codice: dati.codice, t: ora, vini: dati.vini, bottiglie: dati.bottiglie, stato: 'attesa', domande: 0, rinvii: 0, prossima: ora + giorni * GIORNO });
-        scriviVerifiche(l);
-      }
-      function daChiedere() {
-        var ora = Date.now();
-        return leggiVerifiche().filter(function (r) { return r.stato === 'attesa' && r.prossima <= ora; })[0] || null;
-      }
-      var vbox = null;
-      function chiudiVerifica() { if (vbox) { vbox.classList.remove('on'); var b = vbox; setTimeout(function () { if (b.parentNode) b.parentNode.removeChild(b); }, 300); vbox = null; } }
-      function aggiorna(codice, fn) {
-        var l = leggiVerifiche();
-        l.forEach(function (r) { if (r.codice === codice) fn(r); });
-        scriviVerifiche(l);
-      }
-      function rispondiVerifica(r, risposta) {
-        var giorni = Math.round((Date.now() - r.t) / GIORNO);
-        var testi = {
-          arrivato: ['Arrivato · ' + r.codice, 'white_check_mark', 'Il cliente conferma che il vino è arrivato'],
-          non_ancora: ['Non ancora arrivato · ' + r.codice, 'hourglass', 'Il cliente dice che il vino non è ancora arrivato'],
-          non_ordinato: ['Nessun ordine · ' + r.codice, 'x', 'Il cliente dice che alla fine non ha ordinato']
-        }[risposta];
-        notifica(testi[0], testi[2] + ', ' + giorni + (giorni === 1 ? ' giorno' : ' giorni') + ' dopo la richiesta.\n' + r.vini, testi[1]);
-        track('pap_verifica', { risposta: risposta, codice: r.codice, giorni: giorni });
-        aggiorna(r.codice, function (x) {
-          x.domande++; x.risposta = risposta; x.quando = Date.now();
-          if (risposta === 'non_ancora' && x.domande < 3) x.prossima = Date.now() + 4 * GIORNO;
-          else x.stato = 'chiusa';
-        });
-        vbox.querySelector('.pap-ver-corpo').innerHTML = '<p class="pap-ver-grazie">' +
-          (risposta === 'arrivato' ? 'Grazie! Buona bevuta.' : risposta === 'non_ancora' ? 'Grazie, te lo richiederemo fra qualche giorno.' : 'Grazie per avercelo detto.') + '</p>';
-        setTimeout(chiudiVerifica, 2600);
-      }
-      function mostraVerifica() {
-        var r = daChiedere(); if (!r || vbox) return;
-        // non sovrapporsi al banner dei cookie, al carrello aperto o ad altre finestre
-        var ingombro = document.querySelector('.klaro .cookie-notice, .pap-cart.on, #modal-dna[style*="flex"], #modal-auth[style*="flex"]');
-        if (ingombro && ingombro.offsetParent !== null) { setTimeout(mostraVerifica, 8000); return; }
-        vbox = document.createElement('aside');
-        vbox.className = 'pap-ver'; vbox.setAttribute('role', 'dialog'); vbox.setAttribute('aria-labelledby', 'pap-ver-t');
-        if (document.querySelector('.pap-fab.on')) vbox.classList.add('alto');
-        vbox.innerHTML = '<button type="button" class="pap-ver-x" aria-label="Chiedimelo più tardi">&times;</button>' +
-          '<p class="pap-ver-k">' + esc(C.nomeBreve) + ' · richiesta ' + esc(r.codice) + ' del ' + esc(new Date(r.t).toLocaleDateString('it-IT', { day: 'numeric', month: 'long' })) + '</p>' +
-          '<div class="pap-ver-corpo"><p class="pap-ver-t" id="pap-ver-t">Il vino è arrivato?</p>' +
-          '<p class="pap-ver-s">Ci aiuta a capire come lavora la cantina partner. Un tocco, nessun dato personale.</p>' +
-          '<div class="pap-ver-b"><button type="button" data-ver="arrivato">Sì, è arrivato</button>' +
-          '<button type="button" data-ver="non_ancora">Non ancora</button>' +
-          '<button type="button" data-ver="non_ordinato">Non ho ordinato</button></div></div>';
-        document.body.appendChild(vbox);
-        requestAnimationFrame(function () { if (vbox) vbox.classList.add('on'); });
-        track('pap_verifica_vista', { codice: r.codice });
-        vbox.addEventListener('click', function (e) {
-          var b = e.target.closest && e.target.closest('button'); if (!b) return;
-          if (b.classList.contains('pap-ver-x')) {
-            aggiorna(r.codice, function (x) { x.rinvii++; if (x.rinvii >= 3) x.stato = 'chiusa'; else x.prossima = Date.now() + 2 * GIORNO; });
-            return chiudiVerifica();
-          }
-          var v = b.getAttribute('data-ver'); if (v) rispondiVerifica(r, v);
-        });
-      }
-      window.FORWINE_VERIFICHE = function () { var l = leggiVerifiche(); if (console && console.table) console.table(l); return l; };
+  function disegnaCatalogo(k) {
+    var g = $(k.griglia); if (!g) return;
+    g.innerHTML = k.dati.vini.map(cardCatalogo).join('');
+    var cond = $(k.condizioni);
+    if (cond && !cond.innerHTML) cond.innerHTML = infoAcquistoHTML(k.C);
+  }
 
-      window.FORWINE_RICHIESTE = function () {
-        var log = [];
-        try { log = JSON.parse(localStorage.getItem(LS_LOG) || '[]'); } catch (e) {}
-        if (console && console.table) console.table(log);
-        return log;
-      };
+  function rigaHTML(r) {
+    var v = INDICE[r.nome];
+    var costo = (aListino(v) && r.q > 1)
+      ? eur(v.prezzo) + ' × ' + r.q + ' = <strong>' + eur(v.prezzo * r.q) + '</strong>'
+      : esc(prezzoTesto(v));
+    return '<div class="pap-riga">' +
+      '<div class="pap-mini">' + fotoHTML(v) + '</div>' +
+      '<div><h3 class="serif-font">' + esc(v.nome) + '</h3>' +
+      '<p class="pap-sub">' + esc(v.denominazione || '') + '</p>' +
+      '<p class="pap-costo">' + costo + '</p>' +
+      '<div class="pap-row">' + qtaHTML(r.nome) +
+      '<button type="button" class="pap-del" data-pap-del="' + esc(r.nome) + '">Togli</button></div></div></div>';
+  }
+  // da leggere prima dell'invio: con una sola cantina scorre insieme ai vini
+  function primaDiInviareHTML(k) {
+    return infoAcquistoHTML(k.C) +
+      '<details class="pap-anteprima"><summary>Vedi il messaggio che verrà inviato</summary>' +
+      '<pre>' + esc(messaggio(k)) + '</pre></details>';
+  }
+  // totale e invio per UNA cantina
+  function invioHTML(k, prima) {
+    var n = bottiglie(k), e = righe(k).length, prezzati = tuttiPrezzati(k);
+    return '<p class="pap-tot"><span>' + n + (n === 1 ? ' bottiglia' : ' bottiglie') + ' · ' + e +
+      (e === 1 ? ' etichetta' : ' etichette') + '</span><strong>' + (prezzati ? eur(totaleDi(k)) : '—') + '</strong></p>' +
+      '<p class="pap-cond">' + (prezzati
+        ? 'Totale indicativo: ' + esc(k.C.notaListino) + '. Prezzo finale e disponibilità li conferma la cantina.'
+        : (k.C.notaPrezzi || 'Alcune etichette non hanno un prezzo a listino: sarà la cantina a indicartelo.')) + '</p>' +
+      (prima || '') +
+      '<a class="pap-wa" href="' + esc(linkWhatsApp(k)) + '" target="_blank" rel="noopener noreferrer" data-pap-wa="' + esc(k.id) + '">' +
+      '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i>Invia richiesta su WhatsApp</a>';
+  }
 
-      /* ---- messaggio WhatsApp, costruito sui vini e sulle quantità scelte ----
-         WhatsApp non accetta immagini dentro un link wa.me: il messaggio è testo.
-         Per avere comunque un elemento visivo si usano il grassetto che WhatsApp
-         riconosce (*…*) e il link finale al sito, che WhatsApp trasforma in
-         un'anteprima con l'immagine di FORWINE.                                   */
-      var CALICE = '\uD83C\uDF77';
+  function disegnaCarrello() {
+    if (!body) return;
+    var scelte = cantineScelte();
+    if (!scelte.length) {
+      body.innerHTML = '<p class="pap-vuoto">Non hai ancora scelto nessuna etichetta.<br>Aggiungi i vini che ti interessano: prepariamo noi il messaggio per la cantina.</p>';
+      foot.innerHTML = '<button type="button" class="pap-back" data-pap-catalogo>Vedi le etichette delle cantine</button>';
+      return;
+    }
+    var torna = '<button type="button" class="pap-back" data-pap-catalogo>Torna al catalogo e continua a scegliere</button>';
+    if (scelte.length === 1) {
+      body.innerHTML = '<h3 class="serif-font rc-nome">' + esc(scelte[0].C.nome) + '</h3>' + righe(scelte[0]).map(rigaHTML).join('') + primaDiInviareHTML(scelte[0]);
+      foot.innerHTML = invioHTML(scelte[0]) + torna;
+    } else {
+      // più cantine: ognuna riceve il suo messaggio, con il suo codice
+      body.innerHTML = scelte.map(function (k) {
+        return '<section class="rc-cantina"><h3 class="serif-font rc-nome">' + esc(k.C.nome) + '</h3>' + righe(k).map(rigaHTML).join('') + invioHTML(k, primaDiInviareHTML(k)) + '</section>';
+      }).join('');
+      foot.innerHTML = '<p class="pap-cond" style="margin:0">Hai scelto vini di ' + scelte.length + ' cantine: ognuna riceve il suo messaggio su WhatsApp.</p>' + torna;
+    }
+  }
 
-      function indirizzoSito() {
-        try {
-          if (location.protocol === 'http:' || location.protocol === 'https:') {
-            return location.origin + '/cantina-poggio-al-pino';
-          }
-        } catch (e) {}
-        return '';
-      }
+  function disegnaFab() {
+    if (!fab) return;
+    var n = bottiglie();
+    fab.className = 'pap-fab' + (n ? ' on' : '');
+    fab.innerHTML = '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i>La tua richiesta <span class="n">' + n + '</span>';
+    fab.setAttribute('aria-label', 'Apri la tua richiesta: ' + n + (n === 1 ? ' bottiglia' : ' bottiglie'));
+  }
 
-      function messaggio() {
-        var righe = carrello.map(function (r) {
-          var v = PAP.indice[r.nome] || {};
-          var q = r.q + (r.q === 1 ? ' bottiglia' : ' bottiglie');
-          var prezzo = (typeof v.prezzo === 'number') ? eur(v.prezzo) + ' a bottiglia' : 'prezzo su richiesta';
-          return CALICE + ' *' + r.nome + '*' + (v.denominazione ? ' \u2014 ' + v.denominazione : '') +
-                 '\n' + q + ' \u00b7 ' + prezzo;
-        }).join('\n\n');
+  function aggiornaStatiPulsanti() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-pap-q]'), function (s) {
+      s.textContent = qta(s.getAttribute('data-pap-q'));
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-pap-add]'), function (b) {
+      var n = b.getAttribute('data-pap-add'), dentro = qta(n) > 0;
+      b.classList.toggle('is-in', dentro);
+      b.innerHTML = '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i>' + (dentro ? 'Nella richiesta' : (b.getAttribute('data-pap-label') || 'Acquista'));
+    });
+  }
 
-        var n = bottiglie();
-        var totale = '*Totale: ' + n + (n === 1 ? ' bottiglia' : ' bottiglie') +
-          (tuttiPrezzati() ? ' \u00b7 ' + eur(imponibile()) + '*' : '*') + '\n' +
-          (tuttiPrezzati()
-            ? '(listino HO.RE.CA. 2026, IVA e spedizione escluse)'
-            : '(una o più etichette non hanno prezzo a listino)');
+  function disegnaTutto() {
+    aggiornaStatiPulsanti(); disegnaFab();
+    if (aperto) disegnaCarrello();
+  }
 
-        var sito = indirizzoSito();
+  /* ===================== schede nei risultati ============================= */
+  function vinoDi(el) {
+    var h = el.querySelector('.fw-heart'), nome = h && h.getAttribute('data-nome');
+    if (!nome) { var t = el.querySelector('h3'); nome = t ? t.textContent.trim() : ''; }
+    return INDICE[nome] || null;
+  }
 
-        return '*Richiesta vini \u2014 ' + C.nome + '*\n\n' +
-          'Buongiorno, ho scelto queste etichette su FORWINE e vorrei informazioni per l\u2019acquisto.\n\n' +
-          righe + '\n\n' + totale + '\n\n' +
-          'Potreste confermarmi disponibilit\u00e0, prezzo finale e modalit\u00e0 di spedizione?\n\n' +
-          'Grazie!\n\n' +
-          'Codice richiesta FORWINE: ' + codiceRichiesta() +
-          (sito ? '\n' + sito : '');
-      }
-      function linkWhatsApp() {
-        return 'https://wa.me/' + C.whatsapp + '?text=' + encodeURIComponent(messaggio());
-      }
+  function decoraUna(el) {
+    if (el.dataset.pap) return;
+    var v = vinoDi(el); if (!v) return;
+    el.dataset.pap = '1';
+    var C = cantinaDi(v);
 
-      /* ===================== elementi fissi: pulsante e pannello ============== */
-      var fab, ov, cart, body, foot;
-      function costruisci() {
-        fab = document.createElement('button');
-        fab.type = 'button'; fab.className = 'pap-fab';
-        fab.setAttribute('aria-haspopup', 'dialog');
-        fab.onclick = function () { apriCarrello(); };
-        document.body.appendChild(fab);
+    // 1 · fotografia originale al posto della bottiglia disegnata
+    var box = el.querySelector(':scope > .fw-bottle');
+    if (!box) {
+      box = document.createElement('div');
+      box.className = 'fw-bottle'; box.setAttribute('aria-hidden', 'true');
+      el.insertAdjacentElement('afterbegin', box);
+    }
+    if (v.foto && !box.querySelector('.pap-foto')) box.innerHTML = fotoHTML(v);
+    else if (!v.foto && !box.innerHTML) box.innerHTML = fallbackSvg(v);
 
-        ov = document.createElement('div');
-        ov.className = 'pap-ov'; ov.hidden = true;
-        ov.onclick = function () { chiudiCarrello(); };
-        document.body.appendChild(ov);
+    // 2 · provenienza dichiarata
+    var titolo = el.querySelector('h3');
+    if (titolo && !el.querySelector('.pap-flag')) {
+      titolo.insertAdjacentHTML('beforebegin',
+        '<button type="button" class="pap-flag" data-pap-apri="' + esc(C.id) + '" title="Vedi tutte le etichette di ' + esc(C.nome) + '">' +
+        '<i class="fa-solid fa-award" aria-hidden="true"></i>' + esc(C.nomeBreve) + ' · Cantina partner</button>');
+    }
 
-        cart = document.createElement('aside');
-        cart.className = 'pap-cart'; cart.id = 'pap-cart';
-        cart.setAttribute('role', 'dialog'); cart.setAttribute('aria-modal', 'true');
-        cart.setAttribute('aria-labelledby', 'pap-cart-t'); cart.hidden = true;
-        cart.innerHTML =
-          '<header><div><p>Cantina partner</p><h2 id="pap-cart-t" class="serif-font">La tua richiesta</h2></div>' +
-          '<button type="button" class="pap-x" aria-label="Chiudi la richiesta">&times;</button></header>' +
-          '<div class="pap-body" id="pap-cart-body"></div>' +
-          '<footer id="pap-cart-foot"></footer>';
-        document.body.appendChild(cart);
-        cart.querySelector('.pap-x').onclick = function () { chiudiCarrello(); };
-        body = $('pap-cart-body'); foot = $('pap-cart-foot');
+    // 3 · prezzo: quello del listino della cantina
+    var nota = function (t) { return ' <span style="font-size:.84rem;color:#7A6E70;">(' + t + ')</span>'; };
+    var p = el.querySelector('.fw-price');
+    if (p) {
+      p.innerHTML = aListino(v)
+        ? 'Prezzo: <strong data-formato="' + esc(formato(v)) + '">' + eur(v.prezzo) + '</strong>' + nota(formato(v) + ', ' + esc(notaUnica(v)))
+        : 'Prezzo <strong>su richiesta</strong>' + nota('non comunicato dalla cantina');
+    }
+    var dd = el.querySelector('dl dd');
+    if (el.classList.contains('fw-cf-col') && dd) dd.textContent = aListino(v)
+      ? eur(v.prezzo) + ' (' + formato(v) + ', ' + notaUnica(v) + ')'
+      : 'su richiesta';
 
-        document.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape' && cart.classList.contains('on')) chiudiCarrello();
-        });
-      }
+    // 4 · note di degustazione: mai un ripiego generico sulle etichette senza scheda
+    if (v.senzaScheda) {
+      var small = el.querySelector('.fw-why small');
+      if (small) small.textContent = 'Note di degustazione non pubblicate dalla cantina per questa etichetta.';
+    }
 
-      var ultimoFocus = null, aperto = false;
-      function apriCarrello() {
-        ultimoFocus = document.activeElement;
-        aperto = true;
-        ov.hidden = false; cart.hidden = false;
-        disegnaCarrello();
-        requestAnimationFrame(function () { ov.classList.add('on'); cart.classList.add('on'); });
-        var b = cart.querySelector('.pap-x'); if (b) b.focus();
-        track('pap_cart_open', { n: bottiglie() });
-      }
-      function chiudiCarrello() {
-        aperto = false;
-        ov.classList.remove('on'); cart.classList.remove('on');
-        setTimeout(function () { if (!aperto) { ov.hidden = true; cart.hidden = true; } }, 320);
-        if (ultimoFocus && ultimoFocus.focus) ultimoFocus.focus();
-      }
+    // 5 · premi documentati e scheda tecnica completa
+    var why = el.querySelector('.fw-why');
+    if (why) {
+      if (v.premi && v.premi.length) why.insertAdjacentHTML('beforebegin', premiHTML(v));
+      why.insertAdjacentHTML('afterend', schedaHTML(v));
+    }
 
-      /* ===================== disegno ========================================= */
-      function qtaHTML(nome, piccolo) {
-        var q = qta(nome);
-        return '<div class="pap-qty" role="group" aria-label="Quantità per ' + esc(nome) + '">' +
-          '<button type="button" data-pap-meno="' + esc(nome) + '" aria-label="Togli una bottiglia">&minus;</button>' +
-          '<span data-pap-q="' + esc(nome) + '">' + q + '</span>' +
-          '<button type="button" data-pap-piu="' + esc(nome) + '" aria-label="Aggiungi una bottiglia">&plus;</button></div>';
-      }
+    // 6 · acquisto diretto: il link Amazon non ha senso per queste etichette
+    Array.prototype.forEach.call(el.querySelectorAll('a.fw-buy, a.fw-cf-link'), function (a) { a.remove(); });
+    var acts = el.querySelector('.fw-acts');
+    if (!acts && el.classList.contains('fw-cf-col')) {
+      acts = document.createElement('div'); acts.className = 'fw-acts';
+      el.appendChild(acts);
+    }
+    if (acts && !acts.querySelector('.pap-buy')) {
+      acts.insertAdjacentHTML('afterbegin', pulsanteAcquisto(v));
+    }
+  }
 
-      function cardCatalogo(v) {
-        var q = qta(v.nome);
-        return '<article class="pap-card">' +
-          '<div class="pap-shot">' + fotoHTML(v) + '</div>' +
-          '<h3 class="serif-font">' + esc(v.nome) + '</h3>' +
-          '<p class="pap-uva">' + esc(v.vitigno || '') + '</p>' +
-          '<p class="pap-den">' + esc(v.denominazione || '') + '</p>' +
-          premiHTML(v) +
-          '<p class="pap-prezzo">' + prezzoHTML(v) + '</p>' +
-          (statoTesto(v) ? '<p class="pap-stato' + (disponibilita(v) === 'no' ? ' is-off' : '') + '">' + esc(statoTesto(v)) + '</p>' : '') +
-          schedaHTML(v) +
-          '<div class="pap-foot">' + (disponibilita(v) === 'no' ? '' : qtaHTML(v.nome)) +
-          pulsanteAcquisto(v) +
-          '</div></article>';
-      }
+  var SEL = '.fw-res, .fw-cf-col';
+  function decora(root) {
+    if (!root || root.nodeType !== 1) return;
+    if (root.matches && root.matches(SEL)) decoraUna(root);
+    if (root.querySelectorAll) Array.prototype.forEach.call(root.querySelectorAll(SEL), decoraUna);
+  }
 
-      function disegnaCatalogo() {
-        var g = $('pap-grid'); if (!g) return;
-        g.innerHTML = PAP.vini.map(cardCatalogo).join('');
-        var cond = $('pap-condizioni');
-        if (cond && !cond.innerHTML) cond.innerHTML = infoAcquistoHTML();
-      }
-
-      function disegnaCarrello() {
-        if (!body) return;
-        if (!carrello.length) {
-          body.innerHTML = '<p class="pap-vuoto">Non hai ancora scelto nessuna etichetta.<br>Aggiungi i vini che ti interessano: li metteremo tutti in un unico messaggio per la cantina.</p>';
-          foot.innerHTML = '<button type="button" class="pap-back" data-pap-catalogo>Vedi le etichette di ' + esc(C.nome) + '</button>';
-          return;
-        }
-        body.innerHTML = carrello.map(function (r) {
-          var v = PAP.indice[r.nome];
-          var riga = (typeof v.prezzo === 'number' && r.q > 1)
-            ? eur(prezzoPrivati(v)) + ' × ' + r.q + ' = <strong>' + eur(prezzoPrivati(v) * r.q) + '</strong> IVA inclusa'
-            : esc(prezzoTesto(v));
-          return '<div class="pap-riga">' +
-            '<div class="pap-mini">' + fotoHTML(v) + '</div>' +
-            '<div><h3 class="serif-font">' + esc(v.nome) + '</h3>' +
-            '<p class="pap-sub">' + esc(v.denominazione || '') + '</p>' +
-            '<p class="pap-costo">' + riga + '</p>' +
-            '<div class="pap-row">' + qtaHTML(r.nome) +
-            '<button type="button" class="pap-del" data-pap-del="' + esc(r.nome) + '">Togli</button></div></div></div>';
-        }).join('');
-
-        var n = bottiglie();
-        foot.innerHTML =
-          '<p class="pap-tot"><span>' + n + (n === 1 ? ' bottiglia' : ' bottiglie') + ' · ' + carrello.length +
-          (carrello.length === 1 ? ' etichetta' : ' etichette') + '</span>' +
-          (tuttiPrezzati() ? '<strong>' + eur(totalePrivati()) + '</strong>' : '<strong>—</strong>') + '</p>' +
-          '<p class="pap-cond">' + (tuttiPrezzati()
-            ? 'Totale indicativo IVA inclusa, spedizione esclusa (listino HO.RE.CA. 2026: ' + eur(imponibile()) + ' IVA esclusa).'
-            : 'Alcune etichette non hanno un prezzo a listino: sarà la cantina a indicartelo.') +
-          ' Prezzo finale e disponibilità li conferma la cantina.</p>' +
-          infoAcquistoHTML() +
-          '<details class="pap-anteprima"><summary>Vedi il messaggio che verrà inviato</summary>' +
-          '<pre>' + esc(messaggio()) + '</pre></details>' +
-          '<a class="pap-wa" href="' + esc(linkWhatsApp()) + '" target="_blank" rel="noopener noreferrer" data-pap-wa>' +
-          '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i>Invia richiesta su WhatsApp</a>' +
-          '<button type="button" class="pap-back" data-pap-catalogo>Torna al catalogo e continua a scegliere</button>';
-      }
-
-      function disegnaFab() {
-        if (!fab) return;
-        var n = bottiglie();
-        fab.className = 'pap-fab' + (n ? ' on' : '');
-        fab.innerHTML = '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i>La tua richiesta <span class="n">' + n + '</span>';
-        fab.setAttribute('aria-label', 'Apri la richiesta per ' + C.nome + ': ' + n + (n === 1 ? ' bottiglia' : ' bottiglie'));
-      }
-
-      function aggiornaStatiPulsanti() {
-        Array.prototype.forEach.call(document.querySelectorAll('[data-pap-q]'), function (s) {
-          s.textContent = qta(s.getAttribute('data-pap-q'));
-        });
-        Array.prototype.forEach.call(document.querySelectorAll('[data-pap-add]'), function (b) {
-          var n = b.getAttribute('data-pap-add'), dentro = qta(n) > 0;
-          b.classList.toggle('is-in', dentro);
-          b.innerHTML = '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i>' + (dentro ? 'Nella richiesta' : (b.getAttribute('data-pap-label') || 'Acquista'));
-        });
-      }
-
-      function disegnaTutto() {
-        aggiornaStatiPulsanti(); disegnaFab();
-        if (aperto) disegnaCarrello();
-      }
-
-      /* ===================== schede nei risultati ============================= */
-      function vinoDi(el) {
-        var h = el.querySelector('.fw-heart'), nome = h && h.getAttribute('data-nome');
-        if (!nome) { var t = el.querySelector('h3'); nome = t ? t.textContent.trim() : ''; }
-        return PAP.indice[nome] || null;
-      }
-
-      function decoraUna(el) {
-        if (el.dataset.pap) return;
-        var v = vinoDi(el); if (!v) return;
-        el.dataset.pap = '1';
-
-        // 1 · fotografia originale al posto della bottiglia disegnata
-        var box = el.querySelector(':scope > .fw-bottle');
-        if (!box) {
-          box = document.createElement('div');
-          box.className = 'fw-bottle'; box.setAttribute('aria-hidden', 'true');
-          el.insertAdjacentElement('afterbegin', box);
-        }
-        if (v.foto && !box.querySelector('.pap-foto')) box.innerHTML = fotoHTML(v);
-        else if (!v.foto && !box.innerHTML) box.innerHTML = fallbackSvg(v);
-
-        // 2 · provenienza dichiarata
-        var titolo = el.querySelector('h3');
-        if (titolo && !el.querySelector('.pap-flag')) {
-          titolo.insertAdjacentHTML('beforebegin',
-            '<button type="button" class="pap-flag" data-pap-apri title="Vedi tutte le etichette di ' + esc(C.nome) + '">' +
-            '<i class="fa-solid fa-award" aria-hidden="true"></i>' + esc(C.nomeBreve) + ' · Cantina partner</button>');
-        }
-
-        // 3 · prezzo: quello reale del listino della cantina, dichiarato come tale
-        var p = el.querySelector('.fw-price');
-        if (p) {
-          p.innerHTML = (typeof v.prezzo === 'number')
-            ? 'Prezzo: <strong>' + eur(prezzoPrivati(v)) + '</strong> <span style="font-size:.84rem;color:#7A6E70;">(750 mL, IVA inclusa, spedizione esclusa · HO.RE.CA. ' + eur(v.prezzo) + ' IVA esclusa)</span>'
-            : 'Prezzo <strong>su richiesta</strong> <span style="font-size:.84rem;color:#7A6E70;">(etichetta non presente nel listino 2026)</span>';
-        }
-        var dd = el.querySelector('dl dd');
-        if (el.classList.contains('fw-cf-col') && dd) dd.textContent = (typeof v.prezzo === 'number')
-          ? eur(prezzoPrivati(v)) + ' IVA inclusa (HO.RE.CA. ' + eur(v.prezzo) + ' IVA esclusa)'
-          : 'su richiesta';
-
-        // 4 · note di degustazione: mai un ripiego generico sulle etichette senza scheda
-        if (v.senzaScheda) {
-          var small = el.querySelector('.fw-why small');
-          if (small) small.textContent = 'Note di degustazione non pubblicate dalla cantina per questa etichetta.';
-        }
-
-        // 5 · premi documentati e scheda tecnica completa
-        var why = el.querySelector('.fw-why');
-        if (why) {
-          if (v.premi && v.premi.length) why.insertAdjacentHTML('beforebegin', premiHTML(v));
-          why.insertAdjacentHTML('afterend', schedaHTML(v));
-        }
-
-        // 6 · acquisto diretto: il link Amazon non ha senso per queste etichette
-        Array.prototype.forEach.call(el.querySelectorAll('a.fw-buy, a.fw-cf-link'), function (a) { a.remove(); });
-        var acts = el.querySelector('.fw-acts');
-        if (!acts && el.classList.contains('fw-cf-col')) {
-          acts = document.createElement('div'); acts.className = 'fw-acts';
-          el.appendChild(acts);
-        }
-        if (acts && !acts.querySelector('.pap-buy')) {
-          acts.insertAdjacentHTML('afterbegin', pulsanteAcquisto(v));
-        }
-      }
-
-      var SEL = '.fw-res, .fw-cf-col';
-      function decora(root) {
-        if (!root || root.nodeType !== 1) return;
-        if (root.matches && root.matches(SEL)) decoraUna(root);
-        if (root.querySelectorAll) Array.prototype.forEach.call(root.querySelectorAll(SEL), decoraUna);
-      }
-
-      /* ===================== eventi =========================================== */
-      document.addEventListener('click', function (e) {
-        var t = e.target.closest ? e.target : null; if (!t) return;
-        var b;
-        if ((b = t.closest('[data-pap-add]'))) {
-          var n = b.getAttribute('data-pap-add');
-          if (qta(n)) { apriCarrello(); return; }
-          setQta(n, 1); apriCarrello();
-          track('pap_add', { vino: n }); return;
-        }
-        if ((b = t.closest('[data-pap-piu]'))) { var k = b.getAttribute('data-pap-piu'); setQta(k, qta(k) + 1); return; }
-        if ((b = t.closest('[data-pap-meno]'))) { var m = b.getAttribute('data-pap-meno'); setQta(m, qta(m) - 1); return; }
-        if ((b = t.closest('[data-pap-del]'))) { setQta(b.getAttribute('data-pap-del'), 0); return; }
-        if ((b = t.closest('[data-pap-catalogo]'))) { chiudiCarrello(); window.apriPoggioAlPino(); return; }
-        if ((b = t.closest('[data-pap-apri]'))) { window.apriPoggioAlPino(); track('pap_apri_da_scheda'); return; }
-        if ((b = t.closest('[data-pap-wa]'))) {
-          b.setAttribute('href', linkWhatsApp());
-          registra({
-            codice: codiceRichiesta(),
-            data: new Date().toISOString(),
-            etichette: carrello.length,
-            bottiglie: bottiglie(),
-            valore: tuttiPrezzati() ? Math.round(imponibile() * 100) / 100 : null,
-            vini: carrello.map(function (r) { return r.nome + ' x' + r.q; }).join(', '),
-            pagina: (function () { try { return location.hostname; } catch (e) { return ''; } })()
-          });
-          return;
-        }
-        // «Mostra altre opzioni» inserisce nuove schede: completale subito
-        if (t.closest('#lista-vini') || t.closest('#risultati')) {
-          decoraSubito(); setTimeout(decoraSubito, 0);
-        }
+  /* ===================== eventi =========================================== */
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target : null; if (!t) return;
+    var b;
+    if ((b = t.closest('[data-pap-add]'))) {
+      var n = b.getAttribute('data-pap-add');
+      if (qta(n)) { apriCarrello(); return; }
+      setQta(n, 1); apriCarrello();
+      track('pap_add', { vino: n }); return;
+    }
+    if ((b = t.closest('[data-pap-piu]'))) { var k = b.getAttribute('data-pap-piu'); setQta(k, qta(k) + 1); return; }
+    if ((b = t.closest('[data-pap-meno]'))) { var m = b.getAttribute('data-pap-meno'); setQta(m, qta(m) - 1); return; }
+    if ((b = t.closest('[data-pap-del]'))) { setQta(b.getAttribute('data-pap-del'), 0); return; }
+    if ((b = t.closest('[data-pap-catalogo]'))) {
+      // si resta sul catalogo aperto; altrimenti si va a quello della cantina scelta, o alla pagina delle cantine
+      chiudiCarrello();
+      if (CANTINE.some(function (k) { var x = $(k.sezione); return x && x.style.display === 'block'; })) return;
+      var sc = cantineScelte();
+      if (sc.length === 1) window[sc[0].apri](); else if (window.apriCantinePartner) window.apriCantinePartner(); else window[CANTINE[0].apri]();
+      return;
+    }
+    if ((b = t.closest('[data-pap-apri]'))) { window[PER_ID[b.getAttribute('data-pap-apri')].apri](); track('pap_apri_da_scheda', { cantina: b.getAttribute('data-pap-apri') }); return; }
+    if ((b = t.closest('[data-pap-wa]'))) {
+      var k = PER_ID[b.getAttribute('data-pap-wa')];
+      b.setAttribute('href', linkWhatsApp(k));
+      registra({
+        cantina: k.id,
+        codice: codiceRichiesta(k),
+        data: new Date().toISOString(),
+        etichette: righe(k).length,
+        bottiglie: bottiglie(k),
+        valore: tuttiPrezzati(k) ? Math.round(totaleDi(k) * 100) / 100 : null,
+        vini: righe(k).map(function (r) { return r.nome + ' x' + r.q; }).join(', '),
+        pagina: (function () { try { return location.hostname; } catch (e) { return ''; } })()
       });
+      return;
+    }
+    // «Mostra altre opzioni» inserisce nuove schede: completale subito
+    if (t.closest('#lista-vini') || t.closest('#risultati')) {
+      decoraSubito(); setTimeout(decoraSubito, 0);
+    }
+  });
 
-      /* ===================== sezione catalogo ================================= */
-      var nascondi = function (id) { var e = $(id); if (e) e.style.display = 'none'; };
+  /* ===================== sezione catalogo ================================= */
+  var nascondi = function (id) { var e = $(id); if (e) e.style.display = 'none'; };
+  var nascondiCataloghi = function () { CANTINE.forEach(function (k) { nascondi(k.sezione); }); };
 
-      if (typeof window.nascondiExtra === 'function') {
-        var ne = window.nascondiExtra;
-        window.nascondiExtra = function () { nascondi(SEC); return ne.apply(this, arguments); };
-      }
-      if (typeof window.tornaAllaHome === 'function') {
-        var th = window.tornaAllaHome;
-        window.tornaAllaHome = function () {
-          nascondi(SEC);
-          try { if (location.hash === HASH) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
-          return th.apply(this, arguments);
-        };
-      }
+  if (typeof window.nascondiExtra === 'function') {
+    var ne = window.nascondiExtra;
+    window.nascondiExtra = function () { nascondiCataloghi(); return ne.apply(this, arguments); };
+  }
+  if (typeof window.tornaAllaHome === 'function') {
+    var th = window.tornaAllaHome;
+    window.tornaAllaHome = function () {
+      nascondiCataloghi();
+      try { if (CANTINE.some(function (k) { return location.hash === k.hash; })) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+      return th.apply(this, arguments);
+    };
+  }
 
-      window.apriPoggioAlPino = function () {
-        if (typeof nascondiExtra === 'function') nascondiExtra();
-        ['hero-trust', 'risultati', 'loading-screen', 'sezione-profilo', 'sezione-confronta',
-         'sezione-tavola', 'fw-gusto', 'sezione-f-restaurant'].forEach(nascondi);
-        var s = $(SEC); if (!s) return;
-        disegnaCatalogo();
-        s.style.display = 'block';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        track('pap_catalogo_open');
-      };
+  CANTINE.forEach(function (k) {
+    window[k.apri] = function () {
+      if (typeof nascondiExtra === 'function') nascondiExtra();
+      ['hero-trust', 'risultati', 'loading-screen', 'sezione-profilo', 'sezione-confronta',
+       'sezione-tavola', 'fw-gusto', 'sezione-f-restaurant'].forEach(nascondi);
+      var s = $(k.sezione); if (!s) return;
+      disegnaCatalogo(k);
+      s.style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      track('pap_catalogo_open', { cantina: k.id });
+    };
+  });
 
-      /* ===================== valorizzazione in «Un'altra buona scelta» ======== */
-      // fw5 chiama fw4.prepara al momento del clic: sostituire la proprietà basta
-      // a far valere il bonus partner anche nelle opzioni aggiuntive.
-      if (window.fw4 && typeof window.fw4.prepara === 'function' && window.PAP_RANK) {
-        var prep = window.fw4.prepara;
-        window.fw4.prepara = function (lista, escludi) {
-          var out = prep.call(this, lista, escludi);
-          try { return window.PAP_RANK.riordina(out); } catch (e) { return out; }
-        };
-      }
+  /* ===================== valorizzazione in «Un'altra buona scelta» ======== */
+  // fw5 chiama fw4.prepara al momento del clic: sostituire la proprietà basta
+  // a far valere il bonus partner anche nelle opzioni aggiuntive.
+  if (window.fw4 && typeof window.fw4.prepara === 'function' && window.PAP_RANK) {
+    var prep = window.fw4.prepara;
+    window.fw4.prepara = function (lista, escludi) {
+      var out = prep.call(this, lista, escludi);
+      try { return window.PAP_RANK.riordina(out); } catch (e) { return out; }
+    };
+  }
 
-      /* ===================== decorazione immediata ============================
-         L'observer resta come rete di sicurezza, ma le schede dei risultati e del
-         confronto vengono completate nello stesso istante in cui sono disegnate:
-         nessun lampeggio fra la bottiglia disegnata e la fotografia reale.       */
-      function decoraSubito() {
-        ['lista-vini', 'cf-out', 'fw-sett-out', 'tv-out'].forEach(function (id) { decora($(id)); });
-      }
-      var gc = window.generaCards;
-      if (typeof gc === 'function') {
-        window.generaCards = function () {
-          var r = gc.apply(this, arguments);
-          try { decoraSubito(); } catch (e) {}
-          return r;
-        };
-      }
-      var ec = window.eseguiConfronto;
-      if (typeof ec === 'function') {
-        window.eseguiConfronto = function () {
-          var r = ec.apply(this, arguments);
-          try { decoraSubito(); } catch (e) {}
-          return r;
-        };
-      }
+  /* ===================== decorazione immediata ============================
+     L'observer resta come rete di sicurezza, ma le schede dei risultati e del
+     confronto vengono completate nello stesso istante in cui sono disegnate:
+     nessun lampeggio fra la bottiglia disegnata e la fotografia reale.       */
+  function decoraSubito() {
+    ['lista-vini', 'cf-out', 'fw-sett-out', 'tv-out'].forEach(function (id) { decora($(id)); });
+  }
+  var gc = window.generaCards;
+  if (typeof gc === 'function') {
+    window.generaCards = function () {
+      var r = gc.apply(this, arguments);
+      try { decoraSubito(); } catch (e) {}
+      return r;
+    };
+  }
+  var ec = window.eseguiConfronto;
+  if (typeof ec === 'function') {
+    window.eseguiConfronto = function () {
+      var r = ec.apply(this, arguments);
+      try { decoraSubito(); } catch (e) {}
+      return r;
+    };
+  }
 
-      /* ===================== ricerca libera: vitigni e denominazioni ==========
-         Si attiva solo quando la ricerca esistente non ha trovato nulla: cerca
-         «mammolo», «colorino», «terracotta», «poggio al pino» fra i dati della
-         cantina invece di lasciare l'utente davanti a un vicolo cieco.          */
-      var norm = function (s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
-      var cs = window.cercaTestoLibero;
-      if (typeof cs === 'function') {
-        window.cercaTestoLibero = function () {
-          var r = cs.apply(this, arguments);
-          try {
-            var inp = $('ricerca-libera'), q = inp ? inp.value.trim() : '';
-            var lista = $('lista-vini');
-            if (!q || !lista) return r;
-            var schede = lista.querySelectorAll('.fw-res');
-            var vuoto = schede.length === 1 && !schede[0].querySelector('.fw-heart');
-            if (!vuoto) return r;
-            var nq = norm(q);
-            var trovati = PAP.vini.filter(function (v) {
-              return norm([v.nome, v.nomeEtichetta, v.vitigno, v.denominazione, v.cantina, v.aroma, v.vinificazione, v.regione].join(' ')).indexOf(nq) > -1;
-            });
-            if (!trovati.length) return r;
-            window.generaCards(trovati, false, 0);
-            var head = lista.querySelector('.fw-res-head');
-            if (head) head.insertAdjacentHTML('afterend', '<li class="fw-note" role="status">Nel resto del database non c’è nulla per «' + esc(q) + '». Queste etichette di ' + esc(C.nome) + ', cantina partner di FORWINE, corrispondono alla ricerca.</li>');
-            track('pap_search_fallback', { q: q.slice(0, 40), n: trovati.length });
-          } catch (e) {}
-          return r;
-        };
-      }
+  /* ===================== ricerca libera: vitigni e denominazioni ==========
+     Si attiva solo quando la ricerca esistente non ha trovato nulla: cerca
+     «mammolo», «colorino», «terracotta», «poggio al pino» fra i dati della
+     cantina invece di lasciare l'utente davanti a un vicolo cieco.          */
+  var norm = function (s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
+  var cs = window.cercaTestoLibero;
+  if (typeof cs === 'function') {
+    window.cercaTestoLibero = function () {
+      var r = cs.apply(this, arguments);
+      try {
+        var inp = $('ricerca-libera'), q = inp ? inp.value.trim() : '';
+        var lista = $('lista-vini');
+        if (!q || !lista) return r;
+        var schede = lista.querySelectorAll('.fw-res');
+        var vuoto = schede.length === 1 && !schede[0].querySelector('.fw-heart');
+        if (!vuoto) return r;
+        var nq = norm(q);
+        var trovati = [];
+        CANTINE.forEach(function (k) { trovati = trovati.concat(k.dati.vini); });
+        trovati = trovati.filter(function (v) {
+          return norm([v.nome, v.nomeEtichetta, v.vitigno, v.denominazione, v.cantina, v.abbinamentoCantina, v.aroma, v.vinificazione, v.regione].join(' ')).indexOf(nq) > -1;
+        });
+        if (!trovati.length) return r;
+        window.generaCards(trovati, false, 0);
+        var head = lista.querySelector('.fw-res-head');
+        if (head) head.insertAdjacentHTML('afterend', '<li class="fw-note" role="status">Nel resto del database non c’è nulla per «' + esc(q) + '». Queste etichette delle cantine partner di FORWINE corrispondono alla ricerca.</li>');
+        track('pap_search_fallback', { q: q.slice(0, 40), n: trovati.length });
+      } catch (e) {}
+      return r;
+    };
+  }
 
-      /* ===================== avvio ============================================ */
-      window.PAP_UI = {
-        senzaFoto: function (img) {
-          var box = img.parentNode; if (!box) { img.style.display = 'none'; return; }
-          var nome = (img.getAttribute('alt') || '').replace(/^Bottiglia di /, '').split(',')[0];
-          box.innerHTML = fallbackSvg(PAP.indice[nome] || { nome: nome });
-        },
-        apri: function () { window.apriPoggioAlPino(); },
-        carrello: function () { return carrello.slice(); },
-        messaggio: messaggio
-      };
+  /* ===================== avvio ============================================ */
+  window.PAP_UI = {
+    senzaFoto: function (img) {
+      var box = img.parentNode; if (!box) { img.style.display = 'none'; return; }
+      var nome = (img.getAttribute('alt') || '').replace(/^Bottiglia di /, '').split(',')[0];
+      box.innerHTML = fallbackSvg(INDICE[nome] || { nome: nome });
+    },
+    apri: function (id) { window[(PER_ID[id] || CANTINE[0]).apri](); },
+    carrello: function () { return carrello.slice(); },
+    messaggio: function (id) { return messaggio(PER_ID[id] || CANTINE[0]); }
+  };
 
-      // Le immagini statiche (home e intestazione del catalogo) prendono la foto incorporata
-      Array.prototype.forEach.call(document.querySelectorAll('img[data-pap-img]'), function (img) {
-        var k = img.getAttribute('data-pap-img'), src = (window.PAP_FOTO || {})[k];
-        if (src) img.src = src; else img.style.display = 'none';
+  // Le immagini statiche (home e intestazione del catalogo) prendono la foto incorporata
+  CANTINE.forEach(function (k) {
+    Array.prototype.forEach.call(document.querySelectorAll('img[' + k.attrFoto + ']'), function (img) {
+      var src = (window[k.foto] || {})[img.getAttribute(k.attrFoto)];
+      if (src) img.src = src; else img.style.display = 'none';
+    });
+  });
+
+  window.papApriDaFooter = function (ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    window.apriPoggioAlPino();
+    track('footer_click', { voce: 'poggio-al-pino' });
+    return false;
+  };
+
+  costruisci();
+  decora(document);
+  disegnaTutto();
+
+  if (window.MutationObserver) {
+    new MutationObserver(function (list) {
+      list.forEach(function (m) {
+        Array.prototype.forEach.call(m.addedNodes, function (n) {
+          if (n.nodeType === 1 && document.documentElement.contains(n)) decora(n);
+        });
       });
+    }).observe(document.body, { childList: true, subtree: true });
+  }
 
-      window.papApriDaFooter = function (ev) {
-        if (ev && ev.preventDefault) ev.preventDefault();
-        window.apriPoggioAlPino();
-        track('footer_click', { voce: 'poggio-al-pino' });
-        return false;
-      };
+  function daHash() { CANTINE.forEach(function (k) { if (location.hash === k.hash) window[k.apri](); }); }
+  window.addEventListener('hashchange', daHash);
+  if (document.readyState === 'complete') daHash(); else window.addEventListener('load', daHash);
 
-      costruisci();
-      decora(document);
-      disegnaTutto();
-
-      if (window.MutationObserver) {
-        new MutationObserver(function (list) {
-          list.forEach(function (m) {
-            Array.prototype.forEach.call(m.addedNodes, function (n) {
-              if (n.nodeType === 1 && document.documentElement.contains(n)) decora(n);
-            });
-          });
-        }).observe(document.body, { childList: true, subtree: true });
-      }
-
-      function daHash() { if (location.hash === HASH) window.apriPoggioAlPino(); }
-      window.addEventListener('hashchange', daHash);
-      if (document.readyState === 'complete') daHash(); else window.addEventListener('load', daHash);
-
-      if (CONF.verifica !== false) {
-        var avvia = function () { setTimeout(mostraVerifica, 4000); };
-        if (document.readyState === 'complete') avvia(); else window.addEventListener('load', avvia);
-      }
-    })();
-    </script>
+  if (CONF.verifica !== false) {
+    var avvia = function () { setTimeout(mostraVerifica, 4000); };
+    if (document.readyState === 'complete') avvia(); else window.addEventListener('load', avvia);
+  }
+})();
+</script>
     <script src="partner-link.js"></script>
     <!-- ============================================================================
          CANTINA PARTNER · CANTINA SESÌ — Interfaccia
@@ -7060,7 +7153,7 @@
         };
       }
       // aprendo una cantina, la pagina d'insieme si chiude
-      ['apriPoggioAlPino', 'apriCantinaSesi'].forEach(function (f) {
+      ['apriPoggioAlPino', 'apriCantinaSesi', 'apriCantinaCamatta'].forEach(function (f) {
         var o = window[f]; if (typeof o !== 'function') return;
         window[f] = function () { nascondi(SEC); return o.apply(this, arguments); };
       });
@@ -7068,7 +7161,7 @@
       window.apriCantinePartner = function () {
         if (typeof nascondiExtra === 'function') nascondiExtra();
         ['hero-trust', 'risultati', 'loading-screen', 'sezione-profilo', 'sezione-confronta',
-         'sezione-tavola', 'fw-gusto', 'sezione-f-restaurant', 'sezione-poggio', 'sezione-sesi'].forEach(nascondi);
+         'sezione-tavola', 'fw-gusto', 'sezione-f-restaurant', 'sezione-poggio', 'sezione-camatta', 'sezione-sesi'].forEach(nascondi);
         var s = $(SEC); if (!s) return;
         s.style.display = 'block';
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -7090,5 +7183,7 @@
     <script src="forwine-plus.js"></script>
     <script src="forwine-home.js"></script>
     <script src="forwine-restyle.js"></script>
+    <script src="forwine-novita.js"></script>
+    
 </body>
 </html>
