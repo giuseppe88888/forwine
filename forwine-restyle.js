@@ -139,10 +139,17 @@
     var li = el('li', 'dm-giostra-li'), box = el('div', 'dm-giostra'), bin = el('ul', 'dm-binario'), com = el('div', 'dm-comandi');
     bin.tabIndex = 0; bin.setAttribute('aria-label', 'Vini consigliati, scorri di lato');
     com.innerHTML = '<span class="dm-cnt" aria-live="polite"></span><div class="dm-traccia" role="presentation"><i></i></div>';
+    /* computer: frecce ai lati della scheda (sul telefono si scorre col dito) */
+    var freccia = function (cls, nome, d) {
+      var b = el('button', 'dm-fr ' + cls); b.type = 'button'; b.setAttribute('aria-label', nome);
+      b.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
+      return b;
+    };
+    var prec = freccia('dm-fr-prec', 'Vino precedente', 'M15 5l-7 7 7 7'), succ = freccia('dm-fr-succ', 'Vino successivo', 'M9 5l7 7-7 7');
     lista.insertBefore(li, sciolte[0]);
     sciolte.forEach(function (c) { c.dataset.dm = 1; bin.appendChild(c); prepara(c); });
-    box.appendChild(bin); li.append(box, com);
-    var carte = Array.from(bin.children), ora = -1, attesa = false;
+    box.appendChild(bin); li.append(box, prec, succ, com);
+    var carte = Array.from(bin.children), ora = -1, meta = 0, attesa = false;
     var conta = com.querySelector('.dm-cnt'), traccia = com.querySelector('.dm-traccia'), barra = traccia.firstChild;
     function segna() {
       attesa = false;
@@ -156,46 +163,100 @@
       });
       if (best === ora) return;
       ora = best;
+      if (!bin._anim) meta = best;
+      prec.disabled = best === 0; succ.disabled = best === carte.length - 1;
       carte.forEach(function (c, i) { c.classList.toggle('dm-attiva', i === best); });
       box.style.setProperty('--dm-scena', carte[best].dataset.scena);
       conta.textContent = (best + 1) + ' di ' + carte.length;
     }
     function vai(i, ms) {
-      var c = carte[Math.max(0, Math.min(carte.length - 1, i))];
+      meta = Math.max(0, Math.min(carte.length - 1, i));
+      var c = carte[meta];
       scorri(bin, c.offsetLeft - (bin.clientWidth - c.offsetWidth) / 2, ms || 720);
     }
     bin.addEventListener('scroll', function () { if (!attesa) { attesa = true; requestAnimationFrame(segna); } }, { passive: true });
-    bin.addEventListener('keydown', function (e) {
-      if (e.target !== bin) return;
-      if (e.key === 'ArrowRight') { e.preventDefault(); vai(ora + 1); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); vai(ora - 1); }
+    /* si parte sempre dal vino verso cui si sta già andando: più clic veloci = più vini avanti, senza saltarne */
+    function passo(n) { vai((bin._anim ? meta : ora) + n, 480); }
+    prec.addEventListener('click', function () { passo(-1); });
+    succ.addEventListener('click', function () { passo(1); });
+    /* frecce della tastiera: valgono appena il carosello è sullo schermo, senza doverci cliccare sopra */
+    document.addEventListener('keydown', function tasti(e) {
+      if (!li.isConnected) { document.removeEventListener('keydown', tasti); return; }
+      if ((e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented) return;
+      if (!visibile || document.documentElement.classList.contains('dm-blocco')) return;
+      if (e.target.closest && e.target.closest('input,textarea,select,[role="dialog"],[role="tab"],[contenteditable]')) return;
+      e.preventDefault(); ultimo = Date.now(); passo(e.key === 'ArrowRight' ? 1 : -1);
     });
-    /* tocca la barra per saltare a un punto */
-    traccia.addEventListener('click', function (e) {
-      var r = traccia.getBoundingClientRect();
-      vai(Math.floor((e.clientX - r.left) / r.width * carte.length));
+    /* rotella di lato, Maiusc + rotella o due dita sul touchpad: un gesto = un vino. In verticale scorre la pagina. */
+    var somma = 0, ultimaRotella = 0, ultimoScatto = 0, forza = 0, scattato = false;
+    bin.addEventListener('wheel', function (e) {
+      var dx = e.deltaX || (e.shiftKey ? e.deltaY : 0);
+      if (e.ctrlKey || Math.abs(dx) <= Math.abs(e.shiftKey ? 0 : e.deltaY)) return;
+      e.preventDefault();
+      if (e.deltaMode === 1) dx *= 30;
+      var t = Date.now(), m = Math.abs(dx);
+      if (t - ultimaRotella > 160 || (scattato && t - ultimoScatto > 420 && m >= forza)) { somma = 0; scattato = false; }
+      ultimaRotella = t; forza = m;
+      if (scattato) return; /* è l'inerzia del touchpad: il vino è già cambiato */
+      somma += dx;
+      if (Math.abs(somma) >= 30) { scattato = true; ultimoScatto = t; passo(somma > 0 ? 1 : -1); }
+    }, { passive: false });
+    /* barra: si clicca in un punto oppure si trascina il cursore */
+    var suBarra = false;
+    function daBarra(x) {
+      var r = traccia.getBoundingClientRect(), w = r.width / carte.length;
+      return Math.max(0, Math.min(1, (x - r.left - w / 2) / Math.max(1, r.width - w)));
+    }
+    function fermaCorsa() { if (bin._anim) { cancelAnimationFrame(bin._anim); bin._anim = 0; bin.classList.remove('dm-vola'); } }
+    traccia.addEventListener('pointerdown', function (e) {
+      if (e.button) return;
+      e.preventDefault(); fermaCorsa();
+      suBarra = { x: e.clientX, mosso: false };
+      try { traccia.setPointerCapture(e.pointerId); } catch (x) {}
     });
-    /* mouse: si trascina come col dito */
+    traccia.addEventListener('pointermove', function (e) {
+      if (!suBarra) return;
+      if (!suBarra.mosso && Math.abs(e.clientX - suBarra.x) < 4) return;
+      suBarra.mosso = true; bin.classList.add('dm-trascina');
+      bin.scrollLeft = daBarra(e.clientX) * (bin.scrollWidth - bin.clientWidth);
+    });
+    function lasciaBarra(e) {
+      if (!suBarra) return;
+      suBarra = false; bin.classList.remove('dm-trascina');
+      if (e.type === 'pointercancel') return vai(ora, 300);
+      vai(Math.round(daBarra(e.clientX) * (carte.length - 1)), 420);
+    }
+    traccia.addEventListener('pointerup', lasciaBarra);
+    traccia.addEventListener('pointercancel', lasciaBarra);
+    /* mouse: si trascina come col dito; basta un gesto corto (60 px), si va sempre al vino accanto */
     var giu = null;
+    bin.addEventListener('dragstart', function (e) { e.preventDefault(); }); /* niente «fantasma» della foto */
     bin.addEventListener('pointerdown', function (e) {
       if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('button,a')) return;
-      if (bin._anim) { cancelAnimationFrame(bin._anim); bin._anim = 0; bin.classList.remove('dm-vola'); }
-      giu = { x: e.clientX, s: bin.scrollLeft, mosso: false };
+      fermaCorsa();
+      giu = { x: e.clientX, s: bin.scrollLeft, da: ora, d: 0, mosso: false };
     });
-    window.addEventListener('pointermove', function (e) {
+    function muovi(e) {
+      if (!li.isConnected) { window.removeEventListener('pointermove', muovi); window.removeEventListener('pointerup', lascia); window.removeEventListener('pointercancel', lascia); return; }
       if (!giu) return;
-      var d = e.clientX - giu.x;
-      if (!giu.mosso && Math.abs(d) > 6) { giu.mosso = true; bin.classList.add('dm-trascina'); }
-      if (giu.mosso) bin.scrollLeft = giu.s - d;
-    });
-    window.addEventListener('pointerup', function () {
+      giu.d = e.clientX - giu.x;
+      if (!giu.mosso && Math.abs(giu.d) > 6) { giu.mosso = true; bin.classList.add('dm-trascina'); }
+      if (giu.mosso) bin.scrollLeft = giu.s - giu.d;
+    }
+    function lascia() {
       if (!giu) return;
-      var m = giu.mosso; giu = null; bin.classList.remove('dm-trascina');
-      if (m) { bin._appenaTrascinato = true; setTimeout(function () { bin._appenaTrascinato = false; }, 60); vai(ora, 420); }
-    });
+      var g = giu; giu = null; bin.classList.remove('dm-trascina');
+      if (!g.mosso) { if (bin.scrollLeft % bin.clientWidth) vai(ora, 300); return; }
+      bin._appenaTrascinato = true; setTimeout(function () { bin._appenaTrascinato = false; }, 60);
+      vai(Math.abs(g.d) > 60 ? g.da + (g.d < 0 ? 1 : -1) : g.da, 420);
+    }
+    window.addEventListener('pointermove', muovi);
+    window.addEventListener('pointerup', lascia);
+    window.addEventListener('pointercancel', lascia);
     bin.addEventListener('click', function (e) { if (bin._appenaTrascinato) { e.preventDefault(); e.stopPropagation(); } }, true);
-    /* scorrimento automatico: parte dopo 15 secondi che nessuno tocca nulla, poi un vino ogni 6 secondi */
-    var ultimo = Date.now(), visibile = false;
+    /* scorrimento automatico, solo sul telefono: parte dopo 15 secondi che nessuno tocca nulla, poi un vino ogni 6 secondi.
+       Al computer no: cambiava vino mentre lo si stava leggendo. */
+    var ultimo = Date.now(), visibile = false, colMouse = matchMedia('(hover:hover) and (pointer:fine)').matches;
     ['pointerdown', 'touchstart', 'wheel', 'keydown', 'pointermove'].forEach(function (n) {
       li.addEventListener(n, function () { ultimo = Date.now(); }, { passive: true });
     });
@@ -203,7 +264,7 @@
     else visibile = true;
     var ritmo = setInterval(function () {
       if (!li.isConnected) { clearInterval(ritmo); return; }
-      if (fermo || document.hidden || !visibile || document.documentElement.classList.contains('dm-blocco')) return;
+      if (fermo || colMouse || document.hidden || !visibile || document.documentElement.classList.contains('dm-blocco')) return;
       var fermi = Date.now() - ultimo;
       if (fermi < 15000 || carte.length < 2) return;
       vai(ora >= carte.length - 1 ? 0 : ora + 1, ora >= carte.length - 1 ? 1100 : 900);
@@ -481,7 +542,12 @@
     input.focus({ preventScroll: true });
   }
   var prima = window.fwApriRicerca;
-  window.fwApriRicerca = function (q) { if (q && prima) return prima.apply(this, arguments); apri(); };
+  window.fwApriRicerca = function (q) {
+    /* senza argomenti si arriva da un indirizzo: /ricerca?q=barolo deve mostrare i risultati */
+    if (typeof q !== 'string') { try { q = new URLSearchParams(location.search).get('q') || ''; } catch (e) { q = ''; } }
+    if (q && prima) return prima.call(this, q);
+    apri();
+  };
 
   /* la lente nella barra della home apre la stessa schermata */
   var lente = document.querySelector('.search-bar-container .search-icon');

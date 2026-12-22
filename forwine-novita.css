@@ -363,7 +363,7 @@ html,body{overflow-x:clip}
 /* corsivo decorativo nei titoli */
 :is(h1,h2,h3) :is(em,i:not([class*="fa-"])){font-style:normal!important}
 /* frecce attaccate ai link */
-:is(a,button):not(.dm-trova):not(.dm-vt-freccia) > i.fa-arrow-right:last-child{display:none!important}
+:is(a,button):not(.dm-trova):not(.dm-vt-freccia):not(.dm-barra button) > i.fa-arrow-right:last-child{display:none!important}
 /* Instagram: una tinta, niente gradiente viola-rosa */
 .dm-ig-foto{background:var(--hm-tinta-ig)!important}
 .dm-vai-ig{background:var(--hm-crema)!important;color:var(--hm-vino)!important}
@@ -478,7 +478,7 @@ html,body{overflow-x:clip}
 @media (max-width:520px){#pap-cart{width:100%}#pap-cart header,#pap-cart .pap-body,#pap-cart footer{padding-left:18px;padding-right:18px}}
 .dm-adv-testo em{font:500 .75rem "Inter",system-ui,sans-serif!important;font-style:normal!important;letter-spacing:0!important;text-transform:none!important}
 /* home più corta */
-html:not(.nv-tutto) .fw-below>:not(#fw-settimana){display:none!important}
+html:not(.nv-tutto) .fw-below>:not(#fw-settimana):not(.nv-altro){display:none!important}
 html:not(.nv-tutto) .fw-below~#faq,html:not(.nv-tutto) #faq,html:not(.nv-tutto) #faq~.fw-cantine{display:none!important}
 .dm-ig,.fw-block.fw-ig{display:none!important}
 .nv-altro{justify-content:center;flex-wrap:wrap;gap:12px;padding:10px 16px 120px}
@@ -530,3 +530,84 @@ html.nv-filtrato #lista-vini li:has(>.fw-more){display:none}
 #cp-home .cp-tile-logo img{width:auto!important;height:auto!important;max-width:100%!important;max-height:62px!important;object-fit:contain;mix-blend-mode:multiply}
 #cp-home .cp-tile-reg,#cp-home .cp-tile-go{display:none!important}
 @media (max-width:700px){#cp-home .cp-port{gap:10px!important}#cp-home .cp-tile{height:74px;padding:10px 12px!important}#cp-home .cp-tile-logo img{max-height:52px!important}}
+
+/* ====================================================================================
+   Verifica del 22/12/2026: testi e icone che sparivano sul fondo, allineamenti, carosello.
+   Sta in fondo apposta: corregge i conflitti fra i gruppi «Hallmark» qui sopra.
+   Attenzione: forwine-restyle.js ridipinge in bordeaux ogni oro dei fogli di stile (es. #E3C98D, #D2B16A):
+   sui fondi scuri diventava bordeaux su bordeaux. Per i testi chiari su scuro usare #E7D8C3 o #F3ECE2.
+   ==================================================================================== */
+/* pulsanti pieni: il fondo tornava chiaro sotto al testo chiaro */
+.btn-torna-home,.fw-ig-a.fw-ig-a--main{background:var(--hm-vino)!important;border:1px solid var(--hm-vino)!important;color:var(--hm-carta-testo)!important;box-shadow:none!important}
+.btn-torna-home:hover,.fw-ig-a.fw-ig-a--main:hover{background:#2D1216!important;border-color:#2D1216!important}
+#modal-dna .fwd-btn.fwd-btn--sec{color:var(--hm-vino)!important}
+/* icone su fondo bordeaux */
+.dm-barra button i,.fw-hub-tab[aria-selected="true"] i{color:var(--hm-crema)!important}
+.fw-verdetto .fw-verdetto-k{color:#E7D8C3!important}
+.pap-fab{border:1px solid rgba(243,236,226,.55)!important}
+.pap-fab .n{background:var(--hm-crema)!important;color:var(--hm-vino)!important}
+#sezione-f-restaurant .fr-fig figcaption i{color:#E7D8C3!important}
+/* grigi e ori troppo chiari */
+.pap-note,.cp-home .cp-home-note,.pap-cart .pap-del,#sezione-f-restaurant .fr-plan-pick-hint{color:#6A5E60!important}
+.fw2m-h{color:#7D5D1C!important}
+.pap-cart .pap-wa{background:#0E6F63!important}
+.pap-cart .pap-wa:hover{background:#0A574E!important}
+/* link rimasti nel blu del browser */
+.pap-note a,#fw-ig-benvenuto a:not(.fw-ig-a){color:var(--hm-vino)}
+
+/* home: le foto dei piatti partono tutte alla stessa altezza */
+.fw-hero #fase-1 .options-grid .choice-card.dm-foto{justify-content:flex-start!important}
+/* banner in basso, computer: la × non copre più il pulsante */
+@media (hover:hover) and (pointer:fine){.dm-adv.dm-fisso .dm-bn-slide{padding-right:42px}}
+/* Tavola: con le cifre «antiche» il numero scendeva sopra la parola «persone» */
+.dm-tondo output b{font-variant-numeric:lining-nums tabular-nums}
+
+/* carosello dei vini */
+#lista-vini .dm-giostra-li{position:relative;max-width:980px;margin-left:auto;margin-right:auto}
+#lista-vini .dm-binario img{-webkit-user-drag:none}
+.dm-traccia{height:28px;border-radius:0;overflow:visible;background:linear-gradient(var(--dm-filo),var(--dm-filo)) center/100% 8px no-repeat;touch-action:none}
+.dm-traccia i{top:10px;bottom:10px}
+.dm-fr{display:none}
+@media (hover:hover) and (pointer:fine){
+  #lista-vini .dm-binario{user-select:none}
+  .dm-traccia{cursor:grab}.dm-traccia:active{cursor:grabbing}
+  .dm-traccia:hover i{background:#2D1216}
+  .dm-fr{display:grid;place-items:center;position:absolute;z-index:4;top:246px;width:48px;height:48px;padding:0;border:1px solid var(--hm-vino);border-radius:50%;background:var(--hm-carta);color:var(--hm-vino);cursor:pointer;transition:background-color .2s,color .2s,opacity .2s}
+  .dm-fr-prec{left:-68px}.dm-fr-succ{right:-68px}
+  .dm-fr:hover:not(:disabled){background:var(--hm-vino);color:var(--hm-crema)}
+  .dm-fr:focus-visible{outline:2px solid var(--hm-vino);outline-offset:3px}
+  .dm-fr:disabled{opacity:.3;cursor:default}
+}
+/* finestra stretta: non c'è posto ai lati, le frecce stanno a cavallo del bordo */
+@media (hover:hover) and (pointer:fine) and (max-width:1000px){.dm-fr-prec{left:-14px}.dm-fr-succ{right:-14px}}
+
+/* cantine, telefono: «Acquista» largo quanto la scheda e premi allineati al resto */
+@media (max-width:600px){
+  .pap-page .pap-grid .pap-card .pap-foot>:nth-child(3):last-child{grid-column:1/-1}
+  .pap-page .pap-grid .pap-card .pap-premi{padding:0!important}
+}
+.ses-head-cta{margin-top:0!important}
+/* «Hai visto il reel?», telefono: riquadro d'esempio leggibile sopra la foto */
+@media (max-width:900px){
+  .fw2-ig .fw2-esempio{background:var(--hm-vino);border-color:var(--hm-vino);border-radius:6px}
+  .fw2-ig .fw2-esempio .k{color:#E7D8C3!important}
+  #sezione-f-restaurant .fr-hero-facts i{color:#E7D8C3!important}
+}
+#sezione-f-restaurant .fr-collab .fr-mail a{color:#E7D8C3!important}
+/* cuore vuoto più visibile (quello pieno resta rosso) */
+.fw-heart i.fa-regular{color:#7A6E70}
+/* «Domande, strumenti e altro» e «Diventa cantina partner»: al centro; sul telefono le domande non ci sono, resta solo il secondo */
+.fw-below>.nv-altro{display:flex!important;width:100%;box-sizing:border-box;margin:0 auto!important;padding-bottom:60px}
+@media (max-width:700px){.fw-v2 .nv-altro .nv-vuoto{display:none}}
+/* la Tavola pronta: titolo leggibile sopra la foto */
+.dm-apparecchiata::before{background:linear-gradient(rgba(243,236,226,.86),rgba(243,236,226,.8)),url(/img/restyle/tavola.webp) center top/cover!important}
+/* «La mia cantina» usa la stessa area dei risultati: lì «Modifica parametri» non c'entra */
+main:has(#fw-gusto[style*="block"]) #risultati .results-actions .btn-secondary{display:none}
+/* profilo, telefono: «Esci» restava fuori dallo schermo */
+@media (max-width:768px){.dash-sidebar{flex-wrap:wrap}.dash-sidebar .dash-nav-btn{margin-top:0!important}}
+/* Tavola: il numero al centro del piatto (i segnaposto occupavano una riga della griglia) */
+.dm-posti{position:absolute;inset:0}
+.btn-torna-home,.results-actions .btn-secondary{justify-content:center;text-align:center}
+.fw2-ig .fw2-esempio{margin-bottom:12px}
+#faq{scroll-margin-top:110px}
+#fw-verdetto{scroll-margin-top:96px}

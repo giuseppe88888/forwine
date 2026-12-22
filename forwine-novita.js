@@ -18,6 +18,7 @@
     var faq = $('faq'), ultimo = faq && faq.nextElementSibling;
     (ultimo || faq || sotto).after(barra);
     var apre = barra.firstChild;
+    window.nvApriTutto = function () { if (!document.documentElement.classList.contains('nv-tutto')) apre.click(); };
     apre.addEventListener('click', function () {
       var si = document.documentElement.classList.toggle('nv-tutto');
       apre.setAttribute('aria-expanded', si);
@@ -182,7 +183,10 @@
     }), n, lista = [];
     while ((n = w.nextNode())) lista.push(n);
     lista.forEach(function (t) {
-      t.nodeValue = t.nodeValue.replace(/\s*\u00B7\s*/g, ', ').replace(/^, /, '').replace(/, $/, '');
+      var x = t.nodeValue.replace(/\s*\u00B7\s*/g, ', ');
+      if (!t.previousSibling) x = x.replace(/^, /, '');   /* dopo un grassetto o un link la virgola serve */
+      if (!t.nextSibling) x = x.replace(/, $/, '');
+      t.nodeValue = x;
     });
   }
   function svuota() { attesa = 0; var c = coda; coda = []; c.forEach(pulisci); }
