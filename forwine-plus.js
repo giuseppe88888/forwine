@@ -530,6 +530,8 @@
         if (out && vini.length >= 2 && out.querySelector('.fw-cf-col')) {
           var vecchio = $('fw-verdetto'); if (vecchio) vecchio.remove();
           out.insertAdjacentHTML('beforebegin', '<div id="fw-verdetto">' + verdettoHTML(vini, ($('cf-piatto') || {}).value || '') + '</div>');
+          /* il verdetto esce sotto al modulo: senza questo, sul telefono sembrava che «Confronta» non facesse nulla */
+          $('fw-verdetto').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
           track('compare_verdict', { n: vini.length });
         }
       } catch (e) {}

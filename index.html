@@ -2370,8 +2370,8 @@
             <button class="dna-close-btn" onclick="chiudiAuth()" aria-label="Chiudi Modale Auth">&times;</button>
             <div style="text-align: center; margin-bottom: 40px;">
                 <i class="fa-solid fa-user" style="font-size: 2.5rem; color: var(--bordeaux); margin-bottom: 20px;"></i>
-                <h2 class="serif-font" style="font-size: 2.2rem; color: var(--text-dark); margin: 0 0 10px;">Accedi al tuo Profilo</h2>
-                <p style="color: var(--text-muted); font-size: 1.05rem;">Effettua il login per sincronizzare i tuoi dati.</p>
+                <h2 id="auth-titolo" class="serif-font" style="font-size: 2.2rem; color: var(--text-dark); margin: 0 0 10px;">Crea il tuo profilo</h2>
+                <p id="auth-testo" style="color: var(--text-muted); font-size: 1.05rem;">Registrati per ritrovare i tuoi dati su ogni dispositivo.</p>
             </div>
 
             <div id="form-registrazione">
@@ -2392,7 +2392,7 @@
                     <hr style="flex: 1; border: none; border-top: 1px solid var(--border-color);">
                 </div>
                 <button onclick="window.accediConGoogle()" style="width: 100%; padding: 14px; background: white; border: 1px solid var(--border-color); border-radius: 4px; font-size: 0.95rem; font-weight: 700; color: var(--text-dark); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: all 0.3s; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google Logo" style="width: 20px;">
+                    <i class="fa-brands fa-google" aria-hidden="true"></i>
                     Accedi con Google
                 </button>
                 <p style="text-align: center; margin-top: 25px; font-size: 0.9rem; color: var(--text-muted);">Nuovo utente? <span style="color: var(--bordeaux); font-weight: 700; cursor: pointer;" onclick="toggleAuthForm('reg')">Registrati ora</span></p>
@@ -3268,6 +3268,9 @@ window.CMT_FOTO = {
     function toggleAuthForm(tipo) {
         const formReg = document.getElementById('form-registrazione');
         const formLog = document.getElementById('form-login');
+        const accesso = tipo === 'login';
+        document.getElementById('auth-titolo').textContent = accesso ? 'Accedi al tuo profilo' : 'Crea il tuo profilo';
+        document.getElementById('auth-testo').textContent = accesso ? 'Effettua il login per sincronizzare i tuoi dati.' : 'Registrati per ritrovare i tuoi dati su ogni dispositivo.';
         if (tipo === 'login') { 
             formReg.style.display = 'none'; 
             formLog.style.display = 'block'; 
@@ -5697,7 +5700,7 @@ window.CMT_FOTO = {
           case 'consigli': chiama('apriMieiVini', 'consigli'); break;
           case 'restaurant': chiama('apriFForRestaurant'); break;
           case 'prezzi': chiama('apriFForRestaurant'); setTimeout(function () { var el = document.getElementById('fr-prezzi'); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - 90, behavior: 'auto' }); }, 60); break;
-          case 'faq': chiama('tornaAllaHome'); setTimeout(function () { vaiA('faq'); }, 250); break;
+          case 'faq': chiama('tornaAllaHome'); chiama('nvApriTutto'); setTimeout(function () { vaiA('faq'); }, 250); break;
         }
         try { if (window.fwTrack) window.fwTrack('footer_click', { voce: k }); } catch (e) {}
         return false;
