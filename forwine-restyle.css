@@ -1,0 +1,421 @@
+/* FORWINE · restyling 15/12/2026: intro a scorrimento, home riordinata, scheda vino a carosello · colori e font di FORWINE */
+:root{
+  --dm-carta:#F3ECE2; --dm-inchiostro:#2E1216; --dm-vino:#531B24; --dm-vino2:#6A2931;
+  --dm-sabbia:#C6B7A2; --dm-crema:#E7D8C3; --dm-bianco:#FBF7F0; --dm-tenue:#6E5A52; --dm-filo:#D7C8B4;
+  --dm-ease:cubic-bezier(.16,1,.3,1);
+}
+
+/* ---------- 1. Copertina: un pezzo unico che scorre via ---------- */
+html.dm-blocco, html.dm-blocco body{overflow:hidden}
+.dm-intro{position:fixed;inset:0;z-index:5000;overflow-y:auto;overflow-x:clip;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none;outline:0}
+.dm-intro::-webkit-scrollbar{display:none}
+.dm-copertina{position:relative;height:100%;min-height:520px;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:var(--dm-vino) url(/img/restyle/copertina.webp) center bottom/cover no-repeat;color:var(--dm-crema);box-shadow:0 24px 48px rgba(46,18,22,.45)}
+.dm-vuoto{height:100%;scroll-snap-align:start}
+.dm-testa{position:absolute;left:0;right:0;top:6%;text-align:center;padding:0 24px;animation:dm-entra 1.1s var(--dm-ease) both}
+.dm-logo{display:block;width:min(76vw,480px);height:auto;margin:0 auto;filter:drop-shadow(0 4px 14px rgba(0,0,0,.4))}
+.dm-motto{margin:14px 0 0;font:italic 400 clamp(1.25rem,3vh,1.8rem)/1.35 "Playfair Display",Georgia,serif;text-shadow:0 2px 12px rgba(0,0,0,.55)}
+.dm-bott{position:absolute;left:50%;bottom:11%;height:min(62%,150vw);aspect-ratio:289/1154;transform:translateX(-50%)}
+.dm-bott::before{content:"";position:absolute;left:-30%;right:-45%;bottom:-2.2%;height:5%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent)}
+.dm-vetro{position:relative;display:block;width:100%;height:100%;animation:dm-entra 1s .15s var(--dm-ease) both}
+.dm-tappo{position:absolute;left:37.7%;top:-4.4%;width:24.2%;height:auto;opacity:0;animation:dm-stappa 2.6s .9s cubic-bezier(.45,.05,.35,1) forwards}
+@keyframes dm-stappa{
+  0%{opacity:1;transform:none;clip-path:inset(0 0 66% 0)}
+  30%{opacity:1;transform:translateY(-30%);clip-path:inset(0 0 36% 0)}
+  42%{opacity:1;transform:translateY(-95%) rotate(-8deg);clip-path:inset(0)}
+  62%{opacity:1;transform:translate(150%,-150%) rotate(160deg);clip-path:inset(0)}
+  88%{opacity:1;transform:translate(330%,746%) rotate(456deg);clip-path:inset(0)}
+  94%{transform:translate(350%,722%) rotate(452deg)}
+  100%{opacity:1;transform:translate(358%,746%) rotate(456deg);clip-path:inset(0)}}
+.dm-gocce{position:absolute;left:50%;top:0}
+.dm-gocce u{position:absolute;width:7px;height:7px;margin:-3px;border-radius:50%;background:#8E2436;opacity:0;text-decoration:none;animation:dm-goccia .7s 1.95s ease-out forwards}
+@keyframes dm-goccia{0%{opacity:1;transform:none}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.4)}}
+.dm-giu{appearance:none;border:0;cursor:pointer;position:absolute;left:50%;bottom:max(2.4%,12px);transform:translateX(-50%);white-space:nowrap;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;background:var(--dm-crema);color:var(--dm-vino);font:600 1rem "Inter",system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.dm-giu svg{width:20px;height:20px;animation:dm-su-giu 1.6s ease-in-out infinite}
+.dm-giu:focus-visible{outline:3px solid var(--dm-bianco);outline-offset:3px}
+@media (min-aspect-ratio:1/1){
+  .dm-testa{right:auto;left:7vw;width:42vw;top:28%;text-align:left;padding:0}
+  .dm-logo{width:100%;margin:0}
+  .dm-motto{font-size:clamp(1.4rem,2.4vw,2.2rem)}
+  .dm-bott{left:72%;height:76%;bottom:10%}
+  .dm-giu{left:7vw;bottom:auto;top:60%;transform:none}
+}
+@keyframes dm-su-giu{50%{transform:translateY(4px)}}
+@keyframes dm-entra{from{opacity:0;translate:0 24px}}
+
+/* ---------- 2. Home in ordine ---------- */
+.fw-v2 #hero-trust .fw-arch, #hero-trust .fw-hero-cta, #hero-trust .fw2-esplora, .fw-below .fw-tools, .fw-below [aria-labelledby="fw-tav-t"]{display:none!important}
+#hero-trust .dm-top{display:grid;gap:22px;width:100%;max-width:1120px;margin:0 auto;box-sizing:border-box;text-align:left}
+#hero-trust .dm-top .fw-hero-top{display:block;margin:0;padding:0;min-height:0;background:none;box-shadow:none;border-radius:0}
+#hero-trust .dm-top .fw-hero-copy{position:static;margin:0;padding:0;background:none;color:var(--dm-inchiostro);box-shadow:none;border-radius:0;min-height:0}
+#hero-trust .dm-top .fw-eyebrow{display:none}
+#hero-trust .dm-top .fw-h1{color:var(--dm-inchiostro);font-size:clamp(2.1rem,3.6vw,3.4rem);line-height:1.08;margin:0 0 14px;text-shadow:none}
+#hero-trust .dm-top .fw-h1 em{color:var(--dm-vino)}
+#hero-trust .dm-top .fw-lead{color:var(--dm-tenue);margin:0;max-width:44ch;text-shadow:none}
+.dm-pannello{min-width:0}
+.dm-pannello #wizard-container{margin:0 auto;width:100%;max-width:none}
+.dm-pannello .fw-or,.dm-pannello .search-bar-container,.dm-pannello .search-tags-wrapper{margin-inline:auto}
+@media (min-width:980px){
+  #hero-trust .dm-top{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start;padding:12px 24px 0}
+  #hero-trust .dm-top .fw-hero-top{position:sticky;top:120px;padding-top:28px}
+}
+.dm-usi{width:100%;max-width:1120px;margin:48px auto 8px;padding:0 4px;box-sizing:border-box;text-align:left}
+.dm-usi h2{font:400 clamp(1.6rem,3vw,2.2rem)/1.2 "Playfair Display",Georgia,serif;color:var(--dm-inchiostro);margin:0 0 18px}
+.dm-usi ul{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid var(--dm-filo)}
+.dm-usi li{border-bottom:1px solid var(--dm-filo);min-width:0}
+.dm-usi button{appearance:none;background:none;border:0;width:100%;display:grid;grid-template-columns:40px 1fr;gap:4px 14px;align-items:start;text-align:left;padding:18px 6px;cursor:pointer;font:inherit;color:var(--dm-inchiostro)}
+.dm-usi i{grid-row:span 2;color:var(--dm-vino);font-size:1.4rem;padding-top:4px;text-align:center}
+.dm-usi b{font:600 1.2rem/1.3 "Playfair Display",Georgia,serif}
+.dm-usi span{color:var(--dm-tenue);font-size:.95rem;line-height:1.45}
+.dm-usi button:hover b{color:var(--dm-vino);text-decoration:underline;text-underline-offset:4px}
+.dm-usi button:focus-visible{outline:2px solid var(--dm-vino);outline-offset:-2px}
+@media (min-width:640px){.dm-usi ul{grid-template-columns:1fr 1fr;column-gap:32px}}
+@media (min-width:1040px){
+  .dm-usi ul{grid-template-columns:repeat(4,1fr)}
+  .dm-usi button{grid-template-columns:1fr;gap:8px;padding:22px 4px 26px}
+  .dm-usi i{grid-row:auto;text-align:left}
+}
+
+/* ---------- 3. Scheda vino a carosello ---------- */
+#lista-vini .dm-giostra-li{list-style:none;margin:0 0 24px;padding:0}
+#lista-vini .dm-giostra{--dm-scena:#531B24;background:var(--dm-scena);border-radius:28px;padding:22px 0 16px;transition:background-color .45s var(--dm-ease)}
+#lista-vini .dm-binario{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0;padding:0 calc((100% - min(84%,400px))/2) 6px;scrollbar-width:none;overscroll-behavior-x:contain;align-items:flex-start;list-style:none}
+#lista-vini .dm-binario::-webkit-scrollbar{display:none}
+#lista-vini .dm-binario>li.fw-res{flex:0 0 min(84%,400px);min-width:0;scroll-snap-align:center;display:flex;flex-direction:column;align-items:stretch;background:var(--dm-bianco)!important;border:0!important;border-radius:24px!important;box-shadow:none!important;margin:0!important;padding:0 0 20px!important;position:relative;text-align:left;transform:scale(.93);opacity:.6;transition:transform .35s var(--dm-ease),opacity .35s var(--dm-ease);overflow:hidden}
+#lista-vini .dm-binario>li.fw-res.dm-attiva{transform:none;opacity:1}
+#lista-vini .dm-binario>li.fw-res>*{margin-left:20px;margin-right:20px}
+#lista-vini .dm-binario>li.fw-res>.fw-bottle{order:-5;width:auto!important;height:300px!important;max-width:none!important;margin:0 0 16px!important;float:none!important;position:static!important;display:flex;justify-content:center;align-items:flex-end;background:color-mix(in srgb,var(--dm-tinta,#722F37) 14%,var(--dm-bianco));padding:14px 0;border-radius:0}
+#lista-vini .dm-binario .fw-bottle .fw-bottle-svg,#lista-vini .dm-binario .fw-bottle .pap-foto{height:100%!important;width:auto!important;max-width:80%!important;max-height:none!important;object-fit:contain;position:static!important;margin:0!important}
+#lista-vini .dm-binario>li.fw-res>.fw-heart{position:absolute!important;top:12px;right:12px;left:auto!important;margin:0!important;background:var(--dm-bianco);width:44px;height:44px;border-radius:50%;border:0;z-index:2}
+#lista-vini .dm-binario .fw-role{order:-4;margin-bottom:4px;text-transform:none!important;letter-spacing:0!important;color:var(--dm-tenue)!important;font-size:.9rem}
+#lista-vini .dm-binario .pap-flag{order:-4;align-self:flex-start;margin-bottom:6px}
+#lista-vini .dm-binario h3{order:-3;font-size:1.5rem!important;line-height:1.2;margin-top:0;margin-bottom:8px;color:var(--dm-inchiostro)!important;overflow-wrap:break-word}
+#lista-vini .dm-binario .fw-price{order:-2;margin-top:0;margin-bottom:10px;color:var(--dm-tenue)!important}
+#lista-vini .dm-binario .fw-price strong{font-size:1.7rem;color:var(--dm-inchiostro);font-family:"Playfair Display",Georgia,serif}
+#lista-vini .dm-binario .fw-why{order:-1;background:none!important;border:0!important;padding:0!important;color:var(--dm-inchiostro)!important;line-height:1.55;margin-top:0;margin-bottom:14px}
+#lista-vini .dm-binario .fw-why::before{display:none}
+#lista-vini .dm-binario .fw-why small{display:none}
+#lista-vini .dm-binario .fw-acts{order:0;display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+#lista-vini .dm-binario .fw-buy,#lista-vini .dm-binario .pap-buy{display:flex;justify-content:center;align-items:center;gap:8px;min-height:52px;width:100%;box-sizing:border-box;border-radius:999px;background:var(--dm-inchiostro)!important;color:var(--dm-bianco)!important;border:0;font-weight:700;font-size:1rem!important;text-transform:none!important;letter-spacing:0!important;padding:0 14px!important;text-align:center;line-height:1.25;text-decoration:none;cursor:pointer;margin:0;flex:none}
+#lista-vini .dm-binario .fw-buy:hover,#lista-vini .dm-binario .pap-buy:hover{background:var(--dm-vino)!important}
+#lista-vini .dm-binario .fw-share{align-self:center;background:none!important;border:0!important;color:var(--dm-vino)!important;text-decoration:underline;padding:6px;min-height:0}
+#lista-vini .dm-binario .dm-dati,#lista-vini .dm-binario .pap-scheda{order:1;margin-bottom:14px}
+#lista-vini .dm-dati h4{font:600 1.05rem "Playfair Display",Georgia,serif;margin:0 0 6px;color:var(--dm-inchiostro)}
+#lista-vini .dm-dati dl{margin:0;border-top:1px solid var(--dm-filo)}
+#lista-vini .dm-dati dl div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--dm-filo);font-size:.92rem}
+#lista-vini .dm-dati dt{color:var(--dm-tenue)}
+#lista-vini .dm-dati dd{margin:0;color:var(--dm-inchiostro)}
+#lista-vini .dm-binario .pap-premi{order:2}
+#lista-vini .dm-binario .fw-rate{order:3;margin-bottom:0}
+.dm-comandi{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:12px;color:var(--dm-bianco)}
+.dm-comandi button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,253,249,.65);background:transparent;color:var(--dm-bianco);cursor:pointer;font-size:1.1rem}
+.dm-comandi button:disabled{opacity:.35;cursor:default}
+.dm-comandi button:focus-visible{outline:3px solid var(--dm-oro);outline-offset:2px}
+.dm-comandi span{min-width:5ch;text-align:center;font-variant-numeric:tabular-nums}
+
+/* più fluido: le parti lontane dallo schermo non vengono disegnate finché non servono */
+.fw-below>section,#footer-forwine{content-visibility:auto;contain-intrinsic-size:auto 420px}
+
+@media (prefers-reduced-motion:reduce){
+  .dm-intro *,.dm-onda,.fw-hero .options-grid .choice-card,.step-section .step-title,#lista-vini .dm-giostra,#lista-vini .dm-binario>li.fw-res{transition:none!important;animation:none!important}
+}
+
+/* rifiniture */
+.dm-usi h2{text-wrap:balance}
+#lista-vini .dm-binario .fw-price strong{font-variant-numeric:tabular-nums}
+.dm-giu:active,.dm-comandi button:active:not(:disabled),.dm-usi button:active,#lista-vini .dm-binario .fw-buy:active,#lista-vini .dm-binario .pap-buy:active{transform:scale(.97)}
+
+/* ---------- 4. Bordeaux e crema ---------- */
+body{background:var(--dm-carta)!important;color:var(--dm-inchiostro)}
+#main-header{background:rgba(243,236,226,.96)!important;border-bottom:1px solid var(--dm-filo)!important}
+#main-header .brand-logo{display:block;width:150px;height:33px;background:url(/img/restyle/logo-bordeaux.png) left center/contain no-repeat;font-size:0!important;color:transparent!important}
+.fw-btn,#hero-trust .btn-cerca-cerchio,#risultati .fw-more,.tv-go,#sezione-tavola .fw-btn{background:var(--dm-vino)!important;color:var(--dm-bianco)!important;border-color:transparent!important}
+#hero-trust .btn-cerca-cerchio i{color:var(--dm-bianco)!important}
+#footer-forwine{background:var(--dm-vino)!important;color:var(--dm-crema)}
+#sezione-poggio img[src*="logo"]{max-width:100%}
+
+/* ---------- 5. Le tre domande ---------- */
+.fw-hero #wizard-container{background:var(--dm-bianco)!important;border:1px solid var(--dm-filo)!important;border-radius:28px!important;padding:24px 14px!important;box-shadow:0 18px 40px rgba(83,27,36,.10)!important;overflow:hidden;position:relative;isolation:isolate}
+.step-section{animation:none!important}
+.step-section .step-title{color:var(--dm-vino)!important;animation:dm-entra .5s .38s var(--dm-ease) both}
+.progress-track{background:var(--dm-crema)!important}
+.progress-fill{background:var(--dm-vino)!important}
+.fw-hero .options-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important}
+@media (min-width:700px){.fw-hero #fase-1 .options-grid{grid-template-columns:repeat(4,1fr)!important}.fw-hero #fase-2 .options-grid{grid-template-columns:repeat(3,1fr)!important}}
+.fw-hero .options-grid .choice-card{position:relative;overflow:hidden;min-width:0;cursor:pointer;animation:dm-entra .55s var(--dm-ease) both;transition:transform .3s var(--dm-ease),box-shadow .3s}
+.choice-card:nth-child(1){animation-delay:.42s!important}.choice-card:nth-child(2){animation-delay:.47s!important}.choice-card:nth-child(3){animation-delay:.52s!important}.choice-card:nth-child(4){animation-delay:.57s!important}
+.choice-card:nth-child(5){animation-delay:.62s!important}.choice-card:nth-child(6){animation-delay:.67s!important}.choice-card:nth-child(7){animation-delay:.72s!important}.choice-card:nth-child(8){animation-delay:.77s!important}
+.fw-hero .options-grid .choice-card.dm-foto{display:flex!important;flex-direction:column;justify-content:flex-start!important;gap:0!important;padding:0!important;min-height:0!important;border:1px solid var(--dm-filo)!important;border-radius:20px!important;background:var(--dm-carta)!important;box-shadow:none!important}
+.fw-hero .options-grid .choice-card.dm-foto i{display:none!important}
+.fw-hero .options-grid .choice-card.dm-foto img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.fw-hero .options-grid .choice-card.dm-foto p{margin:0!important;padding:12px 8px 14px!important;color:var(--dm-vino)!important;font:600 1.05rem/1.25 "Playfair Display",Georgia,serif!important}
+.fw-hero .options-grid .choice-card.dm-foto small{display:block;margin-top:4px;color:var(--dm-tenue)!important;font:400 .8rem/1.35 "Inter",system-ui,sans-serif}
+.fw-hero .options-grid .choice-card:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(83,27,36,.18)!important}
+.fw-hero .options-grid .choice-card:active{transform:scale(.97)}
+.fw-hero .options-grid .choice-card.selezionato{outline:3px solid var(--dm-vino);outline-offset:-3px}
+
+/* budget: quattro fasce, dalla più chiara al bordeaux */
+.fw-hero #fase-3 .options-grid{grid-template-columns:1fr!important;gap:0!important;max-width:520px;margin:0 auto}
+.fw-hero #fase-3 .options-grid .choice-card{display:block!important;width:100%;min-height:0!important;padding:26px 30px!important;border:0!important;border-radius:999px!important;text-align:left;box-shadow:0 -6px 16px rgba(46,18,22,.16)!important;--f:var(--dm-crema);--t:var(--dm-vino);background:var(--f)!important;margin-top:-10px}
+.fw-hero #fase-3 .options-grid .choice-card:first-child{margin-top:0}
+.fw-hero #fase-3 .choice-card:nth-child(2){--f:var(--dm-sabbia)}
+.fw-hero #fase-3 .choice-card:nth-child(3){--f:var(--dm-vino2);--t:#F3ECE2}
+.fw-hero #fase-3 .choice-card:nth-child(4){--f:var(--dm-vino);--t:#F3ECE2}
+.fw-hero #fase-3 .choice-card i{display:none!important}
+.fw-hero #fase-3 .choice-card p{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0!important;color:var(--t)!important;font:600 1.35rem/1.2 "Playfair Display",Georgia,serif!important}
+.fw-hero #fase-3 .choice-card small{color:var(--t)!important;font:400 .85rem/1.3 "Inter",system-ui,sans-serif;text-align:right;opacity:.9}
+.fw-hero #fase-3 .options-grid .choice-card:hover{transform:translateX(6px)}
+
+/* onda di vino */
+.dm-onda{position:absolute;inset:0;z-index:30;pointer-events:none;overflow:hidden}
+.dm-onda svg{position:absolute;left:0;top:-15%;width:100%;height:130%;fill:var(--dm-vino2);transform:translateY(102%);animation:dm-onda .95s cubic-bezier(.55,0,.45,1) forwards}
+.dm-onda svg+svg{fill:var(--dm-vino);animation-delay:.08s}
+@keyframes dm-onda{44%,54%{transform:translateY(0)}100%{transform:translateY(-102%)}}
+
+@media (prefers-reduced-motion:reduce){.dm-onda{display:none}.dm-tappo{display:none}}
+.fw-hero #fase-3 .choice-card p{white-space:nowrap}.fw-hero #fase-3 .choice-card small{white-space:normal;max-width:11ch}
+/* testi chiari sui fondi bordeaux */
+.fr-btn:not(.fr-btn--ghost):not(.fr-btn--outline):not(.fr-btn--line),.fr-btn--gold,.fr-btn--gold span{color:#F3ECE2!important}
+.fr-mail,.fr-summary,.fr-sum-kicker,.fr-sum-total dd,.fr-sum-total dt,.pap-eyebrow{color:#E7D8C3!important}
+section .pap-eyebrow:not(.pap-hero *){color:var(--dm-vino2)!important}
+.pap-home .pap-eyebrow{color:#E7D8C3!important}.pap-home .pap-btn,.pap-home a,.pap-home button{color:#2E1216}.pap-home .pap-btn{background:#E7D8C3!important}
+.pap-home .fw-btn{background:#E7D8C3!important;color:#531B24!important}
+
+/* ---------- 6. Budget a griglia ---------- */
+body:has(#fase-3[style*="block"]) .dm-usi, body:has(#risultati[style*="block"]) .dm-usi{display:none}
+#fase-3 > div:not(.options-grid){justify-content:center}
+.fw-hero #fase-3 .options-grid{grid-template-columns:1fr 1fr!important;gap:12px!important;max-width:480px}
+.fw-hero #fase-3 .options-grid .choice-card{display:flex!important;flex-direction:column;align-items:center;justify-content:center!important;gap:10px!important;aspect-ratio:1/1;margin:0!important;padding:14px 10px!important;border-radius:24px!important;text-align:center;box-shadow:0 8px 20px rgba(46,18,22,.14)!important;border:1px solid rgba(83,27,36,.14)!important}
+.fw-hero #fase-3 .choice-card i{display:block!important;font-size:1.7rem;color:var(--t)!important}
+.fw-hero #fase-3 .choice-card p{flex-direction:column;justify-content:center;gap:6px;white-space:normal;font-size:clamp(1.15rem,5.4vw,1.55rem)!important}
+.fw-hero #fase-3 .choice-card small{max-width:none;text-align:center}
+.fw-hero #fase-3 .options-grid .choice-card:hover{transform:translateY(-3px)}
+
+/* ---------- 7. Barra di ricerca ---------- */
+.fw-hero .search-bar-container{display:flex!important;align-items:center;gap:6px;background:var(--dm-bianco)!important;border:2px solid var(--dm-vino)!important;border-radius:999px!important;padding:6px!important;box-shadow:0 10px 24px rgba(83,27,36,.14)!important;transition:box-shadow .3s,transform .3s var(--dm-ease)}
+.fw-hero .search-bar-container:focus-within{box-shadow:0 0 0 5px rgba(83,27,36,.14),0 14px 30px rgba(83,27,36,.2)!important;transform:translateY(-2px)}
+.fw-hero .search-bar-container input{flex:1 1 auto;min-width:0;border:0!important;background:transparent!important;box-shadow:none!important;outline:0;padding:10px 4px!important;font-size:1rem;color:var(--dm-inchiostro);text-overflow:ellipsis}
+.dm-lente{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--dm-crema);color:var(--dm-vino);cursor:pointer;font-size:1.05rem}
+.fw-hero .search-bar-container .btn-cerca-cerchio{flex:none;position:static!important;width:46px;height:46px;border-radius:50%;margin:0!important;transform:none}
+
+/* schermata cerca */
+.dm-cerca{position:fixed;inset:0;z-index:4200;overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(rgba(62,18,25,.82),rgba(62,18,25,.93)),var(--dm-vino) url(/img/restyle/copertina.webp) center/cover;color:var(--dm-crema);text-align:center;animation:dm-sipario .5s var(--dm-ease) both}
+@keyframes dm-sipario{from{clip-path:inset(0 0 100% 0 round 0 0 50% 50%)}to{clip-path:inset(0 0 0 0 round 0)}}
+.dm-cerca.dm-via{opacity:0;transform:translateY(-24px);transition:opacity .3s,transform .3s}
+.dm-cerca-in{box-sizing:border-box;max-width:620px;min-height:100%;margin:0 auto;padding:18px 18px 24px;display:flex;flex-direction:column}
+.dm-cerca-in>*{animation:dm-entra .5s var(--dm-ease) both}
+.dm-cerca-in>h2{animation-delay:.14s}.dm-cerca-in>p{animation-delay:.18s}.dm-cerca-in>.dm-barra{animation-delay:.22s}.dm-cerca-in>.dm-idee{animation-delay:.3s}.dm-cerca-in>.dm-adv{animation-delay:.38s}
+.dm-cerca-alto{display:flex;justify-content:space-between;align-items:center}
+.dm-cerca-alto img{width:150px;height:auto}
+.dm-chiudi{width:46px;height:46px;border-radius:50%;border:1px solid rgba(231,216,195,.5);background:transparent;color:var(--dm-crema);font-size:1.7rem;line-height:1;cursor:pointer}
+.dm-cerca h2{font:400 clamp(2rem,8vw,3.2rem)/1.15 "Playfair Display",Georgia,serif;color:var(--dm-bianco);margin:clamp(28px,8vh,70px) 0 8px}
+.dm-cerca p{margin:0 0 22px;color:var(--dm-sabbia)}
+.dm-barra{display:flex;align-items:center;gap:10px;background:var(--dm-bianco);border-radius:999px;padding:8px 8px 8px 20px;box-shadow:0 16px 40px rgba(0,0,0,.4),0 0 0 4px rgba(231,216,195,.25)}
+.dm-barra:focus-within{box-shadow:0 16px 40px rgba(0,0,0,.4),0 0 0 5px rgba(231,216,195,.55)}
+.dm-barra>i{color:var(--dm-vino);font-size:1.15rem}
+.dm-barra input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:400 1.15rem "Inter",system-ui,sans-serif;color:var(--dm-inchiostro);padding:12px 0}
+.dm-barra button{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--dm-vino);color:var(--dm-bianco);font-size:1.1rem;cursor:pointer}
+.dm-aiuti{text-align:left;margin-top:12px;border-radius:22px;overflow:hidden;background:var(--dm-bianco);color:var(--dm-inchiostro)}
+.dm-aiuti:empty{display:none}
+.dm-aiuti button{display:flex;justify-content:space-between;gap:12px;align-items:center;width:100%;min-height:50px;padding:10px 20px;border:0;border-bottom:1px solid var(--dm-crema);background:none;text-align:left;font:400 1rem "Inter",system-ui,sans-serif;color:var(--dm-inchiostro);cursor:pointer;animation:dm-entra .3s var(--dm-ease) both}
+.dm-aiuti button:hover{background:var(--dm-carta)}
+.dm-aiuti mark{background:none;color:var(--dm-vino);font-weight:700}
+.dm-aiuti em{font-style:normal;font-size:.75rem;color:var(--dm-tenue);white-space:nowrap}
+.dm-aiuti p{margin:0;padding:16px 20px;color:var(--dm-tenue)}
+.dm-idee{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.dm-idee button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(231,216,195,.45);background:rgba(231,216,195,.08);color:var(--dm-crema);font:500 .92rem "Inter",system-ui,sans-serif;cursor:pointer}
+.dm-scrivi .dm-idee{display:none}
+.dm-adv{display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:12px;margin-top:auto;padding:10px;border-radius:20px;background:var(--dm-crema);color:var(--dm-vino)!important;text-decoration:none;text-align:left}
+.dm-scrivi .dm-adv{margin-top:24px}
+.dm-idee+.dm-adv{margin-top:auto}
+.dm-adv-foto{width:72px;height:72px;border-radius:14px;background:var(--fwadv-photo) center/cover}
+.dm-adv-testo{display:flex;flex-direction:column;gap:2px;line-height:1.25}
+.dm-adv-testo em{font:700 .62rem "Inter",system-ui,sans-serif;letter-spacing:.06em;color:var(--dm-tenue)}
+.dm-adv-testo b{font:600 1.02rem "Playfair Display",Georgia,serif}
+.dm-adv-testo span{font-size:.9rem}
+.dm-adv-vai{padding:10px 16px;border-radius:999px;background:var(--dm-vino);color:var(--dm-bianco);font:600 .88rem "Inter",system-ui,sans-serif}
+.dm-adv-nota{display:block;margin-top:8px;font-size:.68rem;line-height:1.45;color:var(--dm-sabbia)}
+
+/* ---------- 8. Confronta ---------- */
+.dm-cf .fw-eyebrow{display:none}
+.dm-cf h1{color:var(--dm-vino)}
+.dm-sfida{position:relative;margin:22px auto 0;max-width:760px;border-radius:28px;overflow:hidden;aspect-ratio:16/9;box-shadow:0 18px 40px rgba(83,27,36,.25)}
+.dm-sfida img{display:block;width:100%;height:100%;object-fit:cover}
+.dm-sfida span{position:absolute;left:50%;top:50%;translate:-50% -50%;width:clamp(64px,16vw,104px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--dm-crema);color:var(--dm-vino);font:700 clamp(1.4rem,4vw,2.2rem) "Playfair Display",Georgia,serif;box-shadow:0 0 0 8px rgba(231,216,195,.25)}
+.dm-cf .fw-cf-form{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important;max-width:760px;margin:-26px auto 8px!important;position:relative;padding:0 10px}
+.dm-campo{display:flex;flex-direction:column;gap:8px;min-width:0;text-align:left;background:var(--dm-bianco);border:1px solid var(--dm-filo);border-radius:20px;padding:14px;box-shadow:0 10px 24px rgba(83,27,36,.12);transition:border-color .2s,transform .3s var(--dm-ease)}
+.dm-campo:focus-within{border-color:var(--dm-vino);transform:translateY(-3px)}
+.dm-campo b{font:600 1.05rem "Playfair Display",Georgia,serif;color:var(--dm-vino)}
+.dm-campo input,.dm-campo select{width:100%;box-sizing:border-box;min-width:0;padding:12px!important;border-radius:12px!important;font-size:1rem}
+.dm-cf-2,.dm-cf-piatto{grid-column:1/-1}
+.dm-cf .fw-cf-form .fw-btn{grid-column:1/-1;min-height:56px;border-radius:999px;font-size:1.05rem;font-weight:700}
+.dm-cf .fw-cf-col{background:var(--dm-bianco);border-radius:22px;animation:dm-entra .5s var(--dm-ease) both}
+
+/* ---------- 9. Il tocco ---------- */
+button,a,select,.navbar-profile,.navbar-logo{-webkit-tap-highlight-color:transparent}
+button:not(.choice-card):not(.dm-giu),a,.navbar-profile,.navbar-logo,summary{transition:scale .18s var(--dm-ease),background-color .25s,color .25s,opacity .25s,box-shadow .25s}
+button:not(.choice-card):not(.dm-giu):active,a:active,.navbar-profile:active,.navbar-logo:active,summary:active,.dm-campo:active{scale:.94}
+.dm-cerchio{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;background:var(--dm-vino);animation:dm-cerchio .45s cubic-bezier(.6,0,.3,1) both}
+.dm-cerchio img{width:190px;animation:dm-entra .35s .15s var(--dm-ease) both}
+.dm-cerchio.dm-via{opacity:0;transition:opacity .36s;pointer-events:none}
+@keyframes dm-cerchio{from{clip-path:circle(0 at var(--x) var(--y))}to{clip-path:circle(160% at var(--x) var(--y))}}
+@media (prefers-reduced-motion:reduce){.dm-cerca,.dm-cerca-in>*,.dm-aiuti button{animation:none!important}}
+@media (min-width:700px){.dm-sfida{aspect-ratio:12/5}.fw-hero #fase-3 .options-grid .choice-card{aspect-ratio:3/2}}
+
+/* ---------- 10. Cerca per piatto ---------- */
+.dm-modo{display:flex;align-self:center;gap:4px;padding:4px;margin:14px 0 12px;border-radius:999px;background:rgba(231,216,195,.14)}
+.dm-modo button{min-height:40px;padding:0 18px;border:0;border-radius:999px;background:none;color:var(--dm-crema);font:600 .92rem "Inter",system-ui,sans-serif;cursor:pointer}
+.dm-modo button[aria-pressed=true]{background:var(--dm-crema);color:var(--dm-vino)}
+.dm-risposta:not(:empty){margin:18px 0 8px;text-align:left}
+.dm-cerca .dm-risposta>p{text-align:center;margin:0 0 12px}
+.dm-risposta .fw-cf-col{background:var(--dm-bianco);color:var(--dm-inchiostro);border-radius:20px;padding:18px;margin-bottom:12px;text-align:left;animation:dm-entra .45s var(--dm-ease) both}
+.dm-risposta .dm-primo{outline:3px solid var(--dm-crema)}
+.dm-cerca .dm-risposta .fw-cf-col p{color:var(--dm-tenue);margin:0 0 8px;text-align:left}
+.dm-cerca .dm-risposta h3{margin:2px 0 6px;font:600 1.3rem "Playfair Display",Georgia,serif;color:var(--dm-vino)}
+.dm-risposta .dm-prezzo b{font-size:1.4rem;color:var(--dm-inchiostro)}
+.dm-risposta .fw-bottle{display:none}
+.dm-risposta a,.dm-risposta .pap-buy{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;background:var(--dm-vino)!important;color:var(--dm-bianco)!important;text-decoration:none;font-weight:600;border:0}
+.dm-famiglie{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.dm-famiglie button{min-height:42px;padding:0 16px;border-radius:999px;border:0;background:var(--dm-crema);color:var(--dm-vino);font:600 .92rem "Inter",system-ui,sans-serif;cursor:pointer}
+.dm-scrivi .dm-adv{margin-top:24px}
+
+/* ---------- 11. La Tavola ---------- */
+.dm-tavola>:not(.dm-tv):not(.dna-close-btn){display:none!important}
+.dm-tavola{max-width:none!important;padding:44px 16px 40px!important;min-height:80vh;position:relative;isolation:isolate}
+.dm-apparecchiata::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(243,236,226,.4),rgba(243,236,226,.7)),url(/img/restyle/tavola.webp) center top/cover;animation:dm-sfuma 1s ease both}
+@keyframes dm-sfuma{from{opacity:0}}
+.dm-tv{max-width:620px;margin:0 auto}
+.dm-tv>*{animation:dm-entra .45s var(--dm-ease) both}
+.dm-tavola .dm-tv h2{font:400 clamp(1.8rem,6vw,2.6rem)/1.2 "Playfair Display",Georgia,serif;color:var(--dm-vino);margin:18px 0 8px}
+.dm-tv-sotto{color:var(--dm-tenue);margin:0 0 16px}
+.dm-tv-barra{display:flex;gap:6px;margin-bottom:12px}
+.dm-tv-barra i{flex:1;height:5px;border-radius:3px;background:var(--dm-crema)}
+.dm-tv-barra i.on{background:var(--dm-vino)}
+.dm-tv-indietro{display:block;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--dm-filo);background:var(--dm-bianco);color:var(--dm-vino);font:600 .9rem "Inter",system-ui,sans-serif;cursor:pointer}
+.dm-conta{display:flex;justify-content:center;align-items:center;gap:26px;margin:18px 0 26px}
+.dm-conta button{width:64px;height:64px;border-radius:50%;border:2px solid var(--dm-vino);background:var(--dm-bianco);color:var(--dm-vino);font-size:2rem;line-height:1;cursor:pointer}
+.dm-conta output{display:flex;flex-direction:column;min-width:110px}
+.dm-conta b{font:400 5rem/1 "Playfair Display",Georgia,serif;color:var(--dm-vino);font-variant-numeric:tabular-nums}
+.dm-conta span{color:var(--dm-tenue)}
+.dm-pillole{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0}
+.dm-pillole button{min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--dm-filo);background:var(--dm-bianco);color:var(--dm-vino);font:600 .92rem "Inter",system-ui,sans-serif;cursor:pointer}
+.dm-pillole button[aria-pressed=true]{background:var(--dm-vino);color:var(--dm-bianco);border-color:var(--dm-vino)}
+.dm-avanti{width:100%;min-height:56px;margin-top:20px;border:0;border-radius:999px;background:var(--dm-vino);color:var(--dm-bianco);font:700 1.05rem "Inter",system-ui,sans-serif;cursor:pointer}
+.dm-avanti:disabled{opacity:.35;cursor:default}
+.dm-griglia{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.dm-scheda{padding:0;overflow:hidden;border-radius:20px;border:1px solid var(--dm-filo);background:var(--dm-bianco);cursor:pointer}
+.dm-scheda img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.dm-scheda b{display:block;padding:11px 6px;font:600 1.02rem "Playfair Display",Georgia,serif;color:var(--dm-vino)}
+@media (min-width:640px){.dm-griglia{grid-template-columns:repeat(3,1fr)}}
+.dm-portate{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.dm-portate button{display:flex;justify-content:space-between;align-items:center;min-height:64px;padding:0 22px;border-radius:20px;border:2px solid var(--dm-filo);background:var(--dm-bianco);color:var(--dm-vino);font-size:1.25rem;font-family:"Playfair Display",Georgia,serif;cursor:pointer}
+.dm-portate i{width:28px;height:28px;border-radius:50%;border:2px solid var(--dm-sabbia);display:grid;place-items:center;font-style:normal}
+.dm-portate button[aria-pressed=true]{border-color:var(--dm-vino);background:var(--dm-crema)}
+.dm-portate button[aria-pressed=true] i{background:var(--dm-vino);border-color:var(--dm-vino)}
+.dm-portate button[aria-pressed=true] i::after{content:"\2713";color:var(--dm-bianco);font-size:1rem}
+.dm-modi{display:grid;gap:14px;margin-top:14px}
+.dm-modi button{padding:26px 20px;border-radius:24px;border:2px solid var(--dm-filo);background:var(--dm-bianco);cursor:pointer;color:var(--dm-vino)}
+.dm-modi button:hover{border-color:var(--dm-vino)}
+.dm-modi i{font-size:1.7rem;margin:0 4px}
+.dm-modi b{display:block;margin:10px 0 4px;font:600 1.3rem "Playfair Display",Georgia,serif}
+.dm-modi span{color:var(--dm-tenue);font-size:.95rem}
+.dm-fatti{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.dm-fatti li{background:var(--dm-crema);color:var(--dm-inchiostro);border-radius:18px 18px 4px 18px;padding:10px 16px;text-align:left}
+.dm-fatti em{display:block;font-style:normal;font-size:.72rem;color:var(--dm-tenue)}
+.dm-chat{display:flex;gap:8px;padding:6px;border:2px solid var(--dm-vino);border-radius:999px;background:var(--dm-bianco)}
+.dm-chat input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px 14px;font:400 1.05rem "Inter",system-ui,sans-serif;color:var(--dm-inchiostro)}
+.dm-chat button{flex:none;min-height:46px;padding:0 22px;border:0;border-radius:999px;background:var(--dm-vino);color:var(--dm-bianco);font-weight:700;cursor:pointer}
+.dm-tv-errore{color:var(--dm-vino);min-height:1.2em;margin:10px 0 0}
+.dm-vini{display:flex;flex-direction:column;gap:14px;text-align:left}
+.dm-tavola .dm-vini .fw-cf-col{position:relative;background:var(--dm-bianco);border:1px solid var(--dm-filo);border-radius:24px;padding:20px;box-shadow:0 14px 30px rgba(46,18,22,.18);text-align:left}
+
+.dm-vini .fw-heart{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:1px solid var(--dm-filo);background:var(--dm-bianco);cursor:pointer}
+.dm-vini .fw-role{margin:0 52px 6px 0;text-transform:none;letter-spacing:0;color:var(--dm-tenue)}
+.dm-tavola .dm-vini h3{margin:0 52px 8px 0;font:600 1.4rem/1.25 "Playfair Display",Georgia,serif;color:var(--dm-vino)}
+.dm-vini .dm-prezzo{margin:0 0 8px;color:var(--dm-tenue)}
+.dm-vini .dm-prezzo b{font-size:1.5rem;color:var(--dm-inchiostro)}
+.dm-vini .fw-cf-note{margin:0 0 12px;line-height:1.55}
+.dm-vini a,.dm-vini .pap-buy{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;background:var(--dm-vino)!important;color:var(--dm-bianco)!important;text-decoration:none;font-weight:600;border:0}
+.dm-cambia{display:inline-block;margin-left:8px;min-height:46px;padding:0 16px;border:0;background:none;color:var(--dm-vino);text-decoration:underline;cursor:pointer;font-weight:600}
+.dm-tv-nota{font-size:.78rem;color:var(--dm-tenue)}
+@media (prefers-reduced-motion:reduce){.dm-tv>*,.dm-risposta .fw-cf-col{animation:none!important}}
+
+/* ---------- 12. Home in ordine ---------- */
+#hero-trust .dm-top .fw-lead,#hero-trust .search-bar-container,#hero-trust .fw-or,#hero-trust .search-tags-wrapper,#hero-trust .fwadv-feed,.dm-usi{display:none!important}
+#hero-trust .dm-top{gap:16px}
+#hero-trust .dm-top .fw-h1{margin:0 0 16px}
+.dm-trova{display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;min-height:74px;padding:12px 14px 12px 20px;border:0;border-radius:22px;background:var(--dm-vino);color:var(--dm-bianco);text-align:left;cursor:pointer;box-shadow:0 14px 28px rgba(83,27,36,.28)}
+.dm-trova>i:first-child{font-size:1.25rem;color:var(--dm-crema)}
+.dm-trova span{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.dm-trova b{font:600 1.12rem/1.25 "Playfair Display",Georgia,serif}
+.dm-trova small{font-size:.85rem;color:var(--dm-sabbia)}
+.dm-trova>i:last-child{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--dm-crema);color:var(--dm-vino)}
+@media (max-width:699px){
+  .fw-hero #fase-1 .choice-card.dm-foto img{aspect-ratio:3/2!important}
+  .fw-hero #fase-1 .choice-card.dm-foto small{display:none}
+  .fw-hero #fase-1 .choice-card.dm-foto p{padding:9px 6px 11px!important;font-size:.95rem!important}
+}
+.dm-partner{max-width:1120px;margin:28px auto 8px;text-align:left;overflow:hidden}
+.dm-partner h2{font:400 1.5rem/1.2 "Playfair Display",Georgia,serif;color:var(--dm-vino);margin:0 0 12px}
+body:has(#risultati[style*="block"]) .dm-partner{display:none}
+.dm-nastro{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.dm-giro{display:flex;width:max-content;animation:dm-scorre 45s linear infinite}
+.dm-giro>div{display:flex;gap:12px;padding-right:12px}
+.dm-nastro:hover .dm-giro,.dm-nastro:active .dm-giro,.dm-nastro:focus-within .dm-giro{animation-play-state:paused}
+@keyframes dm-scorre{to{transform:translateX(-50%)}}
+.dm-cantina{flex:none;display:flex;align-items:center;gap:12px;height:96px;padding:8px 20px 8px 14px;border-radius:20px;border:1px solid var(--dm-filo);background:var(--dm-bianco);cursor:pointer;text-align:left;color:var(--dm-vino)}
+.dm-cantina img{height:80px;width:30px;object-fit:contain}
+.dm-cantina span{display:flex;flex-direction:column;gap:3px}
+.dm-cantina b{font:600 1.02rem "Playfair Display",Georgia,serif;white-space:nowrap}
+.dm-cantina small{color:var(--dm-tenue);font-size:.8rem}
+.dm-entra-anche{background:var(--dm-crema);padding-inline:22px}
+.dm-adv.dm-fisso{position:fixed;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));z-index:900;max-width:560px;margin:0 auto;box-shadow:0 10px 30px rgba(46,18,22,.35);border:1px solid rgba(83,27,36,.18);transition:translate .35s var(--dm-ease),opacity .25s,scale .18s}
+.dm-adv.dm-fisso .dm-adv-foto{width:56px;height:56px}
+.dm-adv.dm-fisso{grid-template-columns:56px minmax(0,1fr) auto}
+.dm-adv.dm-fisso small{font-size:.72rem;color:var(--dm-tenue)}
+.dm-adv.dm-nascosto{translate:0 140%;opacity:0;pointer-events:none}
+body.dm-con-banner main{padding-bottom:8px}
+@media (prefers-reduced-motion:reduce){.dm-giro{animation:none}.dm-nastro{overflow-x:auto}}
+body.dm-con-banner .pap-fab{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 92px)!important}
+
+/* ---------- 13. Il vino della settimana: stessa famiglia visiva del sito, contenuto invariato ---------- */
+#fw-settimana{max-width:760px;margin-inline:auto;text-align:left}
+#fw-settimana h2{font:400 1.5rem/1.2 "Playfair Display",Georgia,serif!important;color:var(--dm-vino)!important;text-align:left!important;margin:0 0 12px!important}
+#fw-settimana h2::before,#fw-settimana h2::after{display:none!important}
+#fw-settimana .fw-sett{margin:0;padding:0;list-style:none;display:block}
+#fw-settimana .fw-res{display:grid!important;grid-template-columns:104px minmax(0,1fr)!important;grid-template-rows:1fr auto auto 1fr auto auto auto;column-gap:16px;row-gap:0;position:relative;padding:0 0 18px!important;margin:0!important;overflow:hidden;background:var(--dm-bianco)!important;border:1px solid var(--dm-filo)!important;border-radius:26px!important;box-shadow:0 16px 34px rgba(83,27,36,.16)!important;text-align:left}
+#fw-settimana .fw-res::before{content:""!important;display:block!important;position:static!important;grid-area:1/1/5/-1;border-radius:0!important;border:0!important;margin:0!important;background:var(--dm-vino) url(/img/restyle/copertina.webp) center/cover;width:auto!important;height:auto!important}
+#fw-settimana .fw-res>*{position:relative;z-index:1;min-width:0}
+#fw-settimana .fw-bottle{grid-area:1/1/5/2!important;align-self:center;width:104px!important;height:auto!important;margin:20px 0 20px 16px!important}
+#fw-settimana .fw-bottle svg{width:100%!important;height:auto!important;display:block;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+#fw-settimana .fw-role{grid-area:1/2/2/3!important;align-self:end;justify-self:start;margin:22px 56px 10px 0!important;padding:5px 11px;border-radius:999px;background:rgba(231,216,195,.16);color:var(--dm-crema)!important;font:600 .7rem/1.5 "Inter",system-ui,sans-serif!important;letter-spacing:.02em!important;text-transform:none!important}
+#fw-settimana h3{grid-area:2/2/3/3!important;margin:0 16px 10px 0!important;color:var(--dm-bianco)!important;font:600 1.45rem/1.18 "Playfair Display",Georgia,serif!important;text-wrap:balance}
+#fw-settimana .fw-price{grid-area:3/2/4/3!important;margin:0 16px 22px 0!important;color:var(--dm-sabbia)!important;font-size:.8rem!important;line-height:1.4}
+#fw-settimana .fw-price strong{display:block;color:var(--dm-bianco)!important;font:600 1.9rem/1.2 "Playfair Display",Georgia,serif}
+#fw-settimana .fw-heart{position:absolute!important;top:14px;right:14px;left:auto;z-index:2;width:42px;height:42px;border-radius:50%;border:0;background:var(--dm-crema)!important;color:var(--dm-vino)!important;display:grid;place-items:center;cursor:pointer}
+#fw-settimana .fw-why{grid-area:5/1/6/-1!important;margin:20px 20px 0!important;padding:0!important;border:0!important;color:var(--dm-inchiostro)!important;font:italic 400 1.1rem/1.5 "Playfair Display",Georgia,serif!important}
+#fw-settimana .fw-why small{display:block;margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--dm-crema);color:var(--dm-vino)!important;font:500 .85rem/1.5 "Inter",system-ui,sans-serif;font-style:normal}
+#fw-settimana .fw-rate{grid-area:7/1/8/-1!important;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:14px 20px 0!important;padding:14px 0 0;border-top:1px solid var(--dm-filo)}
+#fw-settimana .fw-rate>span{width:100%;text-align:center;color:var(--dm-tenue);font-size:.82rem;margin:0}
+#fw-settimana .fw-rate button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--dm-filo)!important;background:var(--dm-bianco)!important;color:var(--dm-vino)!important;font-weight:600}
+#fw-settimana .fw-rate button[aria-pressed=true]{background:var(--dm-vino)!important;color:var(--dm-bianco)!important}
+#fw-settimana .fw-acts{grid-area:6/1/7/-1!important;display:flex;flex-direction:column;gap:8px;margin:16px 20px 0!important}
+#fw-settimana .fw-acts>*{display:flex!important;align-items:center;justify-content:center;gap:8px;width:100%!important;box-sizing:border-box;min-height:52px;margin:0!important;border-radius:999px!important;border:0!important;background:var(--dm-vino)!important;color:var(--dm-bianco)!important;font-weight:700;text-decoration:none}
+@media (min-width:700px){#fw-settimana .fw-res{grid-template-columns:170px minmax(0,1fr)!important;column-gap:28px}#fw-settimana .fw-bottle{width:136px!important;margin-left:34px!important}#fw-settimana h3{font-size:2rem!important}}
+
+/* Cantine partner (Poggio al Pino e Cantina SeSì) nello stile bordeaux e crema: loghi, nastro delle bottiglie, pagine. */
+.cp-home{max-width:1120px;margin:30px auto 10px;padding:0}
+.cp-home h2,#sezione-cantine h2,#sezione-sesi h2{font-family:"Playfair Display",Georgia,serif;font-weight:400;color:var(--dm-vino)}
+.cp-home .pap-eyebrow,#sezione-cantine .pap-eyebrow,#sezione-sesi .pap-eyebrow{color:var(--dm-tenue)!important}
+.cp-tile{border-radius:22px!important;border:1px solid var(--dm-filo)!important;background:var(--dm-bianco)!important;box-shadow:none;transition:transform .35s var(--dm-ease),box-shadow .35s var(--dm-ease),border-color .2s}
+.cp-tile:hover,.cp-tile:focus-visible{border-color:var(--dm-vino)!important;box-shadow:0 14px 32px rgba(46,18,22,.12)}
+.cp-tile:active{transform:scale(.98)}
+.cp-tile-reg{color:var(--dm-tenue)!important}
+.cp-tile-go{color:var(--dm-vino)!important}
+.cp-home-note{color:var(--dm-tenue)}.cp-home-note a{color:var(--dm-vino)}
+.dm-partner.dm-partner-loghi{margin:16px 0 0;max-width:none}
+.pap-page .pap-card{border-radius:22px!important;border-color:var(--dm-filo)!important;background:var(--dm-bianco)!important}
+.pap-page .pap-card:hover{border-color:var(--dm-vino)!important;box-shadow:0 14px 32px rgba(46,18,22,.10)}
+.pap-page .pap-premi{border-radius:12px}
+.pap-page .pap-card select{border-radius:12px;border-color:var(--dm-filo)}
+.pap-page .pap-buy{border-radius:16px!important}
+.ses-head-cta,.ses-luoghi img{border-radius:16px}

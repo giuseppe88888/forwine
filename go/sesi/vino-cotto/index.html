@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>VINO COTTO · Cantina SeSì | FORWINE</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/img/logo-32.png">
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#FAF8F5;color:#292526;
+       font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+  .b{max-width:440px}.m{font:700 1.3rem Georgia,'Playfair Display',serif;letter-spacing:.14em;color:#5C162E;margin:0 0 18px}
+  h1{font:600 1.35rem Georgia,'Playfair Display',serif;margin:0 0 10px}p{color:#625b5d;margin:0 0 18px}
+  a.c{display:inline-block;padding:12px 18px;border-radius:8px;background:#5C162E;color:#fff;text-decoration:none;font-weight:700;
+      letter-spacing:.06em;text-transform:uppercase;font-size:.82rem}a.s{color:#5C162E;font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="b">
+  <p class="m">FORWINE</p>
+  <h1 id="t">Ti portiamo sul sito di Cantina SeSì…</h1>
+  <p id="d">Se la pagina non si apre da sola, usa il pulsante qui sotto.</p>
+  <p><a class="c" id="vai" href="/cantina-sesi">Continua</a></p>
+  <p id="alt"><a class="s" href="/cantina-sesi">Oppure guarda le etichette su FORWINE</a></p>
+</div>
+<script src="/partner-link.js"></script>
+<script>
+(function () {
+  var L = window.FORWINE_LINK, P = "sesi", V = "vino-cotto";
+  var u = L && L.url(P, V);
+  if (!u) {
+    document.getElementById('t').textContent = 'Il sito di Cantina SeSì sarà collegato a breve';
+    document.getElementById('d').textContent = 'Nel frattempo trovi tutte le etichette su FORWINE.';
+    document.getElementById('vai').textContent = 'Vedi le etichette';
+    document.getElementById('alt').style.display = 'none';
+    return;
+  }
+  var da = '';
+  try { da = (new URLSearchParams(location.search).get('da') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 20); } catch (e) {}
+  document.getElementById('vai').href = u;
+  L.registra(P, V, 'link-esterno' + (da ? '-' + da : ''));
+  setTimeout(function () { location.replace(u); }, 120);
+})();
+</script>
+</body>
+</html>
